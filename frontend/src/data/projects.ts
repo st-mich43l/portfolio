@@ -319,17 +319,6 @@ export const projects: ProjectSummary[] = [
   },
   {
     id: 'fe-credit',
-    diagram: {
-      id: 'sip-proxy',
-      alt: text(
-        'SIP platform: calls from the FE Credit border controller reach OpenSIPS, which routes them with RTPproxy for media, PostgreSQL for data, HOMER for SIP capture and Prometheus with Grafana for monitoring.',
-        'Nền tảng SIP: cuộc gọi từ SBC của FE Credit đến OpenSIPS, được định tuyến cùng RTPproxy cho media, PostgreSQL cho dữ liệu, HOMER để bắt gói SIP, Prometheus và Grafana để giám sát.',
-      ),
-      caption: text(
-        'OpenSIPS SIP proxy architecture',
-        'Kiến trúc SIP proxy OpenSIPS',
-      ),
-    },
     name: same('FE Credit Contact Center'),
     domain: text('Telecommunications operations', 'Vận hành viễn thông'),
     role: operations,

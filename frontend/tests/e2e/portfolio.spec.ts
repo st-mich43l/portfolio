@@ -9,6 +9,7 @@ import {
   profile,
   projectAnchor,
   projects,
+  sipArchitecture,
   tradingArchitecture,
   zaloArchitecture,
 } from '../../src/data/content';
@@ -199,33 +200,6 @@ test('every project has a detail entry that the home page can reach', async ({
   expect(entry!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
 });
 
-test('architecture drawings load and open full size', async ({
-  page,
-  request,
-}) => {
-  const drawn = projects.filter((project) => project.diagram);
-  expect(drawn.map((project) => project.id).sort()).toEqual(['fe-credit']);
-  for (const [path, locale] of [
-    ['/portfolio/', 'en'],
-    ['/vi/portfolio/', 'vi'],
-  ] as const) {
-    await page.goto(path);
-    for (const project of drawn) {
-      const figure = page.locator(`#diagram-${project.diagram!.id}`);
-      const image = figure.getByRole('img');
-      await expect(image).toHaveAttribute('alt', project.diagram!.alt[locale]);
-      await image.scrollIntoViewIfNeeded();
-      await expect
-        .poll(() =>
-          image.evaluate((node: HTMLImageElement) => node.naturalWidth),
-        )
-        .toBeGreaterThan(0);
-      const full = await figure.locator('a').getAttribute('href');
-      expect((await request.get(full!)).status()).toBe(200);
-    }
-  }
-});
-
 test('architecture diagrams show one drawing per width with fitting labels', async ({
   page,
 }) => {
@@ -234,8 +208,9 @@ test('architecture diagrams show one drawing per width with fitting labels', asy
   for (const [spec, paths] of [
     [tradingArchitecture, everywhere],
     [ccssArchitecture, everywhere],
-    // Not a featured project, so it is only on the portfolio page.
+    // Not featured projects, so these are only on the portfolio page.
     [zaloArchitecture, ['/portfolio/', '/vi/portfolio/']],
+    [sipArchitecture, ['/portfolio/', '/vi/portfolio/']],
   ] as const) {
     for (const path of paths) {
       for (const [width, shown] of [

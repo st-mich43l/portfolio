@@ -1,7 +1,6 @@
 ---
 import Background from '../components/Background.astro';
 import ContactSection from '../components/ContactSection.astro';
-import Diagram from '../components/Diagram.astro';
 import Emphasis from '../components/Emphasis.astro';
 import Expertise from '../components/Expertise.astro';
 import Icon from '../components/Icon.astro';
@@ -10,6 +9,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import ArchitectureDiagram from '../components/ArchitectureDiagram.astro';
 import {
   ccssLayouts,
+  sipLayouts,
   tradingLayouts,
   zaloLayouts,
 } from '../components/architecture-layouts';
@@ -19,6 +19,7 @@ import {
   profile,
   projectAnchor,
   projects,
+  sipArchitecture,
   tradingArchitecture,
   zaloArchitecture,
 } from '../data/content';
@@ -174,8 +175,15 @@ const anchors = [
                 />
               </div>
             )}
-            {project.diagram && (
-              <Diagram diagram={project.diagram} locale={locale} />
+            {project.id === 'fe-credit' && (
+              <div class="case-architecture">
+                <ArchitectureDiagram
+                  spec={sipArchitecture}
+                  layouts={sipLayouts}
+                  locale={locale}
+                  label={t.sipDiagram}
+                />
+              </div>
             )}
           </article>
         ))}

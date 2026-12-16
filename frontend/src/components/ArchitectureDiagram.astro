@@ -36,8 +36,13 @@ const { spec, layouts, locale, label } = Astro.props;
       </defs>
       {layout.arrows.map((arrow) => (
         <path
-          class="arch-flow"
+          class:list={['arch-flow', arrow.media && 'arch-media']}
           d={arrow.d}
+          marker-start={
+            arrow.media
+              ? `url(#arch-${spec.id}-${layout.name}-head)`
+              : undefined
+          }
           marker-end={`url(#arch-${spec.id}-${layout.name}-head)`}
         />
       ))}

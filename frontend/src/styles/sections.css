@@ -980,37 +980,7 @@
 }
 
 /* The drawings use light lines and text, so they keep a dark canvas in both themes. */
-.case-diagram {
-  grid-column: 1 / -1;
-  margin: 0;
-}
-.case-diagram a {
-  display: block;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: #121212;
-}
-.case-diagram img {
-  width: 100%;
-  height: auto;
-}
-.case-diagram figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
-  margin-top: 0.6rem;
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-.case-diagram-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-/* ApexVoid Trading architecture: drawn in the page so it follows the theme. */
+/* Architecture diagrams: drawn in the page so it follows the theme. */
 .flagship-diagram,
 .project-architecture,
 .case-architecture {
@@ -1089,6 +1059,10 @@
   stroke: var(--accent);
   stroke-width: 1.75;
   stroke-dasharray: 6 5;
+}
+.arch-media {
+  stroke-width: 2.5;
+  stroke-dasharray: none;
 }
 .arch-head {
   fill: var(--accent);

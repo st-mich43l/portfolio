@@ -33,15 +33,15 @@ export const copy = {
       'Platforms I architected, built or operated, and the results they produced.',
     allProjects: 'All projects and details',
     details: 'Details',
-    diagram: 'Architecture diagram',
     architecture: 'How it fits together',
     zaloDiagram:
       'Zalo–Genesys chat architecture: a Node.js webhook service connects Zalo OA to Genesys eServices and its agents, keeping chat sessions in Redis. The numbered steps below describe the flow.',
     ccssDiagram:
       'CCSS architecture: a portal and API with three functions. It changes the outbound number on the AudioCodes SBC, holds the IVR audio and schedules that Genesys IVR reads, and syncs approved Jira tickets to block inbound numbers. The functions are numbered below.',
+    sipDiagram:
+      'OpenSIPS architecture: the FE Credit SBC sends calls to OpenSIPS, which routes them to SIP targets while RTPproxy carries the voice, with a Flask API, PostgreSQL, HOMER, Prometheus and Grafana around it. The numbered steps below describe the flow.',
     tradingDiagram:
       'ApexVoid Trading architecture: the cTrader broker, a .NET executor, Redis, a Go analysis engine, Kafka and a Python bot with PostgreSQL and Telegram. The numbered steps below describe the flow.',
-    fullSize: 'Open full size',
     careerLabel: 'Career',
     career: 'Professional experience',
     allExperience: 'Full experience and background',
@@ -113,15 +113,15 @@ export const copy = {
       'Những nền tảng tôi thiết kế, xây dựng hoặc vận hành, cùng kết quả đạt được.',
     allProjects: 'Tất cả dự án và chi tiết',
     details: 'Chi tiết',
-    diagram: 'Sơ đồ kiến trúc',
     architecture: 'Các thành phần phối hợp ra sao',
     zaloDiagram:
       'Kiến trúc chat Zalo–Genesys: dịch vụ webhook Node.js nối Zalo OA với Genesys eServices và các agent, lưu phiên chat trong Redis. Các bước đánh số bên dưới mô tả luồng xử lý.',
     ccssDiagram:
       'Kiến trúc CCSS: một cổng và API với ba chức năng. Đổi số gọi ra trên AudioCodes SBC, lưu âm thanh và lịch IVR để Genesys IVR đọc, và đồng bộ ticket Jira đã duyệt để chặn số gọi đến. Các chức năng được đánh số bên dưới.',
+    sipDiagram:
+      'Kiến trúc OpenSIPS: SBC của FE Credit chuyển cuộc gọi đến OpenSIPS để định tuyến tới đích SIP, RTPproxy chở thoại, cùng API Flask, PostgreSQL, HOMER, Prometheus và Grafana. Các bước đánh số bên dưới mô tả luồng xử lý.',
     tradingDiagram:
       'Kiến trúc ApexVoid Trading: sàn cTrader, bộ thực thi .NET, Redis, bộ phân tích Go, Kafka và bot Python cùng PostgreSQL, Telegram. Các bước đánh số bên dưới mô tả luồng xử lý.',
-    fullSize: 'Mở ảnh đầy đủ',
     careerLabel: 'Sự nghiệp',
     career: 'Kinh nghiệm làm việc',
     allExperience: 'Kinh nghiệm và thông tin đầy đủ',

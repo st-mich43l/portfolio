@@ -59,13 +59,6 @@ export type ProfessionalExperience = {
   recognition?: Localized;
 };
 
-/** An architecture drawing by the owner, approved for publication. */
-export type ProjectDiagram = {
-  id: 'sip-proxy';
-  alt: Localized;
-  caption: Localized;
-};
-
 export type ProjectSummary = {
   id: ProjectId;
   name: Localized;
@@ -83,7 +76,6 @@ export type ProjectSummary = {
   end?: string;
   featured?: boolean;
   links?: { label: Localized; href: string }[];
-  diagram?: ProjectDiagram;
 };
 
 export type TechnicalCapability = {

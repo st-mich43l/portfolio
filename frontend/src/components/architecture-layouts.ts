@@ -5,6 +5,8 @@ export type ArchitectureArrow = {
   d: string;
   step?: [number, number, number];
   caption?: [string, number, number, ('middle' | 'start')?];
+  /** A voice path: solid, with a head at both ends. */
+  media?: boolean;
 };
 
 export type ArchitectureLayout = {
@@ -305,6 +307,97 @@ export const zaloLayouts: ArchitectureLayout[] = [
         d: 'M320 306 H344 V705 H322',
         step: [8, 344, 531],
       },
+    ],
+  },
+];
+
+export const sipLayouts: ArchitectureLayout[] = [
+  {
+    name: 'wide',
+    view: '0 0 1200 500',
+    boxes: {
+      flask: [140, 10, 220, 100],
+      postgres: [390, 10, 230, 100],
+      homer: [650, 10, 200, 100],
+      prometheus: [880, 10, 170, 100],
+      grafana: [1080, 10, 118, 100],
+      sbc: [2, 200, 210, 120],
+      opensips: [330, 200, 570, 120],
+      destinations: [1010, 200, 188, 120],
+      rtpproxy: [450, 400, 330, 96],
+    },
+    arrows: [
+      {
+        d: 'M212 245 H328',
+        step: [1, 270, 245],
+        caption: ['signal', 270, 224, 'middle'],
+      },
+      {
+        d: 'M505 200 V112',
+        step: [2, 505, 155],
+        caption: ['lookup', 523, 160],
+      },
+      {
+        d: 'M250 110 V155 H380 V198',
+        step: [3, 315, 155],
+        caption: ['control', 315, 135, 'middle'],
+      },
+      {
+        d: 'M615 320 V398',
+        step: [4, 615, 360],
+        caption: ['anchor', 633, 365],
+      },
+      {
+        d: 'M900 245 H1008',
+        step: [5, 954, 245],
+        caption: ['routed', 954, 224, 'middle'],
+      },
+      {
+        d: 'M107 322 V448 H448',
+        media: true,
+        step: [6, 278, 448],
+        caption: ['voice', 278, 428, 'middle'],
+      },
+      {
+        d: 'M782 448 H1104 V322',
+        media: true,
+        step: [6, 943, 448],
+        caption: ['voice', 943, 428, 'middle'],
+      },
+      { d: 'M750 200 V112', step: [7, 750, 155], caption: ['hep', 768, 160] },
+      {
+        d: 'M870 200 V155 H965 V112',
+        step: [8, 917, 155],
+        caption: ['metrics', 917, 180, 'middle'],
+      },
+      { d: 'M1050 60 H1078' },
+    ],
+  },
+  {
+    name: 'narrow',
+    view: '0 0 360 874',
+    boxes: {
+      sbc: [20, 4, 320, 76],
+      opensips: [20, 144, 130, 100],
+      rtpproxy: [210, 144, 130, 100],
+      destinations: [20, 310, 320, 86],
+      postgres: [40, 426, 300, 62],
+      flask: [40, 504, 300, 62],
+      homer: [40, 582, 300, 80],
+      prometheus: [40, 678, 300, 80],
+      grafana: [40, 790, 300, 80],
+    },
+    arrows: [
+      { d: 'M85 80 V142', step: [1, 85, 111] },
+      { d: 'M20 210 H8 V457 H38', step: [2, 22, 457] },
+      { d: 'M40 535 H8 V194 H18', step: [3, 22, 535] },
+      { d: 'M150 194 H208', step: [4, 180, 194] },
+      { d: 'M85 244 V308', step: [5, 85, 276] },
+      { d: 'M275 82 V142', media: true, step: [6, 275, 112] },
+      { d: 'M275 246 V308', media: true, step: [6, 275, 277] },
+      { d: 'M20 210 H8 V622 H38', step: [7, 22, 622] },
+      { d: 'M20 210 H8 V718 H38', step: [8, 22, 718] },
+      { d: 'M190 758 V788' },
     ],
   },
 ];

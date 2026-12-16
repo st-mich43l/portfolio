@@ -7,6 +7,7 @@
  * - CCSS: the owner's description (2026-12-16), their original drawing and the
  *   résumé.
  * - Zalo–Genesys: the owner’s original chat flow drawing.
+ * - OpenSIPS: the owner’s original drawing; the Flask API comes from the résumé.
  */
 import { same, text, type Localized } from './types';
 
@@ -14,14 +15,14 @@ export type ArchitectureNode = {
   id: string;
   name: Localized;
   tech?: string;
-  /** `service` is built by the owner; `external` sits outside the system. */
+  /** `service` is built or run by the owner; `external` sits outside the system. */
   kind?: 'service' | 'external';
   /** Short lines, broken by hand so they fit the node in both locales. */
   lines: Localized[];
 };
 
 export type ArchitectureSpec = {
-  id: 'apexvoid' | 'ccss' | 'zalo';
+  id: 'apexvoid' | 'ccss' | 'zalo' | 'opensips';
   nodes: ArchitectureNode[];
   /** Arrow captions, keyed by what travels. */
   flows: Record<string, Localized>;
@@ -352,5 +353,125 @@ export const zaloArchitecture: ArchitectureSpec = {
   principle: text(
     'One webhook service connects Zalo to Genesys, and Redis holds the session of each chat.',
     'Một dịch vụ webhook nối Zalo với Genesys, Redis giữ phiên của từng cuộc chat.',
+  ),
+};
+
+export const sipArchitecture: ArchitectureSpec = {
+  id: 'opensips',
+  nodes: [
+    {
+      id: 'sbc',
+      name: same('SBC / PBX'),
+      kind: 'external',
+      lines: [same('FE Credit'), text('Forwards calls', 'Chuyển cuộc gọi')],
+    },
+    {
+      id: 'opensips',
+      name: same('OpenSIPS'),
+      kind: 'service',
+      lines: [
+        text('Call routing', 'Định tuyến'),
+        text('Load balancing', 'Cân bằng tải'),
+        text('Failover', 'Dự phòng'),
+      ],
+    },
+    {
+      id: 'destinations',
+      name: text('SIP targets', 'Đích SIP'),
+      kind: 'external',
+      lines: [
+        text('Carriers, IVR', 'Nhà mạng, IVR'),
+        text('Contact center, apps', 'Tổng đài, ứng dụng'),
+      ],
+    },
+    {
+      id: 'rtpproxy',
+      name: same('RTPproxy'),
+      lines: [
+        text('Media anchoring', 'Neo luồng thoại'),
+        text('NAT traversal', 'Xuyên NAT'),
+      ],
+    },
+    {
+      id: 'flask',
+      name: same('Flask API'),
+      tech: 'Python',
+      kind: 'service',
+      lines: [text('Controls SIP flow', 'Điều khiển luồng SIP')],
+    },
+    {
+      id: 'postgres',
+      name: same('PostgreSQL'),
+      lines: [text('Routing, auth, dialogs', 'Định tuyến, xác thực, dialog')],
+    },
+    {
+      id: 'homer',
+      name: same('HOMER'),
+      lines: [
+        text('SIP capture', 'Bắt gói SIP'),
+        text('QoS, call traces', 'QoS, vết cuộc gọi'),
+      ],
+    },
+    {
+      id: 'prometheus',
+      name: same('Prometheus'),
+      lines: [text('Custom SIP', 'Metrics SIP'), text('metrics', 'tùy biến')],
+    },
+    {
+      id: 'grafana',
+      name: same('Grafana'),
+      lines: [
+        text('Dashboards', 'Dashboard'),
+        text('and alerts', 'và cảnh báo'),
+      ],
+    },
+  ],
+  flows: {
+    signal: same('SIP'),
+    routed: text('routed call', 'chuyển tiếp'),
+    lookup: text('lookup', 'tra cứu'),
+    control: text('control', 'điều khiển'),
+    anchor: same('offer/answer'),
+    voice: text('voice (RTP)', 'thoại (RTP)'),
+    hep: text('HEP copy', 'bản sao HEP'),
+    metrics: same('metrics'),
+  },
+  steps: [
+    text(
+      'The FE Credit SBC forwards a call to OpenSIPS as SIP signalling.',
+      'SBC của FE Credit chuyển cuộc gọi đến OpenSIPS bằng tín hiệu SIP.',
+    ),
+    text(
+      'OpenSIPS reads routing, authentication and dialog data from PostgreSQL.',
+      'OpenSIPS đọc dữ liệu định tuyến, xác thực và dialog từ PostgreSQL.',
+    ),
+    text(
+      'A Flask API sends custom requests to control the SIP flow.',
+      'API Flask gửi các request tùy biến để điều khiển luồng SIP.',
+    ),
+    text(
+      'OpenSIPS asks RTPproxy to anchor the media of the call.',
+      'OpenSIPS yêu cầu RTPproxy neo luồng media của cuộc gọi.',
+    ),
+    text(
+      'It routes the call to a SIP target, balancing the load.',
+      'Cuộc gọi được định tuyến đến đích SIP, có cân bằng tải.',
+    ),
+    text(
+      'Voice flows both ways through RTPproxy, which handles NAT.',
+      'Thoại đi hai chiều qua RTPproxy, nơi xử lý NAT.',
+    ),
+    text(
+      'SIP messages are copied to HOMER for capture and troubleshooting.',
+      'Bản tin SIP được sao chép sang HOMER để bắt gói và xử lý sự cố.',
+    ),
+    text(
+      'Prometheus collects custom metrics, and Grafana shows dashboards and alerts.',
+      'Prometheus thu metrics tùy biến, Grafana hiển thị dashboard và cảnh báo.',
+    ),
+  ],
+  principle: text(
+    'OpenSIPS handles the signalling and RTPproxy carries the voice (solid lines). The components run with Docker Compose, provisioned by Ansible.',
+    'OpenSIPS xử lý tín hiệu, RTPproxy chở thoại (nét liền). Các thành phần chạy bằng Docker Compose, cấp phát bằng Ansible.',
   ),
 };
