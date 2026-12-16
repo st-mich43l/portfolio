@@ -1,5 +1,5 @@
 import { readdir } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { resolve } from 'node:path';
 
@@ -24,7 +24,10 @@ const scripts = files
   .filter((file) => file.endsWith('.js'))
   .reduce((sum, file) => sum + gzipSync(readFileSync(file)).length, 0);
 const initialAssets = [
-  resolve('dist/mich43l-avatar.webp'),
+  // A browser fetches one responsive variant: count the largest.
+  files
+    .filter((file) => /portrait\..+\.webp$/.test(file))
+    .sort((a, b) => statSync(b).size - statSync(a).size)[0],
   resolve('dist/favicon.svg'),
   ...files.filter((file) => file.endsWith('.woff2')),
 ].reduce((sum, file) => sum + readFileSync(file).length, 0);

@@ -1,0 +1,105 @@
+---
+import {
+  ccssArchitecture,
+  projectAnchor,
+  projects,
+  tradingArchitecture,
+} from '../data/content';
+import { copy, type Locale } from '../i18n/copy';
+import { portfolioHref } from '../i18n/routes';
+import Emphasis from './Emphasis.astro';
+import Icon from './Icon.astro';
+import Outcome from './Outcome.astro';
+import ArchitectureDiagram from './ArchitectureDiagram.astro';
+import { ccssLayouts, tradingLayouts } from './architecture-layouts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = copy[locale];
+const [flagship, ...rest] = projects.filter((project) => project.featured);
+const details = (id: string) => `${portfolioHref(locale)}#${projectAnchor(id)}`;
+---
+
+<article class="flagship">
+  <div class="flagship-lead">
+    <p class="meta">{flagship!.domain[locale]}</p>
+    <h3>{flagship!.name[locale]}</h3>
+    <p class="project-role">{flagship!.role[locale]}</p>
+    <p class="project-summary">
+      <Emphasis text={flagship!.summary.text[locale]} />
+    </p>
+    <p class="project-links">
+      {flagship!.links?.map((link) => (
+        <a href={link.href} target="_blank" rel="noopener noreferrer">
+          {link.label[locale]}
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      ))}
+      <a href={details(flagship!.id)}>
+        {t.details}
+        <span class="sr-only">: {flagship!.name[locale]}</span>
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </p>
+  </div>
+  <div class="flagship-architecture">
+    <ul>
+      {flagship!.highlights.slice(1, 3).map((item) => (
+        <li>
+          <Emphasis text={item.text[locale]} />
+        </li>
+      ))}
+    </ul>
+    <p class="stack">{flagship!.stack.join(' · ')}</p>
+  </div>
+  <div class="flagship-diagram">
+    <h4>{t.architecture}</h4>
+    <ArchitectureDiagram
+      spec={tradingArchitecture}
+      layouts={tradingLayouts}
+      locale={locale}
+      label={t.tradingDiagram}
+    />
+  </div>
+</article>
+
+<ul class="project-rows">
+  {rest.map((project) => (
+    <li class="project-row">
+      <div>
+        <p class="meta">{project.domain[locale]}</p>
+        <h3>
+          <a href={details(project.id)}>{project.name[locale]}</a>
+        </h3>
+        <p class="project-role">{project.role[locale]}</p>
+      </div>
+      <div class="project-body">
+        <p class="project-summary">
+          <Emphasis text={project.summary.text[locale]} />
+        </p>
+        <p class="stack">{project.stack.join(' · ')}</p>
+      </div>
+      <div class="project-result">
+        {project.outcomes[0] && (
+          <Outcome id={project.outcomes[0]} locale={locale} />
+        )}
+        {project.outcomeNote && (
+          <p class="outcome-note">{project.outcomeNote[locale]}</p>
+        )}
+      </div>
+      {project.id === 'ccss' && (
+        <div class="project-architecture">
+          <h4>{t.architecture}</h4>
+          <ArchitectureDiagram
+            spec={ccssArchitecture}
+            layouts={ccssLayouts}
+            locale={locale}
+            label={t.ccssDiagram}
+          />
+        </div>
+      )}
+    </li>
+  ))}
+</ul>

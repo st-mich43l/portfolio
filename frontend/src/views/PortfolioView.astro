@@ -1,0 +1,217 @@
+---
+import Background from '../components/Background.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Emphasis from '../components/Emphasis.astro';
+import Expertise from '../components/Expertise.astro';
+import Icon from '../components/Icon.astro';
+import Outcome from '../components/Outcome.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ArchitectureDiagram from '../components/ArchitectureDiagram.astro';
+import {
+  ccssLayouts,
+  sipLayouts,
+  tradingLayouts,
+  zaloLayouts,
+} from '../components/architecture-layouts';
+import Timeline from '../components/Timeline.astro';
+import {
+  ccssArchitecture,
+  profile,
+  projectAnchor,
+  projects,
+  sipArchitecture,
+  tradingArchitecture,
+  zaloArchitecture,
+} from '../data/content';
+import { copy, type Locale } from '../i18n/copy';
+import { formatPeriod, homeHref } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = copy[locale];
+const title = `${t.portfolioTitle} — ${t.name}`;
+const description = `${t.name}, ${profile.headline[locale]}. ${t.portfolioLede}`;
+const anchors = [
+  { href: '#career', label: t.careerLabel },
+  { href: '#projects', label: t.projectsLabel },
+  { href: '#skills', label: t.expertiseLabel },
+  { href: '#background', label: t.backgroundLabel },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  page="portfolio"
+  title={title}
+  description={description}
+>
+  <header class="page-hero">
+    <div class="container">
+      <p class="eyebrow">{t.portfolioEyebrow}</p>
+      <h1>{t.portfolioTitle}</h1>
+      <p class="lede">{t.portfolioLede}</p>
+      <div class="actions">
+        <a class="button primary" href={profile.resume}>
+          <Icon name="download" />
+          {t.viewResume}
+        </a>
+        <a class="button outline" href={homeHref(locale)}>
+          {t.backHome}
+        </a>
+      </div>
+      <nav class="page-index" aria-label={t.onThisPage}>
+        <ul>
+          {anchors.map((anchor) => (
+            <li>
+              <a href={anchor.href}>{anchor.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section" id="career" aria-labelledby="career-title">
+    <div class="container">
+      <SectionHeading
+        id="career-title"
+        label={t.careerLabel}
+        title={t.career}
+      />
+      <Timeline locale={locale} detailed />
+    </div>
+  </section>
+
+  <section class="section band" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <SectionHeading
+        id="projects-title"
+        label={t.projectsLabel}
+        title={t.projectsTitle}
+      />
+      <div class="case-list">
+        {projects.map((project) => (
+          <article class="case" id={projectAnchor(project.id)}>
+            <div class="case-head">
+              <p class="meta">
+                {project.domain[locale]}
+                {project.start &&
+                  ` · ${formatPeriod(project.start, project.end, locale)}`}
+              </p>
+              <h3>{project.name[locale]}</h3>
+              {project.subtitle && (
+                <p class="case-subtitle">{project.subtitle[locale]}</p>
+              )}
+              <p class="project-role">{project.role[locale]}</p>
+              {project.outcomes.map((id) => (
+                <Outcome id={id} locale={locale} />
+              ))}
+              {project.outcomeNote && (
+                <p class="outcome-note">{project.outcomeNote[locale]}</p>
+              )}
+            </div>
+            <div class="case-body">
+              <p>
+                <Emphasis text={project.summary.text[locale]} />
+              </p>
+              {project.highlights.length > 0 && (
+                <ul>
+                  {project.highlights.map((item) => (
+                    <li>
+                      <Emphasis text={item.text[locale]} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p class="stack">
+                <span class="sr-only">{t.stack}: </span>
+                {project.stack.join(' · ')}
+              </p>
+              {project.links && (
+                <p class="project-links">
+                  {project.links.map((link) => (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link.label[locale]}
+                      <Icon name="arrow-up-right" size={16} />
+                    </a>
+                  ))}
+                </p>
+              )}
+            </div>
+            {project.id === 'apexvoid-trading' && (
+              <div class="case-architecture">
+                <ArchitectureDiagram
+                  spec={tradingArchitecture}
+                  layouts={tradingLayouts}
+                  locale={locale}
+                  label={t.tradingDiagram}
+                />
+              </div>
+            )}
+            {project.id === 'ccss' && (
+              <div class="case-architecture">
+                <ArchitectureDiagram
+                  spec={ccssArchitecture}
+                  layouts={ccssLayouts}
+                  locale={locale}
+                  label={t.ccssDiagram}
+                />
+              </div>
+            )}
+            {project.id === 'zalo-genesys' && (
+              <div class="case-architecture">
+                <ArchitectureDiagram
+                  spec={zaloArchitecture}
+                  layouts={zaloLayouts}
+                  locale={locale}
+                  label={t.zaloDiagram}
+                />
+              </div>
+            )}
+            {project.id === 'fe-credit' && (
+              <div class="case-architecture">
+                <ArchitectureDiagram
+                  spec={sipArchitecture}
+                  layouts={sipLayouts}
+                  locale={locale}
+                  label={t.sipDiagram}
+                />
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="container">
+      <SectionHeading
+        id="skills-title"
+        label={t.expertiseLabel}
+        title={t.expertise}
+      />
+      <Expertise locale={locale} />
+    </div>
+  </section>
+
+  <section class="section" id="background" aria-labelledby="background-title">
+    <div class="container">
+      <SectionHeading
+        id="background-title"
+        label={t.backgroundLabel}
+        title={t.background}
+      />
+      <Background locale={locale} detailed />
+    </div>
+  </section>
+
+  <ContactSection locale={locale} />
+</BaseLayout>

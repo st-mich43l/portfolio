@@ -17,14 +17,15 @@ jobs:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
+      # pnpm must be on PATH before setup-node can resolve its cache directory.
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.28.0
       - uses: actions/setup-node@v4
         with:
           node-version-file: frontend/.nvmrc
           cache: pnpm
           cache-dependency-path: frontend/pnpm-lock.yaml
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 12.28.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
       - run: pnpm lint
@@ -41,5 +42,31 @@ jobs:
         if: always()
         with:
           name: portfolio-browser-results
+          path: frontend/test-results/
+          if-no-files-found: ignore
+
+  visual:
+    runs-on: ubuntu-latest
+    # Baselines in frontend/tests/visual/baselines are rendered in this image.
+    # Bump the tag together with @playwright/test and regenerate them.
+    container: mcr.microsoft.com/playwright:v1.65.2-noble
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.28.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: frontend/.nvmrc
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test:visual
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: portfolio-visual-diffs
           path: frontend/test-results/
           if-no-files-found: ignore

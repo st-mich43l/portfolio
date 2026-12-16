@@ -1,0 +1,23 @@
+---
+// The mich43l monogram: an M whose last stem stands apart, cut at 45 degrees.
+// Keep in step with public/brand/mich43l-mark.svg and public/favicon.svg.
+interface Props {
+  size?: number;
+}
+const { size = 28 } = Astro.props;
+---
+
+<svg
+  class="logo-mark"
+  width={size}
+  height={size}
+  viewBox="0 0 32 32"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    fill="currentColor"
+    d="M3 27V5h5.8L16 13.7 21 7.7v9.4l-5 6-7-8.4V27z"
+  ></path>
+  <path class="logo-accent" d="M23 5h6v17.5L24.5 27H23z"></path>
+</svg>

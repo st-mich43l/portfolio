@@ -1,32 +1,42 @@
 ---
+import vietnameseBold from '../assets/fonts/be-vietnam-pro-latin-700-normal.woff2?url';
+import vietnameseBoldMarks from '../assets/fonts/be-vietnam-pro-vietnamese-700-normal.woff2?url';
+import vietnameseText from '../assets/fonts/be-vietnam-pro-latin-400-normal.woff2?url';
+import vietnameseTextMarks from '../assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2?url';
+import geistLatin from '../assets/fonts/geist-latin-wght-normal.woff2?url';
+import jakartaLatin from '../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { capabilities, profile } from '../data/content';
 import { copy, type Locale } from '../i18n/copy';
-import { profile } from '../data/content';
+import { homeHref, portfolioHref } from '../i18n/routes';
 import '../styles/global.css';
+import '../styles/sections.css';
 
 interface Props {
   locale?: Locale;
+  page?: 'home' | 'portfolio' | 'other';
   title: string;
   description: string;
-  canonicalPath?: string;
 }
 
-const {
-  locale = 'en',
-  title,
-  description,
-  canonicalPath = Astro.url.pathname,
-} = Astro.props;
+const { locale = 'en', page = 'other', title, description } = Astro.props;
 const t = copy[locale];
-const isPortfolio = canonicalPath.includes('/portfolio');
-const canonical = `${profile.canonicalUrl}${canonicalPath}`;
-const enHref = isPortfolio ? '/portfolio/' : '/';
-const viHref = isPortfolio ? '/vi/portfolio/' : '/vi/';
+const route = page === 'portfolio' ? portfolioHref : homeHref;
+const canonicalPath = page === 'other' ? undefined : route(locale);
+const canonical = `${profile.canonicalUrl}${canonicalPath ?? homeHref(locale)}`;
+const fonts =
+  locale === 'vi'
+    ? [vietnameseText, vietnameseTextMarks, vietnameseBold, vietnameseBoldMarks]
+    : [jakartaLatin, geistLatin];
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.displayName,
   alternateName: [profile.vietnameseName, profile.handle],
-  jobTitle: profile.headline,
+  jobTitle: profile.headline[locale],
+  description: profile.summary[locale],
+  knowsAbout: capabilities.flatMap((group) => group.skills),
   url: profile.canonicalUrl,
   email: profile.email,
   sameAs: profile.socials.map(({ href }) => href),
@@ -41,22 +51,24 @@ const person = {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {import.meta.env.DEV && <meta name="robots" content="noindex, nofollow" />}
+    {(import.meta.env.DEV || page === 'other') && (
+      <meta name="robots" content="noindex, nofollow" />
+    )}
     <link rel="canonical" href={canonical} />
     <link
       rel="alternate"
       hreflang="en"
-      href={`${profile.canonicalUrl}${enHref}`}
+      href={`${profile.canonicalUrl}${route('en')}`}
     />
     <link
       rel="alternate"
       hreflang="vi"
-      href={`${profile.canonicalUrl}${viHref}`}
+      href={`${profile.canonicalUrl}${route('vi')}`}
     />
     <link
       rel="alternate"
       hreflang="x-default"
-      href={`${profile.canonicalUrl}${enHref}`}
+      href={`${profile.canonicalUrl}${route('en')}`}
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="mich43l" />
@@ -74,112 +86,24 @@ const person = {
       name="twitter:image"
       content={`${profile.canonicalUrl}/brand/og-image.png`}
     />
-    <meta name="theme-color" content="#0c0a13" />
+    <meta name="theme-color" content="#0d0a15" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
-    <link
-      rel="preload"
-      href="/fonts/geist-latin-wght-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    {fonts.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
     <script src="/scripts/theme.js" is:inline></script>
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
     <a class="skip" href="#main">
-      Skip to content
+      {t.skip}
     </a>
-    <header class="site-header">
-      <div class="container nav">
-        <a
-          class="brand"
-          href={locale === 'vi' ? '/vi/' : '/'}
-          aria-label="mich43l home"
-        >
-          <img src="/brand/mich43l-mark.svg" alt="" width="36" height="36" />
-          <span>mich43l</span>
-        </a>
-        <button
-          class="mobile-toggle"
-          type="button"
-          aria-controls="primary-nav"
-          aria-expanded="false"
-          aria-label="Open navigation"
-          data-menu-toggle
-        >
-          <span aria-hidden="true">☰</span>
-        </button>
-        <div class="nav-right" id="primary-nav" data-menu>
-          <nav class="nav-links" aria-label="Primary navigation">
-            <a
-              href={locale === 'vi' ? '/vi/' : '/'}
-              aria-current={!isPortfolio ? 'page' : undefined}
-            >
-              {t.home}
-            </a>
-            <a
-              href={locale === 'vi' ? '/vi/portfolio/' : '/portfolio/'}
-              aria-current={isPortfolio ? 'page' : undefined}
-            >
-              {t.experience}
-            </a>
-            <a href={locale === 'vi' ? '/vi/#work' : '/#work'}>{t.work}</a>
-            <a
-              href="https://apexvoid.net"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              ApexVoid ↗
-            </a>
-            <a href={locale === 'vi' ? '/vi/#contact' : '/#contact'}>
-              {t.contact}
-            </a>
-          </nav>
-          <div class="nav-tools">
-            <a href={enHref} lang="en">
-              EN
-              <span class="sr-only">English</span>
-            </a>
-            <a href={viHref} lang="vi">
-              VI
-              <span class="sr-only">Tiếng Việt</span>
-            </a>
-            <label class="sr-only" for="theme-choice">
-              {t.theme}
-            </label>
-            <select class="theme-select" id="theme-choice" data-theme-select>
-              <option value="system">{t.system}</option>
-              <option value="dark">{t.dark}</option>
-              <option value="light">{t.light}</option>
-            </select>
-          </div>
-        </div>
-      </div>
-    </header>
+    <Header locale={locale} page={page} />
     <main id="main">
       <slot />
     </main>
-    <footer class="footer">
-      <div class="container footer-inner">
-        <a class="brand" href={locale === 'vi' ? '/vi/' : '/'}>
-          <img src="/brand/mich43l-mark.svg" alt="" width="30" height="30" />
-          <span>mich43l</span>
-        </a>
-        <span>{t.footer}</span>
-        <span>
-          © {new Date().getFullYear()} Michael Dang ·{' '}
-          <a
-            href="https://apexvoid.net"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Founder of ApexVoid
-          </a>
-        </span>
-      </div>
-    </footer>
-    <script src="/scripts/site.js" defer></script>
+    <Footer locale={locale} />
+    <script src="/scripts/site.js" defer is:inline></script>
   </body>
 </html>

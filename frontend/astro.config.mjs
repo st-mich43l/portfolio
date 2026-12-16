@@ -6,6 +6,7 @@ export default defineConfig({
   site: 'https://mich43l.pro',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
+  devToolbar: { enabled: false },
   vite: { plugins: [tailwindcss()] },
 });

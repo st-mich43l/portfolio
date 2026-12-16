@@ -1,0 +1,47 @@
+---
+import { awards, certifications, education } from '../data/content';
+import { copy, type Locale } from '../i18n/copy';
+import { formatPeriod } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  detailed?: boolean;
+}
+const { locale, detailed = false } = Astro.props;
+const t = copy[locale];
+const recognised = [
+  { title: t.certifications, items: certifications },
+  { title: t.awards, items: awards },
+];
+---
+
+<div class="background-grid">
+  <div class="education">
+    <h3>{t.education}</h3>
+    <ul>
+      {education.map((item) => (
+        <li>
+          <p class="meta">{formatPeriod(item.start, item.end, locale)}</p>
+          <p class="item-title">{item.subject[locale]}</p>
+          <p>{item.place}</p>
+          {detailed && item.details.length > 0 && (
+            <p>{item.details.map((detail) => detail[locale]).join(' · ')}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+  {recognised.map((group) => (
+    <div>
+      <h3>{group.title}</h3>
+      <ul>
+        {group.items.map((item) => (
+          <li>
+            <p class="meta">{item.year}</p>
+            <p class="item-title">{item.name[locale]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>

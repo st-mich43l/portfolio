@@ -1,7 +1,7 @@
 {
   "name": "portfolio-frontend",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "packageManager": "pnpm@12.28.0",
   "type": "module",
   "engines": {
@@ -14,10 +14,11 @@
     "check": "astro check",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --project=chromium",
     "test:artifacts": "node scripts/check-artifacts.mjs",
     "test:budgets": "node scripts/check-budgets.mjs",
-    "format:check": "prettier --check \"src/**/*.{astro,ts,css}\" \"tests/**/*.{ts,mjs}\" \"scripts/**/*.mjs\" \"*.{js,json,mjs,ts}\""
+    "format:check": "prettier --check \"src/**/*.{astro,ts,css}\" \"tests/**/*.{ts,mjs}\" \"public/scripts/*.js\" \"scripts/**/*.mjs\" \"*.{js,json,mjs,ts}\"",
+    "test:visual": "VISUAL=1 playwright test --project=visual"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

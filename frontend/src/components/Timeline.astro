@@ -1,0 +1,58 @@
+---
+import { experience } from '../data/content';
+import { copy, type Locale } from '../i18n/copy';
+import { formatPeriod } from '../i18n/routes';
+import Emphasis from './Emphasis.astro';
+
+interface Props {
+  locale: Locale;
+  detailed?: boolean;
+}
+const { locale, detailed = false } = Astro.props;
+const t = copy[locale];
+---
+
+<ol class="timeline">
+  {experience.map((item) => (
+    <li class="timeline-item" data-employer={item.id}>
+      <p class="timeline-period">
+        {formatPeriod(item.start, item.end, locale)}
+      </p>
+      <span
+        class:list={['timeline-marker', { current: !item.end }]}
+        aria-hidden="true"
+      />
+      <div class="timeline-body">
+        <h3>{item.role}</h3>
+        <p class="timeline-company">{item.company}</p>
+        <p class="timeline-positioning">{item.positioning[locale]}</p>
+        <ul>
+          {item.highlights.map((statement) => (
+            <li>
+              <Emphasis text={statement.text[locale]} />
+            </li>
+          ))}
+        </ul>
+        {detailed && item.more.length > 0 && (
+          <details>
+            <summary>
+              {t.moreRole} ({item.more.length})
+            </summary>
+            <ul>
+              {item.more.map((statement) => (
+                <li>
+                  <Emphasis text={statement.text[locale]} />
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        {item.recognition && (
+          <p class="timeline-recognition">
+            {t.recognitionLabel}: {item.recognition[locale]}
+          </p>
+        )}
+      </div>
+    </li>
+  ))}
+</ol>

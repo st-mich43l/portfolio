@@ -5,7 +5,7 @@ Static professional portfolio for Michael Dang (Đặng Bảo Phong), DevOps and
 ## Stack
 
 - Astro static site generation with strict TypeScript.
-- Tailwind CSS 4 build integration and semantic CSS variables.
+- Tailwind CSS 4 (theme and reset layers) and semantic CSS variables.
 - English (`/`) and Vietnamese (`/vi/`) routes, with portfolio pages at `/portfolio/` and `/vi/portfolio/`.
 - Vitest unit tests and Playwright browser checks.
 - Node.js 22.23.4 and pnpm 12.28.0, matching the ApexVoid Web build tooling.
@@ -36,25 +36,13 @@ pnpm test:budgets
 pnpm test:e2e
 ```
 
-The build emits a static site into `frontend/dist/`. `version.json` includes a real build timestamp and uses `BUILD_COMMIT_SHA` when supplied by CI. The checked-in screenshots below were captured from the local Playwright preview. Lighthouse and production measurements remain release-review work.
+The build emits a static site into `frontend/dist/`. `version.json` includes a real build timestamp and uses `BUILD_COMMIT_SHA` when supplied by CI. Visual regression tests run in a container; see [docs/testing.md](docs/testing.md).
 
 ## Architecture
 
-Astro renders HTML at build time. Components and page content stay server-side; only the theme preference and mobile menu use small browser scripts. The same layout serves both locales. Shared approved professional content is in `frontend/src/data/content.ts`; translated UI text is in `frontend/src/i18n/copy.ts`. The public export contract is `publicProfile` in the content module.
+Astro renders HTML at build time. Components and page content stay server-side; only the theme preference and mobile menu use small browser scripts. One view per page type (`frontend/src/views/`) serves both locales. Professional content is in typed modules under `frontend/src/data/` (see [docs/content-guide.md](docs/content-guide.md)); translated UI text is in `frontend/src/i18n/copy.ts`. The public export contract is `publicProfile` in `data/content.ts`.
 
-See [docs/architecture.md](docs/architecture.md), [docs/design-system.md](docs/design-system.md), [docs/content-guide.md](docs/content-guide.md), [docs/testing.md](docs/testing.md), [docs/aws-deployment.md](docs/aws-deployment.md) and [docs/avp-1-audit.md](docs/avp-1-audit.md).
-
-## Screenshots
-
-Captured from the local Playwright preview for AVP-1 visual review. These are after screenshots; the baseline application was not launched, so before screenshots are unavailable.
-
-| English homepage · dark · desktop | English homepage · dark · mobile |
-| --- | --- |
-| ![English homepage in dark mode on desktop](docs/screenshots/home-en-dark-desktop.png) | ![English homepage in dark mode on mobile](docs/screenshots/home-en-dark-mobile.png) |
-
-| English homepage · light · desktop | Vietnamese portfolio · dark · mobile |
-| --- | --- |
-| ![English homepage in light mode on desktop](docs/screenshots/home-en-light-desktop.png) | ![Vietnamese portfolio in dark mode on mobile](docs/screenshots/portfolio-vi-dark-mobile.png) |
+See [docs/architecture.md](docs/architecture.md), [docs/design-system.md](docs/design-system.md), [docs/content-guide.md](docs/content-guide.md), [docs/testing.md](docs/testing.md) and [docs/aws-deployment.md](docs/aws-deployment.md).
 
 ## AWS deployment
 
@@ -68,4 +56,4 @@ The portfolio is the canonical personal profile. ApexVoid appears only as a foun
 
 ## Version
 
-Frontend version: **0.2.0**. Release notes are in [CHANGELOG.md](CHANGELOG.md).
+Frontend version: **0.2.1**. Release notes are in [CHANGELOG.md](CHANGELOG.md).

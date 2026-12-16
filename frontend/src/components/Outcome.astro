@@ -1,0 +1,27 @@
+---
+import { formatMetric, metric } from '../data/content';
+import type { Locale } from '../i18n/copy';
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  locale: Locale;
+}
+const { id, locale } = Astro.props;
+const item = metric(id);
+const { from, value } = formatMetric(item, locale);
+---
+
+<p class="outcome">
+  <strong>
+    {from && (
+      <>
+        {from}
+        <Icon name="arrow-right" size={20} />
+        <span class="sr-only">{locale === 'vi' ? 'còn' : 'to'}</span>
+      </>
+    )}
+    {value}
+  </strong>
+  <span>{item.label[locale]}</span>
+</p>
