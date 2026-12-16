@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.2.1 — AVP-1.1 visual refinement (Unreleased)
+
+### Changed
+- Hero leads with the name as the only `h1`; the slogan moved to the footer. Two-column layout with a framed portrait replaces the arch.
+- Typography is Plus Jakarta Sans, Geist Sans and Geist Mono with a fluid scale. Headings no longer render at the reset weight of 400.
+- Architectural Amethyst colour tokens for both themes.
+- Navigation with a segmented language switcher, an icon theme control (light, dark, system) and a résumé button; redesigned mobile menu.
+- New monogram, favicon, wordmarks, social card and touch icon.
+- Every section and page redesigned; English and Vietnamese now share one view per page type.
+- Fonts and the portrait are fingerprinted under `/_astro/`; the portrait is served in responsive sizes.
+
+### Added
+- Problem, contribution and reported-figure fields for projects, restated from the recorded summaries and highlights.
+- ApexVoid and product marks, Lucide icons for links.
+- Visual regression baselines, wider browser coverage and `scripts/serve-dist.mjs`.
+
+### Fixed
+- Skip link, navigation labels and footer text are translated on Vietnamese pages.
+- Timeline bullets are visible again; section headers no longer collapse at tablet widths.
+- The menu stays usable without JavaScript.
+- 404 pages are `noindex` and left out of the sitemap.
+- CI installs pnpm before `setup-node` uses its cache.
+
 ## 0.2.0 — AVP-1 (Unreleased)
 
 ### Added

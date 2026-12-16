@@ -2,7 +2,7 @@
 
 ## Rendering model
 
-Astro emits static HTML for `/`, `/portfolio/`, `/vi/` and `/vi/portfolio/`. The pages use a shared Astro layout; route content and translation dictionaries are typed TypeScript modules. The profile image, fonts, résumé and scripts are self-hosted. No React runtime, client router, backend, database, analytics or ApexVoid runtime request is required. pnpm 12.28.0 is pinned to align with the existing ApexVoid Web workspace and reuse its compatible locked dependency graph.
+Astro emits static HTML for `/`, `/portfolio/`, `/vi/` and `/vi/portfolio/`. Each route file selects a shared view in `src/views/` and a locale; content and translation dictionaries are typed TypeScript modules. The profile image, fonts, résumé and scripts are self-hosted. No React runtime, client router, backend, database, analytics or ApexVoid runtime request is required. pnpm 12.28.0 is pinned to align with the existing ApexVoid Web workspace and reuse its compatible locked dependency graph.
 
 The theme and mobile-menu behaviors use small progressive-enhancement scripts in `frontend/public/scripts/`. Static content remains present without JavaScript. The initial stylesheet defaults to dark and follows the system color preference when no explicit user theme has been applied; the theme script reads the local preference before the browser paints the body.
 
