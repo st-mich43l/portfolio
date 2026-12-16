@@ -5,12 +5,7 @@
  * commit. Neither site calls the other at runtime.
  */
 import { capabilities } from './background';
-import {
-  formatMetric,
-  metric,
-  resumeSource,
-  type MetricId,
-} from './metrics';
+import { formatMetric, metric, resumeSource, type MetricId } from './metrics';
 import { profile } from './profile';
 import { projects } from './projects';
 import {
