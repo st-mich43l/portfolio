@@ -1,0 +1,22 @@
+---
+import { capabilities } from '../data/content';
+import { copy, type Locale } from '../i18n/copy';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = copy[locale];
+---
+
+<dl class="skill-table">
+  {capabilities.map((group) => (
+    <div class:list={{ specialized: group.specialized }}>
+      <dt>
+        {group.name[locale]}
+        {group.specialized && <span>{t.specialized}</span>}
+      </dt>
+      <dd>{group.skills.join(' · ')}</dd>
+    </div>
+  ))}
+</dl>

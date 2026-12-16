@@ -1,0 +1,34 @@
+---
+import { formatMetric, impactMetrics, metric } from '../data/content';
+import { copy, type Locale } from '../i18n/copy';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = copy[locale];
+---
+
+<section class="impact" aria-labelledby="impact-title">
+  <div class="container">
+    <h2 class="eyebrow" id="impact-title">
+      {t.impact}
+    </h2>
+    <ul>
+      {impactMetrics.map((id) => {
+        const item = metric(id);
+        return (
+          <li data-metric={id}>
+            <p class="impact-value">{formatMetric(item, locale).value}</p>
+            <p class="impact-label">{item.label[locale]}</p>
+            <p class="impact-context">
+              {item.context[locale].split(' · ').map((part) => (
+                <span>{part}</span>
+              ))}
+            </p>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

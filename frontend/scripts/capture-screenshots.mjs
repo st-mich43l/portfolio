@@ -24,9 +24,12 @@ const shots = [
   ['404-desktop-dark', '/404.html', desktop, 'dark'],
 ];
 const sections = [
-  ['section-career', '/portfolio/', '[aria-labelledby="career-title"]'],
-  ['section-projects', '/portfolio/', '#projects'],
-  ['section-apexvoid', '/', '[aria-labelledby="ecosystem-title"]'],
+  ['section-impact', '/', '.impact'],
+  ['section-career', '/portfolio/', '#career'],
+  ['section-experience', '/', '#experience'],
+  ['section-projects', '/', '#work'],
+  ['section-project-details', '/portfolio/', '#projects'],
+  ['section-apexvoid', '/', '.ecosystem'],
   ['section-footer', '/', 'footer'],
 ];
 

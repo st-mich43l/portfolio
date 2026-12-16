@@ -5,7 +5,7 @@ import geistLatin from '../assets/fonts/geist-latin-wght-normal.woff2?url';
 import geistVietnamese from '../assets/fonts/geist-vietnamese-wght-normal.woff2?url';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { profile } from '../data/content';
+import { capabilities, profile } from '../data/content';
 import { copy, type Locale } from '../i18n/copy';
 import { homeHref, portfolioHref } from '../i18n/routes';
 import '../styles/global.css';
@@ -33,7 +33,9 @@ const person = {
   '@type': 'Person',
   name: profile.displayName,
   alternateName: [profile.vietnameseName, profile.handle],
-  jobTitle: profile.headline,
+  jobTitle: profile.headline[locale],
+  description: profile.summary[locale],
+  knowsAbout: capabilities.flatMap((group) => group.skills),
   url: profile.canonicalUrl,
   email: profile.email,
   sameAs: profile.socials.map(({ href }) => href),

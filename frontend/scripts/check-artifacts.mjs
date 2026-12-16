@@ -82,4 +82,19 @@ for (const htmlFile of htmlFiles) {
     await access(resolve(dist, object));
   }
 }
+// Publication safety: no private contact details and no unreviewed documents.
+const published = await readdir(dist, { recursive: true });
+const pdfs = published.filter((path) => path.endsWith('.pdf'));
+if (pdfs.join() !== 'resume.pdf')
+  throw new Error(`Unexpected PDF in the public artifact: ${pdfs.join(', ')}`);
+for (const path of published.filter((p) =>
+  /\.(html|js|json|txt|xml)$/.test(p),
+)) {
+  const source = await readFile(resolve(dist, path), 'utf8');
+  if (/(?<![\d./])(?:\+84|0)\d{9}(?!\d)/.test(source))
+    throw new Error(`Phone number in public artifact: ${path}`);
+  for (const [address] of source.matchAll(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi))
+    if (address !== 'michaeldang.general@gmail.com')
+      throw new Error(`Unapproved email address in public artifact: ${path}`);
+}
 console.log(`Artifact check passed for ${required.length} required objects.`);

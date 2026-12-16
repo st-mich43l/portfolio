@@ -1,42 +1,30 @@
 ---
+import Background from '../components/Background.astro';
 import ContactSection from '../components/ContactSection.astro';
+import Emphasis from '../components/Emphasis.astro';
+import Expertise from '../components/Expertise.astro';
 import Icon from '../components/Icon.astro';
 import Outcome from '../components/Outcome.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Timeline from '../components/Timeline.astro';
-import {
-  credentials,
-  education,
-  profile,
-  projects,
-  skillGroups,
-} from '../data/content';
+import { profile, projectAnchor, projects } from '../data/content';
 import { copy, type Locale } from '../i18n/copy';
-import { homeHref } from '../i18n/routes';
+import { formatPeriod, homeHref } from '../i18n/routes';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const vi = locale === 'vi';
 const t = copy[locale];
-const title = vi
-  ? 'Kinh nghiệm & Dự án — Đặng Bảo Phong'
-  : 'Experience & Engineering Work — Michael Dang';
-const description = vi
-  ? 'Lịch sử nghề nghiệp, dự án kỹ thuật, học vấn và công nghệ của Đặng Bảo Phong.'
-  : 'Career history, engineering projects, education and selected technologies for Michael Dang.';
+const title = `${t.portfolioTitle} — ${t.name}`;
+const description = `${t.name}, ${profile.headline[locale]}. ${t.portfolioLede}`;
 const anchors = [
   { href: '#career', label: t.careerLabel },
   { href: '#projects', label: t.projectsLabel },
-  { href: '#skills', label: t.skills },
+  { href: '#skills', label: t.expertiseLabel },
   { href: '#background', label: t.backgroundLabel },
 ];
-const credentialGroups = [
-  { kind: 'certification', title: t.certifications },
-  { kind: 'award', title: t.awards },
-] as const;
 ---
 
 <BaseLayout
@@ -88,33 +76,60 @@ const credentialGroups = [
         id="projects-title"
         label={t.projectsLabel}
         title={t.projectsTitle}
-        intro={t.projectsIntro}
       />
       <div class="case-list">
         {projects.map((project) => (
-          <article class="case">
+          <article class="case" id={projectAnchor(project.id)}>
             <div class="case-head">
-              <p class="meta">{vi ? project.periodVi : project.period}</p>
-              <h3>{project.title}</h3>
-              <p>{vi ? project.descriptionVi : project.description}</p>
-              {project.outcome && (
-                <Outcome outcome={project.outcome} locale={locale} />
+              <p class="meta">
+                {project.domain[locale]}
+                {project.start &&
+                  ` · ${formatPeriod(project.start, project.end, locale)}`}
+              </p>
+              <h3>{project.name[locale]}</h3>
+              {project.subtitle && (
+                <p class="case-subtitle">{project.subtitle[locale]}</p>
+              )}
+              <p class="project-role">{project.role[locale]}</p>
+              {project.outcomes.map((id) => (
+                <Outcome id={id} locale={locale} />
+              ))}
+              {project.outcomeNote && (
+                <p class="outcome-note">{project.outcomeNote[locale]}</p>
               )}
             </div>
-            <dl class="case-facts">
-              <div>
-                <dt>{t.problem}</dt>
-                <dd>{vi ? project.problemVi : project.problem}</dd>
-              </div>
-              <div>
-                <dt>{t.contribution}</dt>
-                <dd>{vi ? project.contributionVi : project.contribution}</dd>
-              </div>
-              <div>
-                <dt>{t.stack}</dt>
-                <dd class="stack">{project.technologies.join('\u00a0· ')}</dd>
-              </div>
-            </dl>
+            <div class="case-body">
+              <p>
+                <Emphasis text={project.summary.text[locale]} />
+              </p>
+              {project.highlights.length > 0 && (
+                <ul>
+                  {project.highlights.map((item) => (
+                    <li>
+                      <Emphasis text={item.text[locale]} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p class="stack">
+                <span class="sr-only">{t.stack}: </span>
+                {project.stack.join(' · ')}
+              </p>
+              {project.links && (
+                <p class="project-links">
+                  {project.links.map((link) => (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link.label[locale]}
+                      <Icon name="arrow-up-right" size={16} />
+                    </a>
+                  ))}
+                </p>
+              )}
+            </div>
           </article>
         ))}
       </div>
@@ -125,18 +140,10 @@ const credentialGroups = [
     <div class="container">
       <SectionHeading
         id="skills-title"
-        label={t.skillsLabel}
-        title={t.skills}
-        intro={t.skillsIntro}
+        label={t.expertiseLabel}
+        title={t.expertise}
       />
-      <dl class="skill-table">
-        {skillGroups.map((group) => (
-          <div>
-            <dt>{vi ? group.nameVi : group.name}</dt>
-            <dd>{group.skills.join('\u00a0· ')}</dd>
-          </div>
-        ))}
-      </dl>
+      <Expertise locale={locale} />
     </div>
   </section>
 
@@ -147,37 +154,7 @@ const credentialGroups = [
         label={t.backgroundLabel}
         title={t.background}
       />
-      <div class="background-grid">
-        <div class="education">
-          <h3>{t.education}</h3>
-          <ul>
-            {education.map((item) => (
-              <li>
-                <p class="meta">{vi ? item.periodVi : item.period}</p>
-                <p class="item-title">{vi ? item.subjectVi : item.subject}</p>
-                <p>{item.place}</p>
-                {item.details.length > 0 && (
-                  <p>{(vi ? item.detailsVi : item.details).join('\u00a0· ')}</p>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-        {credentialGroups.map((group) => (
-          <div>
-            <h3>{group.title}</h3>
-            <ul>
-              {credentials
-                .filter((item) => item.kind === group.kind)
-                .map((item) => (
-                  <li>
-                    <p class="item-title">{vi ? item.vi : item.en}</p>
-                  </li>
-                ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      <Background locale={locale} detailed />
     </div>
   </section>
 

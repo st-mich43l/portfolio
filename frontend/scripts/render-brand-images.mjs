@@ -30,7 +30,7 @@ const card = `<style>${faces}
   h1 { font: 700 82px/1.1 J; letter-spacing: -.032em; margin-top: 18px; }
   h1 span { color: #b49afa; }
   h2 { font: 600 34px/1.3 J; letter-spacing: -.015em; margin-top: 8px; }
-  p { color: #b4abbf; font-size: 23px; margin-top: 18px; }
+  p { color: #b4abbf; font-size: 18px; white-space: nowrap; margin-top: 18px; }
   .host { font: 400 18px M; color: #b4abbf; margin-top: 56px; }
   figure { position: absolute; z-index: 1; right: 96px; top: 75px; padding: 10px; width: 384px; height: 480px; border: 1px solid #5a466f; border-radius: 20px; background: #17111f; }
   img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%; border-radius: 12px; }
@@ -39,7 +39,7 @@ const card = `<style>${faces}
   <p class="eyebrow">ENGINEER &amp; FOUNDER</p>
   <h1>Michael Dang<span>.</span></h1>
   <h2>DevOps &amp; Platform Engineer</h2>
-  <p>Infrastructure, platforms and automation.</p>
+  <p>Cloud Architecture · Distributed Systems · Infrastructure Automation</p>
   <p class="host">mich43l.pro</p>
 </div>
 <figure><img src="${portrait}"></figure>`;

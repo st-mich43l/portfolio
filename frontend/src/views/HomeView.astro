@@ -1,18 +1,16 @@
 ---
 import { Image } from 'astro:assets';
 import avatar from '../assets/images/portrait.webp';
+import Background from '../components/Background.astro';
 import ContactSection from '../components/ContactSection.astro';
+import Expertise from '../components/Expertise.astro';
 import Icon from '../components/Icon.astro';
-import Outcome from '../components/Outcome.astro';
+import ImpactStrip from '../components/ImpactStrip.astro';
+import ProjectShowcase from '../components/ProjectShowcase.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import Timeline from '../components/Timeline.astro';
-import {
-  apexVoidProducts,
-  capabilities,
-  profile,
-  projects,
-} from '../data/content';
+import { apexVoidProducts, profile } from '../data/content';
 import { copy, type Locale } from '../i18n/copy';
 import { portfolioHref } from '../i18n/routes';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -21,15 +19,9 @@ interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const vi = locale === 'vi';
 const t = copy[locale];
-const title = vi
-  ? 'Đặng Bảo Phong (mich43l) — Kỹ sư DevOps & Nền tảng'
-  : 'Michael Dang (mich43l) — DevOps & Platform Engineer';
-const description = vi
-  ? 'Đặng Bảo Phong là kỹ sư DevOps và nền tảng, tập trung vào tự động hóa hạ tầng, hệ thống phân tán và vận hành phần mềm đáng tin cậy.'
-  : 'Michael Dang is a DevOps and platform engineer focused on infrastructure automation, distributed systems and reliable software delivery.';
-const featured = projects.filter((project) => project.featured);
+const title = `${t.name} (mich43l) — ${profile.headline[locale]}`;
+const description = profile.summary[locale];
 ---
 
 <BaseLayout locale={locale} page="home" title={title} description={description}>
@@ -43,8 +35,13 @@ const featured = projects.filter((project) => project.featured);
             .
           </span>
         </h1>
-        <p class="hero-role">{t.role}</p>
-        <p class="hero-intro">{t.intro}</p>
+        <p class="hero-role">{profile.headline[locale]}</p>
+        <ul class="hero-disciplines">
+          {profile.disciplines.map((item) => (
+            <li>{item[locale]}</li>
+          ))}
+        </ul>
+        <p class="hero-intro">{profile.summary[locale]}</p>
         <p class="founder">
           {t.founder}
           <a
@@ -99,35 +96,14 @@ const featured = projects.filter((project) => project.featured);
           <span class="corner bottom-left" aria-hidden="true"></span>
           <span class="corner bottom-right" aria-hidden="true"></span>
         </div>
-        <figcaption>
-          <span>{t.portraitCaption}</span>
-          <span>{t.country}</span>
-        </figcaption>
+        <figcaption>{profile.tagline[locale]}</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section capabilities" aria-labelledby="capabilities-title">
-    <div class="container">
-      <SectionHeading
-        id="capabilities-title"
-        label={t.practiceLabel}
-        title={t.capabilities}
-        intro={t.capabilitiesIntro}
-      />
-      <ul class="capability-list">
-        {capabilities.map((item) => (
-          <li>
-            <Icon name={item.icon} size={26} />
-            <h3>{vi ? item.titleVi : item.title}</h3>
-            <p>{vi ? item.detailVi : item.detail}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <ImpactStrip locale={locale} />
 
-  <section class="section band" id="work" aria-labelledby="work-title">
+  <section class="section" id="work" aria-labelledby="work-title">
     <div class="container">
       <SectionHeading
         id="work-title"
@@ -135,44 +111,37 @@ const featured = projects.filter((project) => project.featured);
         title={t.selected}
         intro={t.selectedIntro}
       />
-      <div class="feature-grid">
-        {featured.map((project) => (
-          <article class="feature">
-            <p class="meta">{vi ? project.periodVi : project.period}</p>
-            <h3>{project.title}</h3>
-            <p class="feature-problem">
-              {vi ? project.problemVi : project.problem}
-            </p>
-            <p>{vi ? project.contributionVi : project.contribution}</p>
-            <div class="feature-foot">
-              {project.outcome && (
-                <Outcome outcome={project.outcome} locale={locale} />
-              )}
-              <p class="stack">{project.technologies.join('\u00a0· ')}</p>
-            </div>
-          </article>
-        ))}
-      </div>
+      <ProjectShowcase locale={locale} />
       <a class="text-link" href={`${portfolioHref(locale)}#projects`}>
-        {t.allExperience}
+        {t.allProjects}
         <Icon name="arrow-right" />
       </a>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="career-title">
+  <section class="section band" id="experience" aria-labelledby="career-title">
     <div class="container">
       <SectionHeading
         id="career-title"
         label={t.careerLabel}
         title={t.career}
-        intro={t.careerHome}
       />
       <Timeline locale={locale} />
       <a class="text-link" href={portfolioHref(locale)}>
         {t.allExperience}
         <Icon name="arrow-right" />
       </a>
+    </div>
+  </section>
+
+  <section class="section" id="expertise" aria-labelledby="expertise-title">
+    <div class="container">
+      <SectionHeading
+        id="expertise-title"
+        label={t.expertiseLabel}
+        title={t.expertise}
+      />
+      <Expertise locale={locale} />
     </div>
   </section>
 
@@ -220,14 +189,27 @@ const featured = projects.filter((project) => project.featured);
                 loading="lazy"
               />
               <span class="product-name">{product.name}</span>
-              <span class="product-detail">
-                {vi ? product.detailVi : product.detail}
-              </span>
+              <span class="product-detail">{product.detail[locale]}</span>
               <span class="product-host">{new URL(product.href).host}</span>
             </a>
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section
+    class="section recognition"
+    id="recognition"
+    aria-labelledby="background-title"
+  >
+    <div class="container">
+      <SectionHeading
+        id="background-title"
+        label={t.backgroundLabel}
+        title={t.background}
+      />
+      <Background locale={locale} />
     </div>
   </section>
 

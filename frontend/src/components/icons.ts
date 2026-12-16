@@ -17,14 +17,7 @@ export const icons = {
   'arrow-up-right': '<path d="M7 7h10v10" /> <path d="M7 17 17 7" />',
   download:
     '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" />',
-  'server-cog':
-    '<circle cx="12" cy="12" r="3" /> <path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5" /> <path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5" /> <path d="M6 6h.01" /> <path d="M6 18h.01" /> <path d="m15.7 13.4-.9-.3" /> <path d="m9.2 10.9-.9-.3" /> <path d="m10.6 15.7.3-.9" /> <path d="m13.6 15.7-.4-1" /> <path d="m10.8 9.3-.4-1" /> <path d="m8.3 13.6 1-.4" /> <path d="m14.7 10.8 1-.4" /> <path d="m13.4 8.3-.3.9" />',
-  layers:
-    '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /> <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /> <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />',
-  network:
-    '<rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" />',
-  headset:
-    '<path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" /> <path d="M21 16v2a4 4 0 0 1-4 4h-5" />',
+  code: '<polyline points="16 18 22 12 16 6" /> <polyline points="8 6 2 12 8 18" />',
 } as const;
 
 export type IconName = keyof typeof icons;

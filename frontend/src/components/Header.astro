@@ -48,13 +48,13 @@ const route = page === 'portfolio' ? portfolioHref : homeHref;
         <a href={home} aria-current={page === 'home' ? 'page' : undefined}>
           {t.home}
         </a>
+        <a href={`${home}#work`}>{t.work}</a>
         <a
           href={portfolioHref(locale)}
           aria-current={page === 'portfolio' ? 'page' : undefined}
         >
           {t.experience}
         </a>
-        <a href={`${home}#work`}>{t.work}</a>
         <a
           href="https://apexvoid.net"
           target="_blank"
