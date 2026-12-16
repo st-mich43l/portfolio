@@ -18,6 +18,7 @@ There is no runtime call between the sites, no file is published on `mich43l.pro
 | `identity` | handle, display name, Vietnamese name, canonical URL |
 | `localized.en` / `.vi` | headline, founder title, founder introduction, portfolio URL |
 | `disciplines[]` | up to four localized terms |
+| `metricsAsOf` | the month the figures are stated for, `YYYY-MM` |
 | `metrics[]` (4) | id, value, unit, whether approximate, the employer or project it belongs to, and localized display value, label and context |
 | `capabilities[]` (4) | area name and technologies, each one listed in the skills table |
 | `featuredProjects[]` (4) | name, category, role, summary, technologies, optional outcome, portfolio anchor per language, source and website links |

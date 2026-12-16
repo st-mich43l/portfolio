@@ -5,7 +5,12 @@
  * commit. Neither site calls the other at runtime.
  */
 import { capabilities } from './background';
-import { formatMetric, metric, type MetricId } from './metrics';
+import {
+  formatMetric,
+  metric,
+  resumeSource,
+  type MetricId,
+} from './metrics';
 import { profile } from './profile';
 import { projects } from './projects';
 import {
@@ -209,6 +214,7 @@ export function buildPublicProfile(
       profileUrl: `${origin}${prefix(locale)}/`,
     })),
     disciplines: from.profile.disciplines.map(pick),
+    metricsAsOf: resumeSource.date.slice(0, 7),
     metrics: impact.map(exportedMetric),
     capabilities: areas.map((area) => {
       const skills = new Set(

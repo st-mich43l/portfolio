@@ -73,6 +73,8 @@ export const publicProfileSchema = z.strictObject({
   }),
   localized: localized(entry),
   disciplines: z.array(text).min(1).max(4),
+  /** The month the figures are stated for. */
+  metricsAsOf: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
   metrics: z.array(metric).length(4),
   capabilities: z
     .array(z.strictObject({ id, name: text, technologies }))
