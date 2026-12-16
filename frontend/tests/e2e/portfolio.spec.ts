@@ -421,7 +421,6 @@ test('each locale loads its own typefaces', async ({ page }) => {
 
   expect(families(await loaded('/portfolio/'))).toEqual([
     'Geist',
-    'Geist Mono',
     'Plus Jakarta Sans',
   ]);
 });

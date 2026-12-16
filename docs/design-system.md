@@ -38,7 +38,7 @@ Light `#8B5CF6` does not reach 4.5:1 on the light background for small text, so 
 
 ## Type
 
-Plus Jakarta Sans for headings, Geist Sans for body and interface text, Geist Mono for metadata. All are self-hosted variable WOFF2 (Latin and Vietnamese subsets) in `src/assets/fonts/`, fingerprinted into `/_astro/` at build time. SIL OFL notices are published under `/fonts/`. Metric-matched Arial fallbacks limit layout shift.
+Plus Jakarta Sans for headings, Geist Sans for body, interface text and metadata. No monospaced face: the owner found it stiff. All are self-hosted variable WOFF2 (Latin and Vietnamese subsets) in `src/assets/fonts/`, fingerprinted into `/_astro/` at build time. SIL OFL notices are published under `/fonts/`. Metric-matched Arial fallbacks limit layout shift.
 
 Vietnamese pages use Be Vietnam Pro (400–700, Latin and Vietnamese subsets) for headings, body and metadata alike, with looser heading tracking and leading and a slightly smaller name. The faces above set Vietnamese marks unevenly, and their tight headings made word spaces disappear.
 
@@ -50,7 +50,7 @@ Vietnamese pages use Be Vietnam Pro (400–700, Latin and Vietnamese subsets) fo
 | Project heading | 19 → 24px | 600 |
 | Body | 15 → 17px, line-height 1.7 | 400 |
 | Navigation | 14 → 15px | 500 |
-| Metadata | 11 – 12px | 400 – 500 |
+| Metadata | 12 – 13px | 400 – 500 |
 
 Negative tracking is used on headings only. A browser test holds the main sizes inside these ranges.
 

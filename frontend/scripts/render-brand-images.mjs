@@ -7,10 +7,9 @@ const dataUrl = async (path, type) =>
   `data:${type};base64,${(await readFile(path)).toString('base64')}`;
 const font = (name) =>
   dataUrl(`src/assets/fonts/${name}-latin-wght-normal.woff2`, 'font/woff2');
-const [jakarta, geist, mono, portrait] = await Promise.all([
+const [jakarta, geist, portrait] = await Promise.all([
   font('plus-jakarta-sans'),
   font('geist'),
-  font('geist-mono'),
   dataUrl('src/assets/images/portrait.webp', 'image/webp'),
 ]);
 const mark = (size) =>
@@ -18,7 +17,6 @@ const mark = (size) =>
 const faces = `
   @font-face { font-family: J; src: url(${jakarta}); font-weight: 200 800; }
   @font-face { font-family: G; src: url(${geist}); font-weight: 100 900; }
-  @font-face { font-family: M; src: url(${mono}); font-weight: 100 900; }
   * { margin: 0; box-sizing: border-box; }
 `;
 const card = `<style>${faces}
@@ -26,12 +24,12 @@ const card = `<style>${faces}
   body::before { content: ''; position: absolute; inset: 0; background: radial-gradient(600px 460px at 78% 40%, rgb(121 81 210 / .32), transparent 70%); }
   body::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgb(180 154 250 / .09) 1px, transparent 1px), linear-gradient(90deg, rgb(180 154 250 / .09) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(520px 420px at 78% 45%, #000, transparent 75%); }
   .text { position: absolute; z-index: 1; left: 80px; top: 72px; bottom: 64px; display: flex; flex-direction: column; }
-  .eyebrow { font: 500 18px M; letter-spacing: .12em; color: #b49afa; margin-top: auto; }
+  .eyebrow { font: 500 18px G; letter-spacing: .12em; color: #b49afa; margin-top: auto; }
   h1 { font: 700 82px/1.1 J; letter-spacing: -.032em; margin-top: 18px; }
   h1 span { color: #b49afa; }
   h2 { font: 600 34px/1.3 J; letter-spacing: -.015em; margin-top: 8px; }
   p { color: #b4abbf; font-size: 18px; white-space: nowrap; margin-top: 18px; }
-  .host { font: 400 18px M; color: #b4abbf; margin-top: 56px; }
+  .host { font: 400 18px G; color: #b4abbf; margin-top: 56px; }
   figure { position: absolute; z-index: 1; right: 96px; top: 75px; padding: 10px; width: 384px; height: 480px; border: 1px solid #5a466f; border-radius: 20px; background: #17111f; }
   img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%; border-radius: 12px; }
 </style>

@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - Hero leads with the name as the only `h1`; the slogan moved to the footer. Two-column layout with a framed portrait replaces the arch.
-- Typography is Plus Jakarta Sans, Geist Sans and Geist Mono with a fluid scale. Headings no longer render at the reset weight of 400.
+- Typography is Plus Jakarta Sans and Geist Sans with a fluid scale. Headings no longer render at the reset weight of 400.
 - Architectural Amethyst colour tokens for both themes.
 - Navigation with a segmented language switcher, an icon theme control (light, dark, system) and a résumé button; redesigned mobile menu.
 - New monogram, favicon, wordmarks, social card and touch icon.

@@ -60,7 +60,6 @@ for (const [label, pattern] of [
   ['portrait', /^portrait\..+\.webp$/],
   ['Plus Jakarta Sans', /^plus-jakarta-sans-latin.+\.woff2$/],
   ['Geist', /^geist-latin.+\.woff2$/],
-  ['Geist Mono', /^geist-mono-latin.+\.woff2$/],
   ['Be Vietnam Pro', /^be-vietnam-pro-vietnamese-400.+\.woff2$/],
 ]) {
   const name = assets.find((asset) => pattern.test(asset));
