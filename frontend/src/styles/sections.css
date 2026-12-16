@@ -1143,3 +1143,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* The second ecosystem link sits on its own line and stays quieter. */
+.ecosystem-lead .founder-profile {
+  display: flex;
+  width: fit-content;
+  margin-top: 0;
+  color: var(--muted);
+}

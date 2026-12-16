@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.3.0 — AVP-4 public profile contract (Unreleased)
+
+### Added
+- A versioned public profile, `frontend/contract/public-profile.json` (schema 2.0.0), for the founder page on apexvoid.net: identity, introduction, four figures, four capability areas, four projects and professional links, in English and Vietnamese.
+- `pnpm export:public-profile`, and `pnpm check:public-profile` in CI, which fails when the committed file no longer matches the content.
+- A strict schema that rejects unlisted fields, other versions and non-HTTPS addresses.
+- A link from the ApexVoid section of the home page to `https://apexvoid.net/portfolio/`, in both languages.
+
+### Changed
+- The in-code `publicProfile` object (schema 1.1.0), which nothing consumed, is replaced by the contract above.
+
+### Deployment note
+- Deploy this after apexvoid.net serves `/portfolio/`; until then the new link leads to a 404.
+
 ## 0.2.1 — AVP-1.1 visual refinement and content modernization (Unreleased)
 
 ### Changed

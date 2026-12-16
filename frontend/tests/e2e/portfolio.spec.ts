@@ -592,3 +592,20 @@ test('directory routes and missing files keep static URL semantics', async ({
   const missing = await request.get('/missing-asset.js');
   expect(missing.status()).toBe(404);
 });
+
+test('the ApexVoid section links to its founder page in the same language', async ({
+  page,
+}) => {
+  for (const [path, prefix] of [
+    ['/', ''],
+    ['/vi/', '/vi'],
+  ] as const) {
+    await page.goto(path);
+    await expect(
+      page.locator('.ecosystem-lead .founder-profile'),
+    ).toHaveAttribute('href', `https://apexvoid.net${prefix}/portfolio/`);
+    await expect(
+      page.locator('.ecosystem-lead a[href="https://apexvoid.net"]'),
+    ).toHaveCount(1);
+  }
+});

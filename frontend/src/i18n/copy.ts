@@ -55,6 +55,7 @@ export const copy = {
     ecosystemIntro:
       'A small independent product ecosystem, shaped around practical software, clear systems and careful operations.',
     exploreApexVoid: 'Explore apexvoid.net',
+    founderProfile: 'Founder profile on ApexVoid',
     contactTitle: 'Let’s build reliable systems.',
     contactIntro:
       'For engineering, platform and architecture conversations, get in touch.',
@@ -135,6 +136,7 @@ export const copy = {
     ecosystemIntro:
       'Một hệ sinh thái sản phẩm độc lập tập trung vào phần mềm thực tiễn, hệ thống rõ ràng và vận hành cẩn trọng.',
     exploreApexVoid: 'Khám phá apexvoid.net',
+    founderProfile: 'Hồ sơ nhà sáng lập trên ApexVoid',
     contactTitle: 'Cùng xây dựng hệ thống đáng tin cậy.',
     contactIntro: 'Liên hệ để trao đổi về kỹ thuật, nền tảng và kiến trúc.',
     emailMe: 'Gửi email',

@@ -1,8 +1,4 @@
-import { capabilities } from './background';
-import { formatMetric, impactMetrics, metric } from './metrics';
-import { profile } from './profile';
-import { projects } from './projects';
-import { text, type Locale } from './types';
+import { text } from './types';
 
 export * from './architecture';
 export * from './background';
@@ -49,50 +45,3 @@ export const apexVoidProducts = [
 ];
 
 export const projectAnchor = (id: string) => `project-${id}`;
-
-const localizedProfile = (locale: Locale) => ({
-  headline: profile.headline[locale],
-  disciplines: profile.disciplines.map((item) => item[locale]),
-  tagline: profile.tagline[locale],
-  summary: profile.summary[locale],
-  capabilities: capabilities
-    .filter((item) => !item.specialized)
-    .map((item) => item.name[locale]),
-  selectedProjects: projects
-    .filter((project) => project.featured)
-    .map((project) => ({
-      id: project.id,
-      name: project.name[locale],
-      url: `${profile.canonicalUrl}${locale === 'vi' ? '/vi' : ''}/portfolio/#${projectAnchor(project.id)}`,
-    })),
-  achievements: impactMetrics.map((id) => {
-    const item = metric(id);
-    return {
-      id,
-      value: formatMetric(item, locale).value,
-      label: item.label[locale],
-      context: item.context[locale],
-    };
-  }),
-});
-
-/**
- * The allowlisted summary for the future apexvoid.net/portfolio/ page. It is
- * copied at that site's build time; neither site calls the other at runtime.
- */
-export const publicProfile = {
-  schemaVersion: '1.1.0',
-  handle: profile.handle,
-  displayName: profile.displayName,
-  canonicalUrl: profile.canonicalUrl,
-  localized: { en: localizedProfile('en'), vi: localizedProfile('vi') },
-  professionalLinks: {
-    github: 'https://github.com/st-mich43l',
-    linkedin: 'https://www.linkedin.com/in/mich43l',
-  },
-  ecosystem: {
-    name: 'ApexVoid',
-    url: 'https://apexvoid.net',
-    relationship: 'founder',
-  },
-} as const;

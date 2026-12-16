@@ -12,7 +12,8 @@ Professional content comes from the owner's résumé dated 2026-12-16 (`DANG-BAO
 | `experience.ts` | Employers, roles, dates and statements |
 | `projects.ts` | Projects, in display order |
 | `background.ts` | Capability groups, education, certifications, awards |
-| `content.ts` | Re-exports, ApexVoid products and the `publicProfile` contract |
+| `content.ts` | Re-exports and ApexVoid products |
+| `public-profile.ts` | The allowlisted export for apexvoid.net ([public-profile.md](public-profile.md)) |
 
 Each localized value carries `en` and `vi` together (`text(en, vi)`; `same(value)` for names and identifiers), so one locale cannot be updated without the other being visible in the same place. Interface labels are in `src/i18n/copy.ts`.
 
