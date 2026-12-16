@@ -68,6 +68,17 @@ locals {
   route53_record_names = distinct(length(var.route53_record_names) > 0 ? var.route53_record_names : [var.domain_name])
 }
 
+# Resolve Astro's directory index objects on the private S3 REST origin. The
+# rewrite only applies to extensionless page paths; assets and downloads keep
+# their exact keys.
+resource "aws_cloudfront_function" "static_routes" {
+  name    = "portfolio-static-routes"
+  runtime = "cloudfront-js-2.0"
+  publish = true
+  comment = "Resolve Astro directory routes for the static portfolio"
+  code    = file("${path.module}/cloudfront-static-routes.js")
+}
+
 resource "aws_s3_bucket" "site" {
   bucket = local.site_bucket_name
   tags   = var.tags
@@ -198,22 +209,27 @@ resource "aws_cloudfront_distribution" "site" {
   }
 
   default_cache_behavior {
-    allowed_methods  = ["GET", "HEAD"]
-    cached_methods   = ["GET", "HEAD"]
-    target_origin_id = local.origin_id
-    cache_policy_id  = aws_cloudfront_cache_policy.html.id
+    allowed_methods          = ["GET", "HEAD"]
+    cached_methods           = ["GET", "HEAD"]
+    target_origin_id         = local.origin_id
+    cache_policy_id          = aws_cloudfront_cache_policy.html.id
     origin_request_policy_id = data.aws_cloudfront_origin_request_policy.cors_s3_origin.id
 
     viewer_protocol_policy = "redirect-to-https"
     compress               = true
+
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.static_routes.arn
+    }
   }
 
   ordered_cache_behavior {
-    path_pattern     = "/assets/*"
-    allowed_methods  = ["GET", "HEAD"]
-    cached_methods   = ["GET", "HEAD"]
-    target_origin_id = local.origin_id
-    cache_policy_id  = aws_cloudfront_cache_policy.assets.id
+    path_pattern             = "/_astro/*"
+    allowed_methods          = ["GET", "HEAD"]
+    cached_methods           = ["GET", "HEAD"]
+    target_origin_id         = local.origin_id
+    cache_policy_id          = aws_cloudfront_cache_policy.assets.id
     origin_request_policy_id = data.aws_cloudfront_origin_request_policy.cors_s3_origin.id
 
     viewer_protocol_policy = "redirect-to-https"
@@ -232,14 +248,18 @@ resource "aws_cloudfront_distribution" "site" {
     minimum_protocol_version = "TLSv1.2_2021"
   }
 
-  dynamic "custom_error_response" {
-    for_each = var.enable_spa_fallback ? [403, 404] : []
-    content {
-      error_code            = custom_error_response.value
-      response_code         = 200
-      response_page_path    = "/${var.default_root_object}"
-      error_caching_min_ttl = 0
-    }
+  custom_error_response {
+    error_code            = 403
+    response_code         = 404
+    response_page_path    = "/404.html"
+    error_caching_min_ttl = 0
+  }
+
+  custom_error_response {
+    error_code            = 404
+    response_code         = 404
+    response_page_path    = "/404.html"
+    error_caching_min_ttl = 0
   }
 
   depends_on = [aws_acm_certificate_validation.site]

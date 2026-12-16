@@ -86,9 +86,9 @@ terraform init \
   -backend-config="dynamodb_table=terraform-state-lock"
 ```
 
-### Option B: backend.hcl (recommended for reuse)
+### Option B: existing backend configuration
 
-Fill out `infra/backend.hcl`, then run:
+Use the committed `infra/backend.hcl` and existing state key. Do not change its bucket, key, locking table, or workspace selection without an approved state migration. Initialize with:
 
 ```bash
 cd infra
@@ -111,7 +111,6 @@ site_bucket_name          = "portfolio.example.com"
 subject_alternative_names = ["www.example.com"]
 route53_record_names      = ["portfolio.example.com", "www.example.com"]
 price_class               = "PriceClass_100"
-enable_spa_fallback       = true
 enable_s3_versioning      = true
 default_root_object       = "index.html"
 
@@ -141,7 +140,6 @@ terraform apply \
   -var="subject_alternative_names=[\"www.example.com\"]" \
   -var="route53_record_names=[\"portfolio.example.com\",\"www.example.com\"]" \
   -var="price_class=PriceClass_100" \
-  -var="enable_spa_fallback=true" \
   -var="enable_s3_versioning=true" \
   -var="default_root_object=index.html" \
   -var='tags={env=\"prod\",project=\"portfolio\"}'
@@ -165,5 +163,6 @@ After apply, upload your static site to the S3 bucket output (`site_bucket_name`
 
 - ACM is created in `us-east-1` (required for CloudFront).
 - The S3 bucket is private; CloudFront access is enforced via OAC.
-- SPA fallback (403/404 -> `index.html`) is enabled by default.
+- The Astro static site uses a CloudFront Function for extensionless route-to-index resolution; missing paths use the generated 404 page and retain HTTP 404. Blanket SPA fallback is no longer used.
+- Fingerprinted Astro assets are under `/_astro/*`; the CloudFront long-cache behavior matches that path.
 - Use `route53_record_names` when you want extra aliases besides `domain_name`.
