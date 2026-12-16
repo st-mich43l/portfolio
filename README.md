@@ -150,7 +150,7 @@ portfolio/
 │   ├── public/           # brand assets, résumé, small scripts
 │   ├── scripts/          # build checks and local server
 │   └── tests/            # unit, browser and visual tests
-├── 🏗 infra/              # Terraform for AWS
+├── 🏗 infra/             # Terraform for AWS
 ├── 📚 docs/
 └── 🐳 docker-compose.yml
 ```
