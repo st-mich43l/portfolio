@@ -2,21 +2,46 @@
 
 ## Source of truth
 
-Approved portfolio text is centralized in `frontend/src/data/content.ts`; shared labels and localized copy live in `frontend/src/i18n/copy.ts`. Preserve verified facts and actual employment titles. Do not introduce expertise ratings, unverified project outcomes or a past “Solution Architect” job title.
+Professional content comes from the owner's résumé dated 2026-12-16 (`DANG-BAO-PHONG-TopCV.vn-161226.130813.pdf`). The file is **not** in this repository: it holds private contact details. When the résumé changes, update the typed modules below and `resumeSource` in `metrics.ts`.
 
-## Project narratives
+| Module in `frontend/src/data/` | Holds |
+| --- | --- |
+| `types.ts` | `Localized`, `EngineeringMetric`, `ProfessionalExperience`, `ProjectSummary`, `TechnicalCapability`, `Education`, `Certification`, `Award` |
+| `profile.ts` | Identity, headline, disciplines, tagline, summary, public links |
+| `metrics.ts` | Every figure on the site, once |
+| `experience.ts` | Employers, roles, dates and statements |
+| `projects.ts` | Projects, in display order |
+| `background.ts` | Capability groups, education, certifications, awards |
+| `content.ts` | Re-exports, ApexVoid products and the `publicProfile` contract |
 
-`problem`, `contribution` and `outcome` on each project restate the recorded summaries and experience highlights. Keep them traceable to that material; do not add a figure that is not already recorded.
+Each localized value carries `en` and `vi` together (`text(en, vi)`; `same(value)` for names and identifiers), so one locale cannot be updated without the other being visible in the same place. Interface labels are in `src/i18n/copy.ts`.
 
-## Content review before release
+## Figures
 
-- Confirm each project's problem sentence: it is a restatement of the recorded work, not quoted source text.
+A metric has a value, unit, optional starting value, label, context, the employer or project it belongs to and the résumé section it came from. Pages show figures by id; they never retype them.
 
-- Verify job date overlap between PLS Integrated Technology Services and INCEPTIONLABS against the current résumé.
-- Verify numeric impact statements and active project dates against source material.
-- Confirm the mobile number in the existing résumé PDF should remain publicly downloadable.
-- Recheck Vietnamese copy before AVP-1.1 is marked content-complete.
-- Obtain enterprise publication approval for diagrams/screenshots before restoring any project media.
-- Confirm any current availability statement before publishing it.
+- Keep before-and-after values where the résumé gives them (`30 → 7 min`).
+- Do not add figures from different employers or periods together, or merge two achievements.
+- `careerYears` is computed from December 2018 to the résumé date. Overlapping roles are not summed.
+- Statements may repeat a figure in prose. A unit test fails if prose contains a percentage that is not in the registry.
 
-The public profile export is an allowlist. Never add phone, banking, private customer, account, credential, internal endpoint or infrastructure details to that object. The existing donation QR and legacy architecture media have been removed from this branch's build inputs.
+## Writing rules
+
+- Use the actual employment titles. “Solution Architect” is a role on ApexVoid and a direction, never a past job title.
+- Homepage: project summaries of roughly 25–45 words, bullets of 15–30, one short introduction per section. `**bold**` marks the technology or result a reader scans for.
+- Do not add ratings, unverified certifications, trading performance or private financial data.
+- Infomart Data Stream: add implementation detail (language, polling, checkpoints, recovery) only from documentation the owner has approved, and do not describe it as CDC or real-time.
+
+## Publication safety
+
+- The only public contact address is the one in `profile.ts`. No phone number, personal address or other email goes into the repository, tests included. `scripts/check-artifacts.mjs` fails the build on a Vietnamese phone-number pattern, another email address or a second PDF.
+- `public/resume.pdf` is the downloadable résumé. Replace it only with a version the owner has approved for publication, at the same path.
+- Do not add enterprise diagrams, screenshots, internal endpoints, customer data or operational detail without publication approval.
+- The public profile export is an allowlist. Never add phone, banking, private customer, account, credential, internal endpoint or infrastructure details to it.
+
+## Before release
+
+- Approve the project summaries: they condense résumé bullets and are not quoted text.
+- Review the Vietnamese copy.
+- The existing public résumé still shows older titles and dates, and a phone number. Decide on its replacement.
+- Confirm that the overlap between PLS (to January 2023) and INCEPTIONLABS (from May 2022) should be shown as recorded.

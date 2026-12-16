@@ -6,14 +6,17 @@ An engineering portfolio set like an editorial page: the person's name leads, co
 
 | Content | Pattern |
 | --- | --- |
-| Capabilities | Four-column open index with an accent tick |
-| Featured projects (home) | Two-column editorial entries: problem, contribution, reported figure, stack |
-| Projects (portfolio) | Case rows with a problem / contribution / stack definition list |
-| Career | Timeline with a period rail |
-| Skills | Two-column definition table; no badges |
+| Engineering impact | Compact ruled strip under the hero: value, label, context. Six columns, three on tablet, two on mobile. Not cards |
+| Flagship project (home) | The one bordered panel: identity and links beside its architecture points |
+| Other featured projects (home) | Ruled rows: name and role, summary and stack, outcome |
+| Projects (portfolio) | Case rows with a linkable anchor per project |
+| Career | Timeline with a period rail; further statements behind a native `<details>` |
+| Expertise | Two-column definition table; no badges or ratings |
 | Education, certifications, awards | Three ruled columns |
 | ApexVoid | Tinted band with the official mark and a product matrix, each product keeping its own mark |
 | Contact | Heading beside a list of channels |
+
+The home page runs identity, impact, selected work, experience, expertise, ApexVoid, education and recognition, contact.
 
 ## Colour tokens
 

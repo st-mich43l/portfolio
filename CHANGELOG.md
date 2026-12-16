@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## 0.2.1 — AVP-1.1 visual refinement (Unreleased)
+## 0.2.1 — AVP-1.1 visual refinement and content modernization (Unreleased)
 
 ### Changed
 - Hero leads with the name as the only `h1`; the slogan moved to the footer. Two-column layout with a framed portrait replaces the arch.
@@ -14,11 +14,18 @@ All notable changes to this project will be documented in this file.
 - Fonts and the portrait are fingerprinted under `/_astro/`; the portrait is served in responsive sizes.
 
 ### Added
-- Problem, contribution and reported-figure fields for projects, restated from the recorded summaries and highlights.
+- Content from the 2026-12-16 résumé in typed modules: profile, metric registry, experience, projects and background, each value carrying both locales.
+- Engineering impact strip, a flagship entry for the ApexVoid Trading Platform, Infomart Data Stream and contact center modernization projects, expandable role detail and per-project anchors.
+- `publicProfile` schema 1.1.0 with identity, capabilities, selected projects and achievements.
+- Build check for phone numbers, unapproved email addresses and extra PDFs.
 - ApexVoid and product marks, Lucide icons for links.
 - Visual regression baselines, wider browser coverage and `scripts/serve-dist.mjs`.
 
+### Removed
+- Figures, titles and skills the new résumé does not support; see `docs/avp-1.1-content-migration.md`.
+
 ### Fixed
+- GitHub link pointed at a missing account.
 - Skip link, navigation labels and footer text are translated on Vietnamese pages.
 - Timeline bullets are visible again; section headers no longer collapse at tablet widths.
 - The menu stays usable without JavaScript.

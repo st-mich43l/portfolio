@@ -12,7 +12,9 @@ English is the default locale. Vietnamese uses `/vi/`. Locale navigation keeps t
 
 ## Public profile contract
 
-`publicProfile` in `src/data/content.ts` is the explicit allowlist for future AVP-4 reuse. It uses schema version `1.0.0` and includes only the handle, display name, canonical origin, localized headlines, public professional links and founder relationship. It is static build-time data; it creates no API or cross-origin dependency.
+`publicProfile` in `src/data/content.ts` is the explicit allowlist for later reuse. Schema version `1.1.0` includes the handle, display name, canonical origin, public professional links, the founder relationship and, per locale, the headline, disciplines, tagline, summary, six capability names, the featured projects with their canonical URLs and the six impact figures. It is derived from the content modules at build time and creates no API or cross-origin dependency.
+
+For the future `apexvoid.net/portfolio/` page, the concise summary is `localized.<locale>.summary`; that page should copy the contract at its own build time and link to `https://mich43l.pro` as canonical. Nothing in ApexVoid production has been changed.
 
 ## AWS route contract
 

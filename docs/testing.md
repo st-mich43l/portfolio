@@ -15,7 +15,7 @@ pnpm test:budgets
 pnpm test:e2e
 ```
 
-`test:e2e` serves `dist/` with `scripts/serve-dist.mjs` (directory indexes, real 404s, gzip) and covers routes and console errors, overflow at nine viewports, the type scale, fonts, theme and menu behaviour including keyboard use, touch targets, untranslated strings, reduced motion, JavaScript-disabled rendering and axe (WCAG 2.2 AA rules) on every route in both themes.
+`test:e2e` serves `dist/` with `scripts/serve-dist.mjs` (directory indexes, real 404s, gzip) and covers the home section order, the impact figures against the metric registry, expandable role detail, project anchors, SEO metadata, résumé links, routes and console errors, overflow at nine viewports, the type scale, fonts, theme and menu behaviour including keyboard use, touch targets, untranslated strings, reduced motion, JavaScript-disabled rendering and axe (WCAG 2.2 AA rules) on every route in both themes.
 
 ## Visual regression
 
@@ -36,22 +36,24 @@ For manual review, `node scripts/capture-screenshots.mjs <out-dir>` captures eve
 Node 22.23.4, pnpm 12.28.0, Linux.
 
 - Format, ESLint and Astro check: clean.
-- Vitest: 5 passed. Playwright: 19 passed. Visual: 12 passed.
-- Artifact check passed. Initial transfer estimate 170,951 bytes against a 500 KiB budget; JavaScript 1,033 bytes gzip against 75 KiB.
+- Vitest: 18 passed (locale parity, employers and dates, metric registry, claims, project links, public profile). Playwright: 25 passed. Visual: 14 passed.
+- Artifact check passed, including the publication safety scan. Initial transfer estimate 183,228 bytes against a 500 KiB budget; JavaScript 1,033 bytes gzip against 75 KiB.
+- Docker `build` target succeeds.
 
-Lighthouse 13, local `serve-dist` with gzip, simulated throttling, home median of three runs, other pages one run. These are lab numbers, not field data or CloudFront measurements.
+Lighthouse 13, local `serve-dist` with gzip, simulated throttling, home median of three runs, other pages one run. These are lab numbers, not field data or CloudFront measurements. All scores are Performance / Accessibility / Best practices / SEO.
 
-| Page | Form | Perf / A11y / BP / SEO | LCP AVP-1 → AVP-1.1 | CLS | Transfer AVP-1 → AVP-1.1 |
+| Page | Form | Scores | LCP AVP-1 → AVP-1.1 | CLS | Transfer AVP-1 → AVP-1.1 |
 | --- | --- | --- | --- | --- | --- |
-| `/` | mobile | 100 / 100 / 100 / 100 | 902 → 1051 ms | 0 | 103 → 105 KiB |
-| `/` | desktop | 100 / 100 / 100 / 100 | 241 → 242 ms | 0 | 111 → 112 KiB |
-| `/vi/` | mobile | 100 / 100 / 100 / 100 | 901 → 1127 ms | 0 | 119 → 129 KiB |
-| `/portfolio/` | mobile | 100 / 100 / 100 / 100 | 901 → 902 ms | 0 | 63 → 94 KiB |
+| `/` | mobile | 100 / 100 / 100 / 100 | 901 → 1051 ms | 0 | 103 → 108 KiB |
+| `/` | desktop | 100 / 100 / 100 / 100 | 262 → 241 ms | 0 | 111 → 112 KiB |
+| `/vi/` | mobile | 100 / 100 / 100 / 100 | 901 → 902 ms | 0 | 119 → 133 KiB |
+| `/portfolio/` | mobile | 100 / 100 / 100 / 100 | 901 → 901 ms | 0 | 63 → 96 KiB |
 
-The higher mobile home LCP is because the portrait is now the largest element; before, it was the slogan text. The extra portfolio transfer is the third font family.
+The higher mobile home LCP is because the portrait is now the largest element. The extra transfer is mostly the third font family and the added content.
 
 ## Manual release review still open
 
 - Screen-reader pass.
+- LinkedIn profile link: LinkedIn blocks automated requests, so open it by hand.
 - Real devices, including Safari.
 - S3/CloudFront URL paths, MIME types and status codes after a reviewed infrastructure deployment.

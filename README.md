@@ -40,9 +40,9 @@ The build emits a static site into `frontend/dist/`. `version.json` includes a r
 
 ## Architecture
 
-Astro renders HTML at build time. Components and page content stay server-side; only the theme preference and mobile menu use small browser scripts. One view per page type (`frontend/src/views/`) serves both locales. Shared approved professional content is in `frontend/src/data/content.ts`; translated UI text is in `frontend/src/i18n/copy.ts`. The public export contract is `publicProfile` in the content module.
+Astro renders HTML at build time. Components and page content stay server-side; only the theme preference and mobile menu use small browser scripts. One view per page type (`frontend/src/views/`) serves both locales. Professional content is in typed modules under `frontend/src/data/` (see [docs/content-guide.md](docs/content-guide.md)); translated UI text is in `frontend/src/i18n/copy.ts`. The public export contract is `publicProfile` in `data/content.ts`.
 
-See [docs/architecture.md](docs/architecture.md), [docs/design-system.md](docs/design-system.md), [docs/content-guide.md](docs/content-guide.md), [docs/testing.md](docs/testing.md), [docs/aws-deployment.md](docs/aws-deployment.md) and [docs/avp-1-audit.md](docs/avp-1-audit.md).
+See [docs/architecture.md](docs/architecture.md), [docs/design-system.md](docs/design-system.md), [docs/content-guide.md](docs/content-guide.md), [docs/testing.md](docs/testing.md), [docs/aws-deployment.md](docs/aws-deployment.md), [docs/avp-1.1-content-migration.md](docs/avp-1.1-content-migration.md) and [docs/avp-1-audit.md](docs/avp-1-audit.md).
 
 ## Screenshots
 
@@ -55,6 +55,10 @@ Captured from a local production build of 0.2.1. Before/after pairs are in [docs
 | Dark · mobile | Light · mobile | Mobile menu |
 | --- | --- | --- |
 | ![Mobile home, dark](docs/screenshots/avp-1.1/after/home-mobile-dark.webp) | ![Mobile home, light](docs/screenshots/avp-1.1/after/home-mobile-light.webp) | ![Open mobile menu](docs/screenshots/avp-1.1/after/menu-mobile-en.webp) |
+
+| Selected work | Vietnamese portfolio |
+| --- | --- |
+| ![Selected engineering work](docs/screenshots/avp-1.1/after/projects-dark.webp) | ![Vietnamese portfolio page, light theme](docs/screenshots/avp-1.1/after/portfolio-vi-desktop-light.webp) |
 
 ## AWS deployment
 
