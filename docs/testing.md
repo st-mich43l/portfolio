@@ -9,6 +9,7 @@ pnpm format:check
 pnpm lint
 pnpm check
 pnpm test
+pnpm check:public-profile
 pnpm build
 pnpm test:artifacts
 pnpm test:budgets

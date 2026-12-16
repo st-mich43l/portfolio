@@ -14,7 +14,6 @@ import {
   metrics,
   profile,
   projects,
-  publicProfile,
   type Locale,
   type Localized,
   type Statement,
@@ -233,7 +232,7 @@ describe('projects', () => {
 
 describe('publication safety', () => {
   it('holds no phone number and only the public email address', () => {
-    const all = JSON.stringify([content, publicProfile]);
+    const all = JSON.stringify(content);
     expect(all).not.toMatch(/(?<![\d./])(?:\+84|0)\d{9}(?!\d)/);
     for (const [address] of all.matchAll(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi))
       expect(address).toBe(profile.email);
@@ -243,20 +242,6 @@ describe('publication safety', () => {
     expect(certifications).toHaveLength(2);
     expect(awards).toHaveLength(1);
     expect(capabilities.flatMap((group) => group.skills)).not.toContain('CEH');
-  });
-
-  it('publishes an allowlisted, localized profile contract', () => {
-    expect(publicProfile.schemaVersion).toBe('1.1.0');
-    expect(publicProfile.canonicalUrl).toBe('https://mich43l.pro');
-    for (const locale of locales) {
-      const entry = publicProfile.localized[locale];
-      expect(entry.capabilities).toHaveLength(6);
-      expect(entry.selectedProjects).toHaveLength(6);
-      expect(entry.achievements).toHaveLength(6);
-    }
-    expect(JSON.stringify(publicProfile)).not.toMatch(
-      /phone|bank|token|@gmail/i,
-    );
   });
 });
 
