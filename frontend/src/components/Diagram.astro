@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import ccss from '../assets/diagrams/ccss.webp';
 import sipProxy from '../assets/diagrams/sip-proxy.webp';
 import zaloGenesys from '../assets/diagrams/zalo-genesys.webp';
 import type { ProjectDiagram } from '../data/content';
@@ -14,7 +13,6 @@ interface Props {
 const { diagram, locale } = Astro.props;
 const t = copy[locale];
 const sources = {
-  ccss,
   'sip-proxy': sipProxy,
   'zalo-genesys': zaloGenesys,
 };

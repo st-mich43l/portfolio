@@ -204,7 +204,6 @@ test('architecture drawings load and open full size', async ({
 }) => {
   const drawn = projects.filter((project) => project.diagram);
   expect(drawn.map((project) => project.id).sort()).toEqual([
-    'ccss',
     'fe-credit',
     'zalo-genesys',
   ]);

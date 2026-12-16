@@ -88,17 +88,6 @@ export const projects: ProjectSummary[] = [
   },
   {
     id: 'ccss',
-    diagram: {
-      id: 'ccss',
-      alt: text(
-        'CCSS architecture: a user signs in through Keycloak, then the CCSS frontend and backend block or change phone numbers, store history in PostgreSQL and update the AudioCodes session border controller.',
-        'Kiến trúc CCSS: người dùng đăng nhập qua Keycloak, sau đó frontend và backend CCSS chặn hoặc đổi số điện thoại, lưu lịch sử vào PostgreSQL và cập nhật AudioCodes SBC.',
-      ),
-      caption: text(
-        'Phone number blocking and change flow',
-        'Luồng chặn và đổi số điện thoại',
-      ),
-    },
     name: same('CCSS'),
     subtitle: text(
       'Contact Center Management & Self-Service Automation Platform',
