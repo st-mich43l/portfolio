@@ -40,8 +40,8 @@ variable "default_root_object" {
 
 variable "enable_spa_fallback" {
   type        = bool
-  description = "Whether to map 403/404 to index.html for SPA routing."
-  default     = true
+  description = "Deprecated compatibility variable; Astro uses explicit static route resolution and 404 responses."
+  default     = false
 }
 
 variable "price_class" {

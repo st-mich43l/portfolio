@@ -1,0 +1,81 @@
+export const copy = {
+  en: {
+    locale: 'en',
+    home: 'Home',
+    experience: 'Experience',
+    work: 'Selected work',
+    portfolio: 'Portfolio',
+    contact: 'Contact',
+    theme: 'Theme',
+    system: 'System',
+    dark: 'Dark',
+    light: 'Light',
+    language: 'Language',
+    eyebrow: 'Independent engineering practice · Vietnam',
+    headline: 'Engineering systems.\nBuilding possibilities.',
+    intro:
+      'I design and operate reliable infrastructure, distributed platforms and software products through automation and practical engineering.',
+    role: 'DevOps & Platform Engineer',
+    founder: 'Founder of',
+    explore: 'Explore my work',
+    resume: 'View résumé',
+    capabilities: 'Where I work',
+    capabilitiesIntro:
+      'From delivery pipelines to the systems that keep services dependable.',
+    selected: 'Selected engineering work',
+    selectedIntro:
+      'A sample of platform, automation and contact center systems from my experience.',
+    career: 'Career snapshot',
+    allExperience: 'Full experience and background',
+    contactTitle: 'Let’s build reliable systems.',
+    contactIntro:
+      'For engineering, platform and infrastructure conversations, get in touch.',
+    email: 'Email me',
+    footer: 'Independent engineer, building with care.',
+    about: 'Professional background',
+    experienceIntro:
+      'Roles and responsibilities, based on my résumé and project history.',
+    education: 'Education & recognition',
+    technologies: 'Technologies',
+  },
+  vi: {
+    locale: 'vi',
+    home: 'Trang chủ',
+    experience: 'Kinh nghiệm',
+    work: 'Dự án tiêu biểu',
+    portfolio: 'Hồ sơ',
+    contact: 'Liên hệ',
+    theme: 'Giao diện',
+    system: 'Hệ thống',
+    dark: 'Tối',
+    light: 'Sáng',
+    language: 'Ngôn ngữ',
+    eyebrow: 'Kỹ sư độc lập · Việt Nam',
+    headline: 'Kiến tạo hệ thống.\nMở lối khả năng.',
+    intro:
+      'Tôi thiết kế và vận hành hạ tầng đáng tin cậy, nền tảng phân tán và sản phẩm phần mềm bằng tự động hóa và kỹ thuật thực tiễn.',
+    role: 'Kỹ sư DevOps & Nền tảng',
+    founder: 'Nhà sáng lập',
+    explore: 'Khám phá dự án',
+    resume: 'Xem hồ sơ',
+    capabilities: 'Lĩnh vực chuyên môn',
+    capabilitiesIntro:
+      'Từ quy trình triển khai đến những hệ thống giúp dịch vụ vận hành ổn định.',
+    selected: 'Dự án kỹ thuật tiêu biểu',
+    selectedIntro:
+      'Một số dự án về nền tảng, tự động hóa và hệ thống tổng đài trong kinh nghiệm của tôi.',
+    career: 'Tóm tắt sự nghiệp',
+    allExperience: 'Kinh nghiệm và thông tin đầy đủ',
+    contactTitle: 'Cùng xây dựng hệ thống đáng tin cậy.',
+    contactIntro: 'Liên hệ để trao đổi về kỹ thuật, nền tảng và hạ tầng.',
+    email: 'Gửi email',
+    footer: 'Kỹ sư độc lập, luôn chú trọng chất lượng.',
+    about: 'Thông tin chuyên môn',
+    experienceIntro:
+      'Các vị trí và trách nhiệm dựa trên hồ sơ và lịch sử dự án của tôi.',
+    education: 'Học vấn & ghi nhận',
+    technologies: 'Công nghệ',
+  },
+} as const;
+
+export type Locale = keyof typeof copy;

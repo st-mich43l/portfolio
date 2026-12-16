@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  apexVoidProducts,
+  capabilities,
+  profile,
+  projects,
+  experience,
+} from '../../data/content';
+import { copy } from '../../i18n/copy';
+const t = copy.vi;
+const capabilityTitles = [
+  'DevOps & Hạ tầng',
+  'Kỹ thuật nền tảng',
+  'Hệ thống phân tán',
+  'Kỹ thuật tổng đài',
+];
+---
+
+<BaseLayout
+  locale="vi"
+  title="Michael Dang (mich43l) — Kỹ sư DevOps & Nền tảng"
+  description="Michael Dang là kỹ sư DevOps và nền tảng, tập trung vào tự động hóa hạ tầng, hệ thống phân tán và vận hành phần mềm đáng tin cậy."
+>
+  <div class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h1 id="hero-title">
+          Kiến tạo hệ thống.
+          <br />
+          <em>Mở lối khả năng.</em>
+        </h1>
+        <h2>Đặng Bảo Phong · {t.role}</h2>
+        <p class="hero-copy">{t.intro}</p>
+        <p class="founder">
+          {t.founder}{' '}
+          <a
+            href="https://apexvoid.net"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ApexVoid ↗
+          </a>
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#work">
+            {t.explore} ↗
+          </a>
+          <a class="button secondary" href={profile.resume}>
+            {t.resume} ↓
+          </a>
+        </div>
+        <nav class="socials" aria-label="Liên kết chuyên môn">
+          {profile.socials.map((link) => (
+            <a href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label} ↗
+            </a>
+          ))}
+          <a href={`mailto:${profile.email}`}>Email ↗</a>
+        </nav>
+      </div>
+      <figure class="portrait">
+        <img
+          src="/mich43l-avatar.webp"
+          alt="Chân dung Đặng Bảo Phong"
+          width="1000"
+          height="1333"
+          fetchpriority="high"
+        />
+        <figcaption class="portrait-caption">
+          HẠ TẦNG · NỀN TẢNG · TỰ ĐỘNG HÓA
+        </figcaption>
+      </figure>
+    </section>
+    <hr class="rule" />
+    <section class="section" aria-labelledby="capabilities-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">01 / Chuyên môn</p>
+          <h2 id="capabilities-title">{t.capabilities}</h2>
+        </div>
+        <p>{t.capabilitiesIntro}</p>
+      </div>
+      <div class="capabilities">
+        {capabilities.map((item, index) => (
+          <article class="capability">
+            <span class="mono">0{index + 1}</span>
+            <h3>{capabilityTitles[index]}</h3>
+            <p>{item.detailVi}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 / Dự án tiêu biểu</p>
+          <h2 id="work-title">{t.selected}</h2>
+        </div>
+        <p>{t.selectedIntro}</p>
+      </div>
+      <div class="work-list">
+        {projects.slice(0, 4).map((project, index) => (
+          <article class="work-item">
+            <div>
+              <span class="mono">
+                0{index + 1} · {project.periodVi}
+              </span>
+              <h3>{project.title}</h3>
+            </div>
+            <p>{project.descriptionVi}</p>
+            <div class="tags">
+              {project.technologies.slice(0, 4).map((tech) => (
+                <span class="tag">{tech}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+      <a class="link-arrow" href="/vi/portfolio/">
+        {t.allExperience} →
+      </a>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">03 / Sự nghiệp</p>
+          <h2>{t.career}</h2>
+        </div>
+        <a class="link-arrow" href="/vi/portfolio/">
+          {t.allExperience} →
+        </a>
+      </div>
+      <div class="timeline">
+        {experience.map((item) => (
+          <article class="timeline-item">
+            <span class="period">{item.periodVi}</span>
+            <h3>{item.role}</h3>
+            <div class="company">{item.company}</div>
+            <p>{item.summaryVi}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">04 / Dự án độc lập</p>
+          <h2>Xây dựng cùng ApexVoid</h2>
+        </div>
+        <p>
+          Một hệ sinh thái sản phẩm độc lập tập trung vào phần mềm thực tiễn, hệ
+          thống rõ ràng và vận hành cẩn trọng. Tôi là nhà sáng lập và kỹ sư phát
+          triển.
+        </p>
+      </div>
+      <div class="work-list">
+        {apexVoidProducts.map((product) => (
+          <article class="work-item">
+            <div>
+              <h3>{product.name}</h3>
+            </div>
+            <p>{product.detailVi}</p>
+            <a
+              class="link-arrow"
+              href={product.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Xem sản phẩm ↗
+            </a>
+          </article>
+        ))}
+      </div>
+      <a
+        class="link-arrow"
+        href="https://apexvoid.net"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Khám phá ApexVoid ↗
+      </a>
+    </section>
+    <section class="section" id="contact">
+      <div class="contact-band">
+        <div>
+          <p class="eyebrow">05 / Liên hệ</p>
+          <h2>{t.contactTitle}</h2>
+          <p>{t.contactIntro}</p>
+        </div>
+        <a class="button primary" href={`mailto:${profile.email}`}>
+          {t.email} ↗
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

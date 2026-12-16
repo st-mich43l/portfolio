@@ -1,153 +1,71 @@
-# 🌐 Portfolio
-Personal portfolio website showcasing experience, projects, and contact info.
+# mich43l — Engineering Portfolio
 
-[![React](https://img.shields.io/badge/React-18.x-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-5.x-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Terraform](https://img.shields.io/badge/Terraform-1.5+-844FBA?style=flat-square&logo=terraform&logoColor=white)](https://www.terraform.io/)
-[![AWS](https://img.shields.io/badge/AWS-S3%20%7C%20CloudFront%20%7C%20Route53-232F3E?style=flat-square&logo=amazonaws&logoColor=white)](https://aws.amazon.com/)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+Static professional portfolio for Michael Dang (Đặng Bảo Phong), DevOps and Platform Engineer and founder of ApexVoid. The production domain remains [mich43l.pro](https://mich43l.pro), hosted on the existing private S3 and CloudFront stack.
 
----
+## Stack
 
-## ✨ Overview
-- 🎨 **Frontend**: React + TypeScript + Vite single-page portfolio (Architecture & Automation focused).
-- ☁️ **Infra**: Terraform stack for S3 + CloudFront + ACM + Route 53.
-- 🐳 **Local Dev**: Docker Compose or native Node.js.
+- Astro static site generation with strict TypeScript.
+- Tailwind CSS 4 build integration and semantic CSS variables.
+- English (`/`) and Vietnamese (`/vi/`) routes, with portfolio pages at `/portfolio/` and `/vi/portfolio/`.
+- Vitest unit tests and Playwright browser checks.
+- Node.js 22.23.4 and pnpm 12.28.0, matching the ApexVoid Web build tooling.
 
----
+## Local development
 
-## 📁 Project Structure
-```
-portfolio/
-├── docs/                  # DNS + IAM setup guides
-├── frontend/              # React + TS app (Vite)
-├── infra/                 # Terraform for AWS hosting
-├── docker-compose.yml     # Local dev via Docker
-├── DOCKER.md              # Docker workflow
-├── LICENSE
-└── README.md
-```
-
----
-
-## 🚀 Quick Start (Frontend)
 ```bash
 cd frontend
-npm install
-npm run dev
+nvm use
+corepack enable
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
----
+Astro serves the site at <http://localhost:4321>. Docker development is also available with `docker compose up --build` from the repository root.
 
-## 🐳 Docker (Local Dev)
+## Build and quality checks
+
 ```bash
-docker-compose up -d
-```
-Open: `http://localhost:5173`
-
-Docs: `DOCKER.md`
-
----
-
-## ☁️ AWS Infra (Terraform)
-Terraform provisions:
-- ✅ **S3 (private bucket)**
-- ✅ **CloudFront (OAC)**
-- ✅ **ACM (us-east-1)**
-- ✅ **Route 53 DNS**
-
-Infra docs: `infra/README.md`
-
-### Configure
-1) Update `infra/terraform.tfvars` with your domain, hosted zone, and region.
-2) Configure `infra/backend.hcl` for remote state (S3 + DynamoDB).
-3) Export AWS credentials / profile (see `infra/README.md`).
-
-### Deploy (Manual)
-```bash
-# Provision infra
-cd infra
-terraform init -backend-config=backend.hcl
-terraform workspace new prod || terraform workspace select prod
-terraform apply
-
-# Build frontend
-cd ../frontend
-npm install
-npm run build
-
-# Upload to S3 (replace with the output bucket name)
-aws s3 sync dist s3://<site_bucket_name> --delete
-
-# Invalidate CloudFront (replace with output distribution id)
-aws cloudfront create-invalidation \
-  --distribution-id <cloudfront_distribution_id> \
-  --paths "/*"
-```
-Outputs for `site_bucket_name` and `cloudfront_distribution_id` appear after `terraform apply`.
-
-### View values from state
-```bash
-cd infra
-terraform state show aws_s3_bucket.site
-terraform state show aws_cloudfront_distribution.site
-```
-You can also use outputs:
-```bash
-terraform output -raw site_bucket_name
-terraform output -raw cloudfront_distribution_id
+cd frontend
+pnpm format:check
+pnpm lint
+pnpm check
+pnpm test
+pnpm build
+pnpm test:artifacts
+pnpm test:budgets
+pnpm test:e2e
 ```
 
-### CloudFront status (CLI)
-```bash
-# If you already have the distribution ID
-aws cloudfront get-distribution --id <distribution_id> \
-  --query "Distribution.{Status:Status,Enabled:Enabled,DomainName:DomainName,LastModified:LastModifiedTime}" \
-  --output table
+The build emits a static site into `frontend/dist/`. `version.json` includes a real build timestamp and uses `BUILD_COMMIT_SHA` when supplied by CI. The checked-in screenshots below were captured from the local Playwright preview. Lighthouse and production measurements remain release-review work.
 
-# Find distribution IDs
-aws cloudfront list-distributions \
-  --query "DistributionList.Items[].{Id:Id,Domain:DomainName,Status:Status}" \
-  --output table
+## Architecture
 
-# Check invalidation progress
-aws cloudfront list-invalidations --distribution-id <distribution_id> \
-  --query "InvalidationList.Items[].{Id:Id,Status:Status,CreateTime:CreateTime}" \
-  --output table
-```
+Astro renders HTML at build time. Components and page content stay server-side; only the theme preference and mobile menu use small browser scripts. The same layout serves both locales. Shared approved professional content is in `frontend/src/data/content.ts`; translated UI text is in `frontend/src/i18n/copy.ts`. The public export contract is `publicProfile` in the content module.
 
-### Cache policy notes (S3 503 mitigation)
-- HTML is cached short-term; static assets (e.g., `/assets/*`) are cached long-term.
-- Prefer invalidating only `/index.html` after deploys (avoid `/*` unless necessary).
-- This reduces origin load and helps prevent S3 `SlowDown` (503) spikes.
+See [docs/architecture.md](docs/architecture.md), [docs/design-system.md](docs/design-system.md), [docs/content-guide.md](docs/content-guide.md), [docs/testing.md](docs/testing.md), [docs/aws-deployment.md](docs/aws-deployment.md) and [docs/avp-1-audit.md](docs/avp-1-audit.md).
 
-### Terraform state (centralized S3)
-- State is stored in a shared bucket, with a unique key per project.
-- This repo uses `portfolio/terraform.tfstate` to avoid collisions.
-- Reusing the same bucket is safe **as long as keys/prefixes are unique**.
+## Screenshots
 
----
+Captured from the local Playwright preview for AVP-1 visual review. These are after screenshots; the baseline application was not launched, so before screenshots are unavailable.
 
-## 📚 Docs
-- `docs/Route53_Domain_Setup.md`
-- `docs/terraform-iam-user-setup.md`
-- `infra/README.md`
-- `CHANGELOG.md`
+| English homepage · dark · desktop | English homepage · dark · mobile |
+| --- | --- |
+| ![English homepage in dark mode on desktop](docs/screenshots/home-en-dark-desktop.png) | ![English homepage in dark mode on mobile](docs/screenshots/home-en-dark-mobile.png) |
 
----
+| English homepage · light · desktop | Vietnamese portfolio · dark · mobile |
+| --- | --- |
+| ![English homepage in light mode on desktop](docs/screenshots/home-en-light-desktop.png) | ![Vietnamese portfolio in dark mode on mobile](docs/screenshots/portfolio-vi-dark-mobile.png) |
 
-## 📝 Changelog
-- **2026-02-01** — Bootstrap grid responsiveness, donation widget click-toggle + mobile sizing, CloudFront cache policies, centralized state key.
+## AWS deployment
 
----
+AWS S3, CloudFront OAC, ACM, Route 53 and Terraform state remain the production architecture. Static pages are emitted as `<route>/index.html`. A narrowly scoped CloudFront Function resolves extensionless route paths to those directory index objects. The distribution maps S3 403/404 responses to the generated 404 page with an HTTP 404 status.
 
-## ✅ Status
-- Frontend fully developed with responsive UI, modern typography, and optimized asset delivery
-- Infra ready for AWS provisioning
+Review [AWS deployment instructions](docs/aws-deployment.md) before a release. Never run Terraform apply, modify DNS, or invalidate the production distribution without the normal production approval. No production deployment or authenticated Terraform plan is part of AVP-1 implementation.
 
----
+## ApexVoid
 
-## 📄 License
-MIT — see `LICENSE`.
+The portfolio is the canonical personal profile. ApexVoid appears only as a founder relationship and outbound link. No runtime requests depend on ApexVoid. The future profile contract is versioned and documented in `docs/architecture.md`; no ApexVoid repository or navigation has been changed.
+
+## Version
+
+Frontend version: **0.2.0**. Release notes are in [CHANGELOG.md](CHANGELOG.md).
