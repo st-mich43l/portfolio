@@ -7,7 +7,7 @@ RUN pnpm install --frozen-lockfile
 FROM dependencies AS development
 COPY . .
 EXPOSE 4321
-CMD ["pnpm", "dev", "--host", "0.0.0.0"]
+CMD ["pnpm", "dev"]
 
 FROM dependencies AS build
 COPY . .

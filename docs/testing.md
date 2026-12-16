@@ -25,6 +25,6 @@ Artifact validation checks required route objects, SEO metadata, profile contrac
 - Playwright and axe: 9 browser tests passed, including home and portfolio routes, theme modes, locale navigation, mobile menu behavior, and serious/critical accessibility checks on both home locales.
 - Visual review: desktop and mobile screenshots were reviewed for English dark mode, English light mode, and Vietnamese dark mode. Representative captures are in `docs/screenshots/`; Playwright also produced the broader locale/theme/viewport set in its ignored test-results directory.
 - Terraform formatting: `terraform fmt -check -recursive` passed. `terraform init -backend=false` could not download the AWS provider because registry.terraform.io DNS/network access is unavailable, so `terraform validate` and an authenticated plan were not run.
-- Clean dependency installation: not verified locally. pnpm is unavailable in this environment and registry access is blocked; frontend checks used the matching locally installed toolchain. CI must confirm `pnpm install --frozen-lockfile` from a clean checkout.
+- Clean dependency installation: `pnpm install --frozen-lockfile` passed in the Docker build using Node 22.23.4 and pnpm 12.28.0. CI has not yet run against this branch.
 
 Lighthouse, keyboard/screen-reader manual review, live CloudFront URL behavior, CI execution, authenticated Terraform plan, and production deployment remain release gates. No baseline app run was possible, so before screenshots and baseline Lighthouse scores are unavailable.
