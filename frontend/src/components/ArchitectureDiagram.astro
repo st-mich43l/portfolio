@@ -1,6 +1,7 @@
 ---
 import type { ArchitectureSpec } from '../data/content';
 import type { Locale } from '../i18n/copy';
+import Emphasis from './Emphasis.astro';
 import type { ArchitectureLayout } from './architecture-layouts';
 
 interface Props {
@@ -94,9 +95,13 @@ const { spec, layouts, locale, label } = Astro.props;
     </svg>
   ))}
   <figcaption>
-    <ol class="arch-steps">
+    <ol class:list={['arch-steps', spec.steps.length <= 3 && 'arch-steps-row']}>
       {spec.steps.map((step) => (
-        <li>{step[locale]}</li>
+        <li>
+          <span>
+            <Emphasis text={step[locale]} />
+          </span>
+        </li>
       ))}
     </ol>
     <p class="arch-principle">{spec.principle[locale]}</p>

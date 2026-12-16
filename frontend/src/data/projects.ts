@@ -108,11 +108,17 @@ export const projects: ProjectSummary[] = [
     role: same('Full Stack / DevOps Engineer'),
     summary: {
       text: text(
-        'An operational platform where business teams run routine contact center tasks themselves, with APIs for **Genesys IVR**, **Jira** workflows and **Keycloak SSO/RBAC**. Owned from architecture to production.',
-        'Nền tảng vận hành để đội nghiệp vụ tự xử lý công việc contact center hằng ngày, có API cho **Genesys IVR**, quy trình **Jira** và **Keycloak SSO/RBAC**. Phụ trách từ kiến trúc đến production.',
+        'Business teams run three contact center tasks themselves: **change the outbound number** on the SBC, **configure the IVR** and **block inbound numbers**. Owned from architecture to production.',
+        'Đội nghiệp vụ tự thực hiện ba việc của Contact Center: **đổi số gọi ra** trên SBC, **cấu hình IVR** và **chặn số gọi đến**. Phụ trách từ kiến trúc đến production.',
       ),
     },
     highlights: [
+      {
+        text: text(
+          'Outbound caller number changes applied to the **AudioCodes SBC** from the portal.',
+          'Đổi số gọi ra trên cổng và áp dụng vào **AudioCodes SBC**.',
+        ),
+      },
       {
         text: text(
           'Self-service configuration of **IVR audio files and schedules** for the strategies of multiple business teams.',

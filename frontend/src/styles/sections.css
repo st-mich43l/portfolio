@@ -1139,6 +1139,15 @@
   font-size: 0.75rem;
   font-weight: 700;
 }
+.arch-steps strong {
+  font-weight: 600;
+  color: var(--text);
+}
+.arch-steps-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 2rem;
+}
 .arch-principle {
   margin-top: 1rem;
   border-left: 2px solid var(--accent);
@@ -1155,5 +1164,8 @@
   }
   .arch-steps {
     columns: 1;
+  }
+  .arch-steps-row {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
