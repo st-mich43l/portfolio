@@ -183,7 +183,7 @@ export const ccssArchitecture: ArchitectureSpec = {
     },
     {
       id: 'blacklist',
-      name: same('ccss-blacklist-phonenumber'),
+      name: same('ccss-auto-blacklist'),
       kind: 'service',
       lines: [
         text('Polling service', 'Dịch vụ quét định kỳ'),
