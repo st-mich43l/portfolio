@@ -19,7 +19,7 @@ export const profile = {
     'Tôi thiết kế, xây dựng và vận hành hạ tầng đám mây có khả năng mở rộng, hệ thống phân tán và nền tảng doanh nghiệp — kết hợp kỹ thuật phần mềm, tự động hóa và kiến trúc giải pháp.',
   ),
   canonicalUrl: 'https://mich43l.pro',
-  email: 'michaeldang.general@gmail.com',
+  email: 'michaeldang.me@gmail.com',
   resume: '/resume.pdf',
   socials: [
     {

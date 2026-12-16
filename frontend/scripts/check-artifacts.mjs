@@ -95,7 +95,7 @@ for (const path of published.filter((p) =>
   if (/(?<![\d./])(?:\+84|0)\d{9}(?!\d)/.test(source))
     throw new Error(`Phone number in public artifact: ${path}`);
   for (const [address] of source.matchAll(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi))
-    if (address !== 'michaeldang.general@gmail.com')
+    if (address !== 'michaeldang.me@gmail.com')
       throw new Error(`Unapproved email address in public artifact: ${path}`);
 }
 console.log(`Artifact check passed for ${required.length} required objects.`);
