@@ -1,5 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import {
+  experience,
+  formatMetric,
+  impactMetrics,
+  metric,
+  profile,
+  projectAnchor,
+  projects,
+} from '../../src/data/content';
 
 const routes = [
   '/',
@@ -66,14 +75,156 @@ test('every route renders without console errors or missing assets', async ({
 });
 
 test('résumé links resolve to the existing PDF', async ({ page, request }) => {
-  await page.goto('/');
-  await expect(page.getByRole('link', { name: 'View résumé' })).toHaveAttribute(
-    'href',
-    '/resume.pdf',
-  );
+  for (const [path, name] of [
+    ['/', 'View résumé'],
+    ['/vi/', 'Xem hồ sơ'],
+  ] as const) {
+    await page.goto(path);
+    await expect(
+      page.locator('.hero').getByRole('link', { name }),
+    ).toHaveAttribute('href', '/resume.pdf');
+  }
   const resume = await request.get('/resume.pdf');
   expect(resume.status()).toBe(200);
   expect(resume.headers()['content-type']).toBe('application/pdf');
+});
+
+test('the home page follows the content order', async ({ page }) => {
+  for (const path of ['/', '/vi/']) {
+    await page.goto(path);
+    const order = await page
+      .locator('main > section')
+      .evaluateAll((sections) =>
+        sections.map(
+          (section) =>
+            section.getAttribute('aria-labelledby')?.replace('-title', '') ??
+            '',
+        ),
+      );
+    expect(order, path).toEqual([
+      'hero',
+      'impact',
+      'work',
+      'career',
+      'expertise',
+      'ecosystem',
+      'background',
+      'contact',
+    ]);
+  }
+});
+
+test('the impact strip renders the metric registry', async ({ page }) => {
+  for (const [path, locale] of [
+    ['/', 'en'],
+    ['/vi/', 'vi'],
+  ] as const) {
+    await page.goto(path);
+    const items = page.locator('.impact li');
+    await expect(items).toHaveCount(impactMetrics.length);
+    for (const [index, id] of impactMetrics.entries()) {
+      const item = items.nth(index);
+      await expect(item.locator('.impact-value')).toHaveText(
+        formatMetric(metric(id), locale).value,
+      );
+      await expect(item.locator('.impact-label')).toHaveText(
+        metric(id).label[locale],
+      );
+      await expect(item.locator('.impact-context')).toBeVisible();
+    }
+  }
+});
+
+test('the first impact values are visible on a desktop first screen', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of ['/', '/vi/']) {
+    await page.goto(path);
+    for (const value of await page.locator('.impact-value').all()) {
+      await expect(value).toBeInViewport({ ratio: 1 });
+    }
+  }
+});
+
+test('experience shows every employer and expands the extra detail', async ({
+  page,
+}) => {
+  await page.goto('/portfolio/');
+  const items = page.locator('.timeline-item');
+  await expect(items).toHaveCount(experience.length);
+  for (const item of experience.filter((entry) => entry.more.length > 0)) {
+    const entry = page.locator(`[data-employer="${item.id}"]`);
+    const extra = entry.locator('details li');
+    await expect(extra).toHaveCount(item.more.length);
+    await expect(extra.first()).toBeHidden();
+    await entry.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(extra.first()).toBeVisible();
+  }
+});
+
+test('every project has a detail entry that the home page can reach', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [home, portfolio] of [
+    ['/', '/portfolio/'],
+    ['/vi/', '/vi/portfolio/'],
+  ] as const) {
+    await page.goto(portfolio);
+    for (const project of projects) {
+      await expect(page.locator(`#${projectAnchor(project.id)}`)).toHaveCount(
+        1,
+      );
+    }
+    await page.goto(home);
+    const targets = await page
+      .locator('#work a[href*="#project-"]')
+      .evaluateAll((links) =>
+        links.map((link) => link.getAttribute('href') ?? ''),
+      );
+    expect(targets).toEqual(
+      projects
+        .filter((project) => project.featured)
+        .map((project) => `${portfolio}#${projectAnchor(project.id)}`),
+    );
+  }
+  await page.goto(`/portfolio/#${projectAnchor('ccss')}`);
+  const header = await page.locator('.site-header').boundingBox();
+  const entry = await page.locator(`#${projectAnchor('ccss')}`).boundingBox();
+  expect(entry!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+});
+
+test('search and sharing metadata is complete for both locales', async ({
+  page,
+}) => {
+  const attribute = (selector: string, name = 'content') =>
+    page.locator(selector).getAttribute(name);
+  for (const [path, locale] of [
+    ['/', 'en'],
+    ['/vi/', 'vi'],
+    ['/portfolio/', 'en'],
+    ['/vi/portfolio/', 'vi'],
+  ] as const) {
+    await page.goto(path);
+    const url = `${profile.canonicalUrl}${path}`;
+    await expect(page.locator('html')).toHaveAttribute('lang', locale);
+    expect(await page.title()).toContain(locale === 'vi' ? 'Phong' : 'Michael');
+    expect(await attribute('meta[name="description"]')).toBeTruthy();
+    expect(await attribute('link[rel="canonical"]', 'href')).toBe(url);
+    expect(await attribute('meta[property="og:url"]')).toBe(url);
+    expect(await attribute('meta[property="og:title"]')).toBe(
+      await page.title(),
+    );
+    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(
+      3,
+    );
+    const person = JSON.parse(
+      (await page.locator('script[type="application/ld+json"]').textContent())!,
+    );
+    expect(person.jobTitle).toBe(profile.headline[locale]);
+  }
 });
 
 test('in-page links point at sections that exist', async ({ page }) => {
@@ -122,8 +273,8 @@ test('type scale stays inside the design hierarchy', async ({ page }) => {
       {
         h1: [64, 72],
         '.hero-role': [26, 32],
-        '#capabilities-title': [32, 40],
-        '.feature h3': [22, 24],
+        '#work-title': [32, 40],
+        '.project-row h3': [22, 24],
         body: [16, 17],
       },
     ],
@@ -132,8 +283,8 @@ test('type scale stays inside the design hierarchy', async ({ page }) => {
       {
         h1: [38, 44],
         '.hero-role': [21, 25],
-        '#capabilities-title': [26, 30],
-        '.feature h3': [19, 21],
+        '#work-title': [26, 30],
+        '.project-row h3': [19, 21],
         body: [15, 16],
       },
     ],
@@ -277,7 +428,7 @@ test('Vietnamese pages carry no English interface text', async ({ page }) => {
       ].join('\n'),
     );
     expect(text, path).not.toMatch(
-      /Skip to content|View résumé|Selected work|Founder of|Open navigation|Primary navigation|Professional links|Experience|Contact\b(?! Center)|Home\b(?! Credit)/,
+      /Skip to content|View résumé|selected work|Founder of|Engineering impact|Technical expertise|More from this role|All projects|Open navigation|Primary navigation|Professional links|Experience|Contact\b(?! Center)|Home\b(?! Credit)/i,
     );
   }
 });

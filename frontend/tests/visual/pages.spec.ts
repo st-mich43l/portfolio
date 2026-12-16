@@ -46,7 +46,9 @@ for (const [name, path, viewport, theme] of [
 
 for (const [name, path, selector] of [
   ['career', '/portfolio/', '#career'],
+  ['impact', '/', '.impact'],
   ['projects', '/', '#work'],
+  ['experience', '/', '#experience'],
   ['apexvoid', '/', '.ecosystem'],
 ] as const) {
   test(name, async ({ page }) => {
