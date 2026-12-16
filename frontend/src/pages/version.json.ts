@@ -1,11 +1,12 @@
 import type { APIRoute } from 'astro';
+import pkg from '../../package.json';
 
 export const prerender = true;
 
 export const GET: APIRoute = () => {
   const metadata = {
     name: 'mich43l-portfolio',
-    version: '0.2.0',
+    version: pkg.version,
     commit: import.meta.env.BUILD_COMMIT_SHA || 'unknown',
     builtAt: new Date().toISOString(),
   };

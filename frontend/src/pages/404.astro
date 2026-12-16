@@ -1,17 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import NotFoundView from '../views/NotFoundView.astro';
 ---
 
-<BaseLayout
-  title="Page not found — mich43l"
-  description="This page could not be found."
->
-  <div class="container portfolio-hero">
-    <p class="eyebrow">404 / Not found</p>
-    <h1>This page isn’t here.</h1>
-    <p class="lede">The link may be outdated, or the page may have moved.</p>
-    <a class="button primary" href="/">
-      Return home
-    </a>
-  </div>
-</BaseLayout>
+<NotFoundView locale="en" />

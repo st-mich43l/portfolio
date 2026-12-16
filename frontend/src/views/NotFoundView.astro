@@ -1,0 +1,37 @@
+---
+import Icon from '../components/Icon.astro';
+import { copy, type Locale } from '../i18n/copy';
+import { homeHref, portfolioHref } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = copy[locale];
+const title =
+  locale === 'vi'
+    ? 'Không tìm thấy trang — mich43l'
+    : 'Page not found — mich43l';
+---
+
+<BaseLayout locale={locale} title={title} description={t.notFoundBody}>
+  <section class="not-found">
+    <div class="container">
+      <p class="not-found-code" aria-hidden="true">
+        404
+      </p>
+      <h1>{t.notFoundTitle}</h1>
+      <p class="lede">{t.notFoundBody}</p>
+      <div class="actions">
+        <a class="button primary" href={homeHref(locale)}>
+          {t.backHome}
+          <Icon name="arrow-right" />
+        </a>
+        <a class="button outline" href={portfolioHref(locale)}>
+          {t.experience}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

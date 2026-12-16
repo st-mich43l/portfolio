@@ -2,6 +2,7 @@ import { access, readFile, stat, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const dist = resolve('dist');
+const pkg = JSON.parse(await readFile(resolve('package.json'), 'utf8'));
 const required = [
   'index.html',
   'portfolio/index.html',
@@ -29,7 +30,7 @@ const version = JSON.parse(
 );
 if (
   version.name !== 'mich43l-portfolio' ||
-  version.version !== '0.2.0' ||
+  version.version !== pkg.version ||
   !version.builtAt
 )
   throw new Error('Invalid version metadata');
@@ -54,13 +55,24 @@ for (const path of excluded) {
       throw error;
   }
 }
-const missingAsset = await stat(resolve(dist, 'mich43l-avatar.webp'));
-if (!missingAsset.size) throw new Error('Avatar asset is empty');
+const assets = await readdir(resolve(dist, '_astro'));
+for (const [label, pattern] of [
+  ['portrait', /^portrait\..+\.webp$/],
+  ['Plus Jakarta Sans', /^plus-jakarta-sans-latin.+\.woff2$/],
+  ['Geist', /^geist-latin.+\.woff2$/],
+  ['Geist Mono', /^geist-mono-latin.+\.woff2$/],
+]) {
+  const name = assets.find((asset) => pattern.test(asset));
+  if (!name || !(await stat(resolve(dist, '_astro', name))).size)
+    throw new Error(`Missing or empty production asset: ${label}`);
+}
 const htmlFiles = (await readdir(dist, { recursive: true }))
   .filter((path) => path.endsWith('.html'))
   .map((path) => resolve(dist, path));
 for (const htmlFile of htmlFiles) {
   const source = await readFile(htmlFile, 'utf8');
+  if (source.includes('astro-dev-toolbar') || source.includes('@vite/client'))
+    throw new Error(`Development-only UI in production output: ${htmlFile}`);
   for (const [, href] of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (!href.startsWith('/') || href.startsWith('//')) continue;
     const pathname = new URL(href, 'https://mich43l.pro').pathname;

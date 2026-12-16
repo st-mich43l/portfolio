@@ -1,3 +1,5 @@
+import type { IconName } from '../components/icons';
+
 export type ExperienceEntry = {
   role: string;
   company: string;
@@ -16,6 +18,18 @@ export type ProjectSummary = {
   description: string;
   descriptionVi: string;
   technologies: string[];
+  problem: string;
+  problemVi: string;
+  contribution: string;
+  contributionVi: string;
+  outcome?: {
+    from?: string;
+    value: string;
+    valueVi?: string;
+    label: string;
+    labelVi: string;
+  };
+  featured?: boolean;
 };
 
 export const profile = {
@@ -27,16 +41,44 @@ export const profile = {
   email: 'michaeldang.general@gmail.com',
   resume: '/resume.pdf',
   socials: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mich43l' },
-    { label: 'GitHub', href: 'https://github.com/mach1el' },
-    { label: 'Hack The Box', href: 'https://app.hackthebox.com/users/83903' },
-    { label: 'Telegram', href: 'https://t.me/st_mich43l' },
+    {
+      label: 'GitHub',
+      icon: 'github',
+      handle: 'mach1el',
+      href: 'https://github.com/mach1el',
+    },
+    {
+      label: 'LinkedIn',
+      icon: 'linkedin',
+      handle: 'in/mich43l',
+      href: 'https://www.linkedin.com/in/mich43l',
+    },
+    {
+      label: 'Telegram',
+      icon: 'send',
+      handle: '@st_mich43l',
+      href: 'https://t.me/st_mich43l',
+    },
+    {
+      label: 'Hack The Box',
+      icon: 'box',
+      handle: 'users/83903',
+      href: 'https://app.hackthebox.com/users/83903',
+    },
   ],
-};
+} as const;
 
-export const capabilities = [
+export const capabilities: {
+  title: string;
+  titleVi: string;
+  icon: IconName;
+  detail: string;
+  detailVi: string;
+}[] = [
   {
     title: 'DevOps & infrastructure',
+    titleVi: 'DevOps & Hạ tầng',
+    icon: 'server-cog',
     detail:
       'Terraform, Ansible, GitLab CI/CD, Jenkins and production operations.',
     detailVi:
@@ -44,11 +86,15 @@ export const capabilities = [
   },
   {
     title: 'Platform engineering',
+    titleVi: 'Kỹ thuật nền tảng',
+    icon: 'layers',
     detail: 'Kubernetes, AWS EKS, Docker, Rancher, Helm and Argo CD.',
     detailVi: 'Kubernetes, AWS EKS, Docker, Rancher, Helm và Argo CD.',
   },
   {
     title: 'Distributed systems',
+    titleVi: 'Hệ thống phân tán',
+    icon: 'network',
     detail:
       'Microservices, observability, service delivery and resilient operations.',
     detailVi:
@@ -56,6 +102,8 @@ export const capabilities = [
   },
   {
     title: 'Contact center engineering',
+    titleVi: 'Kỹ thuật tổng đài',
+    icon: 'headset',
     detail:
       'OpenSIPS, Asterisk, Genesys integrations, SIP and workflow automation.',
     detailVi:
@@ -152,6 +200,18 @@ export const projects: ProjectSummary[] = [
     descriptionVi:
       'Nền tảng tự động hóa quy trình Genesys với kiến trúc dịch vụ kết hợp.',
     technologies: ['React', 'TypeScript', 'Spring Boot', 'FastAPI', 'Keycloak'],
+    problem: 'Testing and deploying Genesys workflows took long cycles.',
+    problemVi: 'Kiểm thử và triển khai quy trình Genesys mất nhiều thời gian.',
+    contribution:
+      'Developed the automation platform on a hybrid service architecture.',
+    contributionVi:
+      'Phát triển nền tảng tự động hóa trên kiến trúc dịch vụ kết hợp.',
+    outcome: {
+      value: '65%',
+      label: 'shorter testing and deployment cycles',
+      labelVi: 'chu kỳ kiểm thử và triển khai được rút ngắn',
+    },
+    featured: true,
   },
   {
     title: 'CCSS Portal',
@@ -160,6 +220,18 @@ export const projects: ProjectSummary[] = [
     description: 'Self-service operations portal for contact center teams.',
     descriptionVi: 'Cổng tự phục vụ dành cho đội ngũ vận hành contact center.',
     technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Keycloak'],
+    problem: 'Routine business operations depended on IT support tickets.',
+    problemVi: 'Các nghiệp vụ thường ngày phụ thuộc vào yêu cầu hỗ trợ IT.',
+    contribution:
+      'Built the self-service portal for contact center and business operations.',
+    contributionVi:
+      'Xây dựng cổng tự phục vụ cho vận hành contact center và nghiệp vụ.',
+    outcome: {
+      value: '90%',
+      label: 'fewer IT support tickets',
+      labelVi: 'số yêu cầu hỗ trợ IT được cắt giảm',
+    },
+    featured: true,
   },
   {
     title: 'Zalo–Genesys Integration',
@@ -170,6 +242,14 @@ export const projects: ProjectSummary[] = [
     descriptionVi:
       'Middleware kết nối quy trình chat Zalo với hệ thống contact center Genesys.',
     technologies: ['Node.js', 'Docker', 'Genesys', 'Redis'],
+    problem:
+      'Customer chats on Zalo OA needed to reach the Genesys contact center.',
+    problemVi:
+      'Hội thoại khách hàng trên Zalo OA cần được chuyển đến contact center Genesys.',
+    contribution:
+      'Integrated Genesys Chat with Zalo OA through omnichannel middleware.',
+    contributionVi: 'Tích hợp Genesys Chat với Zalo OA qua middleware đa kênh.',
+    featured: true,
   },
   {
     title: 'Kubernetes Migration',
@@ -180,6 +260,22 @@ export const projects: ProjectSummary[] = [
     descriptionVi:
       'Chuyển đổi dịch vụ truyền thống lên AWS EKS với GitOps, quản lý cụm qua Rancher, tự động hóa cấp phát và observability.',
     technologies: ['AWS EKS', 'Terraform', 'Ansible', 'Argo CD', 'Rancher'],
+    problem:
+      'Traditional services relied on manual setup and slow cluster scale-up.',
+    problemVi:
+      'Dịch vụ truyền thống phụ thuộc thiết lập thủ công và mở rộng cụm chậm.',
+    contribution:
+      'Migrated services to AWS EKS with GitOps delivery, automated provisioning and centralized observability.',
+    contributionVi:
+      'Chuyển dịch vụ lên AWS EKS với GitOps, tự động hóa cấp phát và observability tập trung.',
+    outcome: {
+      from: '30',
+      value: '7 min',
+      valueVi: '7 phút',
+      label: 'Kubernetes cluster scale-up time',
+      labelVi: 'thời gian mở rộng cụm Kubernetes',
+    },
+    featured: true,
   },
   {
     title: 'VPBank Contact Center',
@@ -197,6 +293,14 @@ export const projects: ProjectSummary[] = [
       'Grafana',
       'Homer',
     ],
+    problem:
+      'Contact center SIP traffic needed better quality of service and visibility.',
+    problemVi:
+      'Lưu lượng SIP của tổng đài cần chất lượng dịch vụ và khả năng giám sát tốt hơn.',
+    contribution:
+      'Provisioned the OpenSIPS SIP proxy with Prometheus metrics and Grafana dashboards.',
+    contributionVi:
+      'Triển khai SIP proxy OpenSIPS kèm metrics Prometheus và dashboard Grafana.',
   },
   {
     title: 'FE Credit Contact Center',
@@ -207,6 +311,17 @@ export const projects: ProjectSummary[] = [
     descriptionVi:
       'Chuyển đổi từ Asterisk sang OpenSIPS, ghi nhận hiệu năng tăng 40% và container hóa các thành phần SIP proxy.',
     technologies: ['OpenSIPS', 'Docker', 'Ansible', 'Prometheus', 'Grafana'],
+    problem: 'An Asterisk-based SIP layer needed higher performance.',
+    problemVi: 'Lớp SIP dựa trên Asterisk cần hiệu năng cao hơn.',
+    contribution:
+      'Migrated Asterisk to OpenSIPS and containerized the SIP proxy components.',
+    contributionVi:
+      'Chuyển đổi Asterisk sang OpenSIPS và container hóa các thành phần SIP proxy.',
+    outcome: {
+      value: '40%',
+      label: 'reported performance improvement',
+      labelVi: 'mức cải thiện hiệu năng được ghi nhận',
+    },
   },
 ];
 
@@ -312,24 +427,28 @@ export const skillGroups: { name: string; nameVi: string; skills: string[] }[] =
 export const apexVoidProducts = [
   {
     name: 'Fate · Void Occult',
+    mark: '/brand/products/fate.svg',
     href: 'https://fate.apexvoid.net',
     detail: 'Cultural knowledge and metaphysics tools.',
     detailVi: 'Công cụ văn hóa và huyền học.',
   },
   {
     name: 'ApexVoid Trading',
+    mark: '/brand/products/trading.svg',
     href: 'https://trading.apexvoid.net',
     detail: 'Trading technology and education.',
     detailVi: 'Công nghệ và kiến thức giao dịch.',
   },
   {
     name: 'ApexVoid Ledger',
+    mark: '/brand/products/ledger.svg',
     href: 'https://ledger.apexvoid.net',
     detail: 'Personal finance management.',
     detailVi: 'Quản lý tài chính cá nhân.',
   },
   {
     name: 'ApexVoid Photobooth',
+    mark: '/brand/products/photobooth.svg',
     href: 'https://photobooth.apexvoid.net',
     detail: 'Desktop photobooth software.',
     detailVi: 'Phần mềm photobooth trên máy tính.',
@@ -365,14 +484,17 @@ export const education = [
 
 export const credentials = [
   {
+    kind: 'certification',
     en: 'Python Django Web Development Basic (2018)',
     vi: 'Phát triển web Python Django cơ bản (2018)',
   },
   {
+    kind: 'certification',
     en: 'Python Django Web Development Advanced (2018)',
     vi: 'Phát triển web Python Django nâng cao (2018)',
   },
   {
+    kind: 'award',
     en: 'Best Performance of Year — PLS Integrated Technology Services (2021)',
     vi: 'Nhân viên có thành tích tốt nhất năm — PLS Integrated Technology Services (2021)',
   },

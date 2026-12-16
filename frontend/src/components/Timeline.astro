@@ -1,0 +1,39 @@
+---
+import { experience } from '../data/content';
+import { copy, type Locale } from '../i18n/copy';
+
+interface Props {
+  locale: Locale;
+  detailed?: boolean;
+}
+const { locale, detailed = false } = Astro.props;
+const vi = locale === 'vi';
+const t = copy[locale];
+---
+
+<ol class="timeline">
+  {experience.map((item, index) => (
+    <li class="timeline-item">
+      <p class="timeline-period">{vi ? item.periodVi : item.period}</p>
+      <span
+        class:list={['timeline-marker', { current: index === 0 }]}
+        aria-hidden="true"
+      />
+      <div class="timeline-body">
+        <h3>{item.role}</h3>
+        <p class="timeline-company">
+          {item.company}
+          {detailed && ` · ${t.country}`}
+        </p>
+        <p>{vi ? item.summaryVi : item.summary}</p>
+        {detailed && (
+          <ul>
+            {(vi ? item.highlightsVi : item.highlights).map((highlight) => (
+              <li>{highlight}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </li>
+  ))}
+</ol>

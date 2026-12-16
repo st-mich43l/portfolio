@@ -1,0 +1,105 @@
+---
+import { profile } from '../data/content';
+import { copy, type Locale } from '../i18n/copy';
+import { homeHref, portfolioHref } from '../i18n/routes';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  locale: Locale;
+  page: 'home' | 'portfolio' | 'other';
+}
+const { locale, page } = Astro.props;
+const t = copy[locale];
+const home = homeHref(locale);
+const themes = [
+  { value: 'light', label: t.light, icon: 'sun' },
+  { value: 'dark', label: t.dark, icon: 'moon' },
+  { value: 'system', label: t.system, icon: 'monitor' },
+] as const;
+const languages = [
+  { code: 'en', short: 'EN', name: 'English' },
+  { code: 'vi', short: 'VI', name: 'Tiếng Việt' },
+] as const;
+const route = page === 'portfolio' ? portfolioHref : homeHref;
+---
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href={home} aria-label={t.homeLabel}>
+      <Logo />
+      <span>mich43l</span>
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-controls="primary-nav"
+      aria-expanded="false"
+      aria-label={t.openMenu}
+      data-menu-toggle
+      data-label-open={t.openMenu}
+      data-label-close={t.closeMenu}
+    >
+      <Icon name="menu" size={22} class="when-closed" />
+      <Icon name="x" size={22} class="when-open" />
+    </button>
+    <div class="nav-panel" id="primary-nav" data-menu>
+      <nav class="nav-links" aria-label={t.primaryNav}>
+        <a href={home} aria-current={page === 'home' ? 'page' : undefined}>
+          {t.home}
+        </a>
+        <a
+          href={portfolioHref(locale)}
+          aria-current={page === 'portfolio' ? 'page' : undefined}
+        >
+          {t.experience}
+        </a>
+        <a href={`${home}#work`}>{t.work}</a>
+        <a
+          href="https://apexvoid.net"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ApexVoid
+        </a>
+        <a href={`${home}#contact`}>{t.contact}</a>
+      </nav>
+      <div class="nav-tools">
+        <div class="segmented" role="group" aria-label={t.language}>
+          {languages.map((language) => (
+            <a
+              class="segment"
+              href={route(language.code)}
+              lang={language.code}
+              hreflang={language.code}
+              aria-current={language.code === locale ? 'true' : undefined}
+            >
+              {language.short}
+              <span class="sr-only">{language.name}</span>
+            </a>
+          ))}
+        </div>
+        <fieldset class="segmented theme-control">
+          <legend class="sr-only">{t.theme}</legend>
+          {themes.map((theme) => (
+            <label class="segment" title={theme.label}>
+              <input
+                class="sr-only"
+                type="radio"
+                name="theme"
+                value={theme.value}
+                data-theme-option
+              />
+              <Icon name={theme.icon} size={16} />
+              <span class="segment-label">{theme.label}</span>
+            </label>
+          ))}
+        </fieldset>
+        <a class="button outline small nav-resume" href={profile.resume}>
+          <Icon name="download" size={16} />
+          {t.resume}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

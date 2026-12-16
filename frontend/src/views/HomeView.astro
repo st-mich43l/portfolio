@@ -1,0 +1,235 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/images/portrait.webp';
+import ContactSection from '../components/ContactSection.astro';
+import Icon from '../components/Icon.astro';
+import Outcome from '../components/Outcome.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import Timeline from '../components/Timeline.astro';
+import {
+  apexVoidProducts,
+  capabilities,
+  profile,
+  projects,
+} from '../data/content';
+import { copy, type Locale } from '../i18n/copy';
+import { portfolioHref } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const vi = locale === 'vi';
+const t = copy[locale];
+const title = vi
+  ? 'Đặng Bảo Phong (mich43l) — Kỹ sư DevOps & Nền tảng'
+  : 'Michael Dang (mich43l) — DevOps & Platform Engineer';
+const description = vi
+  ? 'Đặng Bảo Phong là kỹ sư DevOps và nền tảng, tập trung vào tự động hóa hạ tầng, hệ thống phân tán và vận hành phần mềm đáng tin cậy.'
+  : 'Michael Dang is a DevOps and platform engineer focused on infrastructure automation, distributed systems and reliable software delivery.';
+const featured = projects.filter((project) => project.featured);
+---
+
+<BaseLayout locale={locale} page="home" title={title} description={description}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h1 id="hero-title">
+          {t.name}
+          <span class="stop" aria-hidden="true">
+            .
+          </span>
+        </h1>
+        <p class="hero-role">{t.role}</p>
+        <p class="hero-intro">{t.intro}</p>
+        <p class="founder">
+          {t.founder}
+          <a
+            href="https://apexvoid.net"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              class="on-dark"
+              src="/brand/apexvoid/apexvoid-mark-dark.svg"
+              alt=""
+              width="34"
+              height="20"
+            />
+            <img
+              class="on-light"
+              src="/brand/apexvoid/apexvoid-mark-light.svg"
+              alt=""
+              width="34"
+              height="20"
+            />
+            ApexVoid
+          </a>
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#work">
+            {t.explore}
+            <Icon name="arrow-right" />
+          </a>
+          <a class="button outline" href={profile.resume}>
+            <Icon name="download" />
+            {t.viewResume}
+          </a>
+        </div>
+        <SocialLinks locale={locale} />
+      </div>
+      <figure class="portrait">
+        <div class="portrait-stage">
+          <span class="portrait-orbit" aria-hidden="true"></span>
+          <div class="portrait-frame">
+            <Image
+              src={avatar}
+              alt={t.portraitAlt}
+              widths={[420, 560, 760, 1000]}
+              sizes="(max-width: 760px) 20rem, 23rem"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <span class="corner top-left" aria-hidden="true"></span>
+          <span class="corner top-right" aria-hidden="true"></span>
+          <span class="corner bottom-left" aria-hidden="true"></span>
+          <span class="corner bottom-right" aria-hidden="true"></span>
+        </div>
+        <figcaption>
+          <span>{t.portraitCaption}</span>
+          <span>{t.country}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section capabilities" aria-labelledby="capabilities-title">
+    <div class="container">
+      <SectionHeading
+        id="capabilities-title"
+        label={t.practiceLabel}
+        title={t.capabilities}
+        intro={t.capabilitiesIntro}
+      />
+      <ul class="capability-list">
+        {capabilities.map((item) => (
+          <li>
+            <Icon name={item.icon} size={26} />
+            <h3>{vi ? item.titleVi : item.title}</h3>
+            <p>{vi ? item.detailVi : item.detail}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band" id="work" aria-labelledby="work-title">
+    <div class="container">
+      <SectionHeading
+        id="work-title"
+        label={t.workLabel}
+        title={t.selected}
+        intro={t.selectedIntro}
+      />
+      <div class="feature-grid">
+        {featured.map((project) => (
+          <article class="feature">
+            <p class="meta">{vi ? project.periodVi : project.period}</p>
+            <h3>{project.title}</h3>
+            <p class="feature-problem">
+              {vi ? project.problemVi : project.problem}
+            </p>
+            <p>{vi ? project.contributionVi : project.contribution}</p>
+            <div class="feature-foot">
+              {project.outcome && (
+                <Outcome outcome={project.outcome} locale={locale} />
+              )}
+              <p class="stack">{project.technologies.join('\u00a0· ')}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <a class="text-link" href={`${portfolioHref(locale)}#projects`}>
+        {t.allExperience}
+        <Icon name="arrow-right" />
+      </a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="career-title">
+    <div class="container">
+      <SectionHeading
+        id="career-title"
+        label={t.careerLabel}
+        title={t.career}
+        intro={t.careerHome}
+      />
+      <Timeline locale={locale} />
+      <a class="text-link" href={portfolioHref(locale)}>
+        {t.allExperience}
+        <Icon name="arrow-right" />
+      </a>
+    </div>
+  </section>
+
+  <section class="section ecosystem" aria-labelledby="ecosystem-title">
+    <div class="container ecosystem-grid">
+      <div class="ecosystem-lead">
+        <img
+          class="on-dark ecosystem-mark"
+          src="/brand/apexvoid/apexvoid-mark-dark.svg"
+          alt=""
+          width="178"
+          height="105"
+          loading="lazy"
+        />
+        <img
+          class="on-light ecosystem-mark"
+          src="/brand/apexvoid/apexvoid-mark-light.svg"
+          alt=""
+          width="178"
+          height="105"
+          loading="lazy"
+        />
+        <p class="eyebrow">{t.ecosystemLabel}</p>
+        <h2 id="ecosystem-title">{t.ecosystem}</h2>
+        <p class="section-intro">{t.ecosystemIntro}</p>
+        <a
+          class="text-link"
+          href="https://apexvoid.net"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.exploreApexVoid}
+          <Icon name="arrow-up-right" />
+        </a>
+      </div>
+      <ul class="products">
+        {apexVoidProducts.map((product) => (
+          <li>
+            <a href={product.href} target="_blank" rel="noopener noreferrer">
+              <img
+                src={product.mark}
+                alt=""
+                width="44"
+                height="44"
+                loading="lazy"
+              />
+              <span class="product-name">{product.name}</span>
+              <span class="product-detail">
+                {vi ? product.detailVi : product.detail}
+              </span>
+              <span class="product-host">{new URL(product.href).host}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ContactSection locale={locale} />
+</BaseLayout>

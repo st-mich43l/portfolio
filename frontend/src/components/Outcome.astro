@@ -1,0 +1,27 @@
+---
+import type { ProjectSummary } from '../data/content';
+import type { Locale } from '../i18n/copy';
+import Icon from './Icon.astro';
+
+interface Props {
+  outcome: NonNullable<ProjectSummary['outcome']>;
+  locale: Locale;
+}
+const { outcome, locale } = Astro.props;
+const vi = locale === 'vi';
+const value = (vi && outcome.valueVi) || outcome.value;
+---
+
+<p class="outcome">
+  <strong>
+    {outcome.from && (
+      <>
+        {outcome.from}
+        <Icon name="arrow-right" size={22} />
+        <span class="sr-only">{vi ? 'còn' : 'to'}</span>
+      </>
+    )}
+    {value}
+  </strong>
+  <span>{vi ? outcome.labelVi : outcome.label}</span>
+</p>

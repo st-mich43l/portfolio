@@ -1,18 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import NotFoundView from '../../views/NotFoundView.astro';
 ---
 
-<BaseLayout
-  locale="vi"
-  title="Không tìm thấy trang — mich43l"
-  description="Không tìm thấy trang này."
->
-  <div class="container portfolio-hero">
-    <p class="eyebrow">404 / Không tìm thấy</p>
-    <h1>Trang này không tồn tại.</h1>
-    <p class="lede">Liên kết có thể đã cũ hoặc trang đã được chuyển.</p>
-    <a class="button primary" href="/vi/">
-      Về trang chủ
-    </a>
-  </div>
-</BaseLayout>
+<NotFoundView locale="vi" />

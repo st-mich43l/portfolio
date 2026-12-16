@@ -1,0 +1,185 @@
+---
+import ContactSection from '../components/ContactSection.astro';
+import Icon from '../components/Icon.astro';
+import Outcome from '../components/Outcome.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Timeline from '../components/Timeline.astro';
+import {
+  credentials,
+  education,
+  profile,
+  projects,
+  skillGroups,
+} from '../data/content';
+import { copy, type Locale } from '../i18n/copy';
+import { homeHref } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const vi = locale === 'vi';
+const t = copy[locale];
+const title = vi
+  ? 'Kinh nghiệm & Dự án — Đặng Bảo Phong'
+  : 'Experience & Engineering Work — Michael Dang';
+const description = vi
+  ? 'Lịch sử nghề nghiệp, dự án kỹ thuật, học vấn và công nghệ của Đặng Bảo Phong.'
+  : 'Career history, engineering projects, education and selected technologies for Michael Dang.';
+const anchors = [
+  { href: '#career', label: t.careerLabel },
+  { href: '#projects', label: t.projectsLabel },
+  { href: '#skills', label: t.skills },
+  { href: '#background', label: t.backgroundLabel },
+];
+const credentialGroups = [
+  { kind: 'certification', title: t.certifications },
+  { kind: 'award', title: t.awards },
+] as const;
+---
+
+<BaseLayout
+  locale={locale}
+  page="portfolio"
+  title={title}
+  description={description}
+>
+  <header class="page-hero">
+    <div class="container">
+      <p class="eyebrow">{t.portfolioEyebrow}</p>
+      <h1>{t.portfolioTitle}</h1>
+      <p class="lede">{t.portfolioLede}</p>
+      <div class="actions">
+        <a class="button primary" href={profile.resume}>
+          <Icon name="download" />
+          {t.viewResume}
+        </a>
+        <a class="button outline" href={homeHref(locale)}>
+          {t.backHome}
+        </a>
+      </div>
+      <nav class="page-index" aria-label={t.onThisPage}>
+        <ul>
+          {anchors.map((anchor) => (
+            <li>
+              <a href={anchor.href}>{anchor.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section" id="career" aria-labelledby="career-title">
+    <div class="container">
+      <SectionHeading
+        id="career-title"
+        label={t.careerLabel}
+        title={t.career}
+      />
+      <Timeline locale={locale} detailed />
+    </div>
+  </section>
+
+  <section class="section band" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <SectionHeading
+        id="projects-title"
+        label={t.projectsLabel}
+        title={t.projectsTitle}
+        intro={t.projectsIntro}
+      />
+      <div class="case-list">
+        {projects.map((project) => (
+          <article class="case">
+            <div class="case-head">
+              <p class="meta">{vi ? project.periodVi : project.period}</p>
+              <h3>{project.title}</h3>
+              <p>{vi ? project.descriptionVi : project.description}</p>
+              {project.outcome && (
+                <Outcome outcome={project.outcome} locale={locale} />
+              )}
+            </div>
+            <dl class="case-facts">
+              <div>
+                <dt>{t.problem}</dt>
+                <dd>{vi ? project.problemVi : project.problem}</dd>
+              </div>
+              <div>
+                <dt>{t.contribution}</dt>
+                <dd>{vi ? project.contributionVi : project.contribution}</dd>
+              </div>
+              <div>
+                <dt>{t.stack}</dt>
+                <dd class="stack">{project.technologies.join('\u00a0· ')}</dd>
+              </div>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="container">
+      <SectionHeading
+        id="skills-title"
+        label={t.skillsLabel}
+        title={t.skills}
+        intro={t.skillsIntro}
+      />
+      <dl class="skill-table">
+        {skillGroups.map((group) => (
+          <div>
+            <dt>{vi ? group.nameVi : group.name}</dt>
+            <dd>{group.skills.join('\u00a0· ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="background" aria-labelledby="background-title">
+    <div class="container">
+      <SectionHeading
+        id="background-title"
+        label={t.backgroundLabel}
+        title={t.background}
+      />
+      <div class="background-grid">
+        <div class="education">
+          <h3>{t.education}</h3>
+          <ul>
+            {education.map((item) => (
+              <li>
+                <p class="meta">{vi ? item.periodVi : item.period}</p>
+                <p class="item-title">{vi ? item.subjectVi : item.subject}</p>
+                <p>{item.place}</p>
+                {item.details.length > 0 && (
+                  <p>{(vi ? item.detailsVi : item.details).join('\u00a0· ')}</p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {credentialGroups.map((group) => (
+          <div>
+            <h3>{group.title}</h3>
+            <ul>
+              {credentials
+                .filter((item) => item.kind === group.kind)
+                .map((item) => (
+                  <li>
+                    <p class="item-title">{vi ? item.vi : item.en}</p>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactSection locale={locale} />
+</BaseLayout>
