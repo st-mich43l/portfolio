@@ -88,6 +88,17 @@ export const projects: ProjectSummary[] = [
   },
   {
     id: 'ccss',
+    diagram: {
+      id: 'ccss',
+      alt: text(
+        'CCSS architecture: a user signs in through Keycloak, then the CCSS frontend and backend block or change phone numbers, store history in PostgreSQL and update the AudioCodes session border controller.',
+        'Kiến trúc CCSS: người dùng đăng nhập qua Keycloak, sau đó frontend và backend CCSS chặn hoặc đổi số điện thoại, lưu lịch sử vào PostgreSQL và cập nhật AudioCodes SBC.',
+      ),
+      caption: text(
+        'Phone number blocking and change flow',
+        'Luồng chặn và đổi số điện thoại',
+      ),
+    },
     name: same('CCSS'),
     subtitle: text(
       'Contact Center Management & Self-Service Automation Platform',
@@ -266,6 +277,17 @@ export const projects: ProjectSummary[] = [
   },
   {
     id: 'zalo-genesys',
+    diagram: {
+      id: 'zalo-genesys',
+      alt: text(
+        'Chat flow: Zalo sends events to a webhook service with a CometD client, which keeps sessions in Redis and exchanges messages with Genesys eServices and its agents.',
+        'Luồng chat: Zalo gửi sự kiện đến dịch vụ webhook có CometD client; dịch vụ giữ phiên trong Redis và trao đổi tin nhắn với Genesys eServices cùng các tổng đài viên.',
+      ),
+      caption: text(
+        'Chat session flow between Zalo and Genesys',
+        'Luồng phiên chat giữa Zalo và Genesys',
+      ),
+    },
     name: same('Zalo–Genesys Integration'),
     domain: text('Integration', 'Tích hợp'),
     role: backend,
@@ -307,6 +329,17 @@ export const projects: ProjectSummary[] = [
   },
   {
     id: 'fe-credit',
+    diagram: {
+      id: 'sip-proxy',
+      alt: text(
+        'SIP platform: calls from the FE Credit border controller reach OpenSIPS, which routes them with RTPproxy for media, PostgreSQL for data, HOMER for SIP capture and Prometheus with Grafana for monitoring.',
+        'Nền tảng SIP: cuộc gọi từ SBC của FE Credit đến OpenSIPS, được định tuyến cùng RTPproxy cho media, PostgreSQL cho dữ liệu, HOMER để bắt gói SIP, Prometheus và Grafana để giám sát.',
+      ),
+      caption: text(
+        'OpenSIPS SIP proxy architecture',
+        'Kiến trúc SIP proxy OpenSIPS',
+      ),
+    },
     name: same('FE Credit Contact Center'),
     domain: text('Telecommunications operations', 'Vận hành viễn thông'),
     role: operations,

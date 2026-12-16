@@ -64,6 +64,15 @@ const details = (id: string) => `${portfolioHref(locale)}#${projectAnchor(id)}`;
           <Emphasis text={project.summary.text[locale]} />
         </p>
         <p class="stack">{project.stack.join(' · ')}</p>
+        {project.diagram && (
+          <p class="project-links">
+            <a href={`${portfolioHref(locale)}#diagram-${project.diagram.id}`}>
+              {t.diagram}
+              <span class="sr-only">: {project.name[locale]}</span>
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </p>
+        )}
       </div>
       <div class="project-result">
         {project.outcomes[0] && (

@@ -196,6 +196,43 @@ test('every project has a detail entry that the home page can reach', async ({
   expect(entry!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
 });
 
+test('architecture drawings load, open full size and are linked from home', async ({
+  page,
+  request,
+}) => {
+  const drawn = projects.filter((project) => project.diagram);
+  expect(drawn.map((project) => project.id).sort()).toEqual([
+    'ccss',
+    'fe-credit',
+    'zalo-genesys',
+  ]);
+  for (const [path, locale] of [
+    ['/portfolio/', 'en'],
+    ['/vi/portfolio/', 'vi'],
+  ] as const) {
+    await page.goto(path);
+    for (const project of drawn) {
+      const figure = page.locator(`#diagram-${project.diagram!.id}`);
+      const image = figure.getByRole('img');
+      await expect(image).toHaveAttribute('alt', project.diagram!.alt[locale]);
+      await image.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          image.evaluate((node: HTMLImageElement) => node.naturalWidth),
+        )
+        .toBeGreaterThan(0);
+      const full = await figure.locator('a').getAttribute('href');
+      expect((await request.get(full!)).status()).toBe(200);
+    }
+  }
+  await page.goto('/');
+  await page
+    .locator('#work')
+    .getByRole('link', { name: /Architecture diagram\s*:\s*CCSS/ })
+    .click();
+  await expect(page.locator('#diagram-ccss')).toBeInViewport();
+});
+
 test('search and sharing metadata is complete for both locales', async ({
   page,
 }) => {
@@ -299,20 +336,50 @@ test('type scale stays inside the design hierarchy', async ({ page }) => {
   }
 });
 
-test('web fonts load, including the Vietnamese subsets', async ({ page }) => {
-  await page.goto('/vi/portfolio/');
-  const loaded = await page.evaluate(async () => {
-    await document.fonts.ready;
-    return [...document.fonts]
-      .filter((face) => face.status === 'loaded')
-      .map((face) => `${face.family.replaceAll('"', '')} ${face.unicodeRange}`);
-  });
-  for (const family of ['Plus Jakarta Sans', 'Geist', 'Geist Mono']) {
-    const faces = loaded.filter((face) => face.startsWith(`${family} U+`));
-    expect(
-      faces.some((face) => face.includes('U+1EA0-1EF9')),
-      `${family} Vietnamese subset`,
-    ).toBe(true);
+test('each locale loads its own typefaces', async ({ page }) => {
+  const loaded = async (path: string) => {
+    await page.goto(path, { waitUntil: 'networkidle' });
+    return page.evaluate(async () => {
+      await document.fonts.ready;
+      return (
+        [...document.fonts]
+          // The local() fallbacks are Arial, not downloaded typefaces.
+          .filter(
+            (face) =>
+              face.status === 'loaded' && !face.family.includes('Fallback'),
+          )
+          .map(
+            (face) => `${face.family.replaceAll('"', '')} ${face.unicodeRange}`,
+          )
+      );
+    });
+  };
+  const families = (faces: string[]) =>
+    [...new Set(faces.map((face) => face.split(' U+')[0]))].sort();
+
+  const vietnamese = await loaded('/vi/portfolio/');
+  expect(families(vietnamese)).toEqual(['Be Vietnam Pro']);
+  expect(vietnamese.some((face) => face.includes('U+1EA0-1EF9'))).toBe(true);
+
+  expect(families(await loaded('/portfolio/'))).toEqual([
+    'Geist',
+    'Geist Mono',
+    'Plus Jakarta Sans',
+  ]);
+});
+
+test('the Vietnamese name stays on one line', async ({ page }) => {
+  for (const width of [320, 390, 761, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/vi/', { waitUntil: 'networkidle' });
+    const lines = await page.locator('.hero h1').evaluate(async (node) => {
+      await document.fonts.ready;
+      const { lineHeight } = getComputedStyle(node);
+      return Math.round(
+        node.getBoundingClientRect().height / parseFloat(lineHeight),
+      );
+    });
+    expect(lines, `${width}px`).toBe(1);
   }
 });
 

@@ -1,8 +1,10 @@
 ---
-import jakartaLatin from '../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2?url';
-import jakartaVietnamese from '../assets/fonts/plus-jakarta-sans-vietnamese-wght-normal.woff2?url';
+import vietnameseBold from '../assets/fonts/be-vietnam-pro-latin-700-normal.woff2?url';
+import vietnameseBoldMarks from '../assets/fonts/be-vietnam-pro-vietnamese-700-normal.woff2?url';
+import vietnameseText from '../assets/fonts/be-vietnam-pro-latin-400-normal.woff2?url';
+import vietnameseTextMarks from '../assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2?url';
 import geistLatin from '../assets/fonts/geist-latin-wght-normal.woff2?url';
-import geistVietnamese from '../assets/fonts/geist-vietnamese-wght-normal.woff2?url';
+import jakartaLatin from '../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2?url';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { capabilities, profile } from '../data/content';
@@ -23,11 +25,10 @@ const t = copy[locale];
 const route = page === 'portfolio' ? portfolioHref : homeHref;
 const canonicalPath = page === 'other' ? undefined : route(locale);
 const canonical = `${profile.canonicalUrl}${canonicalPath ?? homeHref(locale)}`;
-const fonts = [
-  jakartaLatin,
-  geistLatin,
-  ...(locale === 'vi' ? [jakartaVietnamese, geistVietnamese] : []),
-];
+const fonts =
+  locale === 'vi'
+    ? [vietnameseText, vietnameseTextMarks, vietnameseBold, vietnameseBoldMarks]
+    : [jakartaLatin, geistLatin];
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',

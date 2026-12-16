@@ -1,6 +1,7 @@
 ---
 import Background from '../components/Background.astro';
 import ContactSection from '../components/ContactSection.astro';
+import Diagram from '../components/Diagram.astro';
 import Emphasis from '../components/Emphasis.astro';
 import Expertise from '../components/Expertise.astro';
 import Icon from '../components/Icon.astro';
@@ -130,6 +131,9 @@ const anchors = [
                 </p>
               )}
             </div>
+            {project.diagram && (
+              <Diagram diagram={project.diagram} locale={locale} />
+            )}
           </article>
         ))}
       </div>
