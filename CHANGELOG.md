@@ -18,7 +18,7 @@ All notable changes to this project will be documented in this file.
 - Engineering impact strip, a flagship entry for the ApexVoid Trading Platform, Infomart Data Stream and contact center modernization projects, expandable role detail and per-project anchors.
 - `publicProfile` schema 1.1.0 with identity, capabilities, selected projects and achievements.
 - The CCSS, Zalo–Genesys and OpenSIPS architecture drawings, with full-size links.
-- ApexVoid Trading architecture diagram on the home and portfolio pages, in both themes and languages.
+- ApexVoid Trading and CCSS architecture diagrams on the home and portfolio pages, in both themes and languages.
 - Build check for phone numbers, unapproved email addresses and extra PDFs.
 - ApexVoid and product marks, Lucide icons for links.
 - Visual regression baselines, wider browser coverage and `scripts/serve-dist.mjs`.

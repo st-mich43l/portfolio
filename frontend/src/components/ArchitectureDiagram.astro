@@ -1,0 +1,104 @@
+---
+import type { ArchitectureSpec } from '../data/content';
+import type { Locale } from '../i18n/copy';
+import type { ArchitectureLayout } from './architecture-layouts';
+
+interface Props {
+  spec: ArchitectureSpec;
+  layouts: ArchitectureLayout[];
+  locale: Locale;
+  label: string;
+}
+const { spec, layouts, locale, label } = Astro.props;
+---
+
+<figure class="arch" id={`architecture-${spec.id}`}>
+  {layouts.map((layout) => (
+    <svg
+      class={`arch-${layout.name}`}
+      viewBox={layout.view}
+      role="img"
+      aria-label={label}
+    >
+      <defs>
+        <marker
+          id={`arch-${spec.id}-${layout.name}-head`}
+          viewBox="0 0 8 8"
+          refX="6"
+          refY="4"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path class="arch-head" d="M0 0L8 4L0 8z" />
+        </marker>
+      </defs>
+      {layout.arrows.map((arrow) => (
+        <path
+          class="arch-flow"
+          d={arrow.d}
+          marker-end={`url(#arch-${spec.id}-${layout.name}-head)`}
+        />
+      ))}
+      {spec.nodes.map((node) => {
+        const [x, y, width, height] = layout.boxes[node.id]!;
+        const small = height < 40;
+        const middle = x + width / 2;
+        const rows = small ? 0 : node.lines.length;
+        const top = y + (height - (24 + rows * 19)) / 2 + 17;
+        return (
+          <g
+            class:list={['arch-node', node.kind && `arch-${node.kind}`]}
+            data-node={node.id}
+          >
+            <rect x={x} y={y} width={width} height={height} rx="12" />
+            <text class="arch-name" x={middle} y={top}>
+              {node.name[locale]}
+              {node.tech && (
+                <tspan class="arch-tech" dx="10">
+                  {node.tech}
+                </tspan>
+              )}
+            </text>
+            {!small &&
+              node.lines.map((line, index) => (
+                <text class="arch-line" x={middle} y={top + 23 + index * 19}>
+                  {line[locale]}
+                </text>
+              ))}
+          </g>
+        );
+      })}
+      {layout.arrows.map(({ caption, step }) => (
+        <>
+          {caption && (
+            <text
+              class="arch-caption"
+              x={caption[1]}
+              y={caption[2]}
+              text-anchor={caption[3] ?? 'start'}
+            >
+              {spec.flows[caption[0]]![locale]}
+            </text>
+          )}
+          {step && (
+            <g class="arch-step">
+              <circle cx={step[1]} cy={step[2]} r="12" />
+              <text x={step[1]} y={step[2] + 4.5}>
+                {step[0]}
+              </text>
+            </g>
+          )}
+        </>
+      ))}
+    </svg>
+  ))}
+  <figcaption>
+    <ol class="arch-steps">
+      {spec.steps.map((step) => (
+        <li>{step[locale]}</li>
+      ))}
+    </ol>
+    <p class="arch-principle">{spec.principle[locale]}</p>
+  </figcaption>
+</figure>

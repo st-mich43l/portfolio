@@ -1012,6 +1012,7 @@
 
 /* ApexVoid Trading architecture: drawn in the page so it follows the theme. */
 .flagship-diagram,
+.project-architecture,
 .case-architecture {
   grid-column: 1 / -1;
   min-width: 0;
@@ -1020,7 +1021,11 @@
   border-top: 1px solid var(--border);
   padding-top: 1.25rem;
 }
-.flagship-diagram h4 {
+.project-architecture {
+  margin-top: 0.75rem;
+}
+.flagship-diagram h4,
+.project-architecture h4 {
   margin-bottom: 1.25rem;
   font-family: var(--font-heading);
   font-size: 1.125rem;

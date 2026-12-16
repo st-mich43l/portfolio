@@ -1,37 +1,46 @@
 /**
- * ApexVoid Trading Platform, as described in docs/architecture.md of the public
- * repository st-mich43l/apexvoid-trading-bot. Update both together.
+ * The architecture diagrams drawn in the page. Update a diagram together with
+ * the system it describes.
+ *
+ * - ApexVoid Trading: docs/architecture.md in the public repository
+ *   st-mich43l/apexvoid-trading-bot.
+ * - CCSS: the owner's description (2026-12-16), their original drawing and the
+ *   résumé.
  */
 import { same, text, type Localized } from './types';
 
-export type ArchitectureNodeId =
-  | 'broker'
-  | 'executor'
-  | 'redis'
-  | 'analysis'
-  | 'kafka'
-  | 'bot'
-  | 'postgres'
-  | 'telegram';
-
 export type ArchitectureNode = {
-  id: ArchitectureNodeId;
+  id: string;
   name: Localized;
   tech?: string;
+  /** `service` is built by the owner; `external` sits outside the system. */
+  kind?: 'service' | 'external';
   /** Short lines, broken by hand so they fit the node in both locales. */
   lines: Localized[];
 };
 
-export const tradingNodes: ArchitectureNode[] = [
+export type ArchitectureSpec = {
+  id: 'apexvoid' | 'ccss';
+  nodes: ArchitectureNode[];
+  /** Arrow captions, keyed by what travels. */
+  flows: Record<string, Localized>;
+  /** The numbers on the arrows. */
+  steps: Localized[];
+  principle: Localized;
+};
+
+const tradingNodes: ArchitectureNode[] = [
   {
     id: 'broker',
     name: text('Broker', 'Sàn'),
+    kind: 'external',
     lines: [same('cTrader'), same('Open API')],
   },
   {
     id: 'executor',
     name: same('ctrader-engine'),
     tech: '.NET 8',
+    kind: 'service',
     lines: [
       text('Market feed and orders', 'Dữ liệu giá và đặt lệnh'),
       text('Positions, reconciliation', 'Vị thế, đối soát'),
@@ -52,6 +61,7 @@ export const tradingNodes: ArchitectureNode[] = [
     id: 'analysis',
     name: same('analysis-engine'),
     tech: 'Go',
+    kind: 'service',
     lines: [
       text('Structure, liquidity, zones', 'Cấu trúc, thanh khoản, vùng'),
       text('Sessions and strategies', 'Phiên và chiến lược'),
@@ -70,6 +80,7 @@ export const tradingNodes: ArchitectureNode[] = [
     id: 'bot',
     name: same('algo-bot'),
     tech: 'Python',
+    kind: 'service',
     lines: [
       text('Admission, arbitration', 'Sàng lọc, phân xử'),
       text('Exposure and risk policy', 'Chính sách rủi ro'),
@@ -88,8 +99,7 @@ export const tradingNodes: ArchitectureNode[] = [
   },
 ];
 
-/** Arrow captions, keyed by what travels. */
-export const tradingFlows = {
+const tradingFlows = {
   market: text('market data', 'dữ liệu giá'),
   orders: text('orders', 'đặt lệnh'),
   bars: text('bars, spot', 'nến, giá'),
@@ -98,8 +108,7 @@ export const tradingFlows = {
   state: text('plan state', 'trạng thái'),
 };
 
-/** The numbers on the arrows. */
-export const tradingSteps: Localized[] = [
+const tradingSteps: Localized[] = [
   text(
     'Market data arrives over the cTrader Open API.',
     'Dữ liệu thị trường đến qua cTrader Open API.',
@@ -130,7 +139,134 @@ export const tradingSteps: Localized[] = [
   ),
 ];
 
-export const tradingPrinciple = text(
+const tradingPrinciple = text(
   'One service owns each decision. Redis carries live market data; Kafka carries only durable business events.',
   'Mỗi quyết định chỉ thuộc về một dịch vụ. Redis chở dữ liệu thị trường; Kafka chỉ chở sự kiện nghiệp vụ bền vững.',
 );
+
+export const tradingArchitecture: ArchitectureSpec = {
+  id: 'apexvoid',
+  nodes: tradingNodes,
+  flows: tradingFlows,
+  steps: tradingSteps,
+  principle: tradingPrinciple,
+};
+
+export const ccssArchitecture: ArchitectureSpec = {
+  id: 'ccss',
+  nodes: [
+    {
+      id: 'caller',
+      name: text('Caller', 'Người gọi'),
+      kind: 'external',
+      lines: [text('Inbound call', 'Cuộc gọi đến')],
+    },
+    {
+      id: 'ivr',
+      name: same('Genesys IVR'),
+      lines: [text('Inbound call flow', 'Luồng cuộc gọi đến')],
+    },
+    {
+      id: 'api',
+      name: same('CCSS API'),
+      kind: 'service',
+      lines: [
+        text('Endpoints for the IVR', 'Endpoint cho IVR'),
+        text('Business services', 'Dịch vụ nghiệp vụ'),
+        text('Blocked-number check', 'Kiểm tra số bị chặn'),
+      ],
+    },
+    {
+      id: 'database',
+      name: same('PostgreSQL'),
+      lines: [text('CCSS data, blocked numbers', 'Dữ liệu CCSS, số bị chặn')],
+    },
+    {
+      id: 'blacklist',
+      name: same('ccss-blacklist-phonenumber'),
+      kind: 'service',
+      lines: [
+        text('Polling service', 'Dịch vụ quét định kỳ'),
+        text('Reads approved tickets', 'Đọc ticket đã duyệt'),
+        text('Syncs blocked numbers', 'Đồng bộ số bị chặn'),
+      ],
+    },
+    {
+      id: 'jira',
+      name: same('Jira'),
+      kind: 'external',
+      lines: [
+        text('Blocking requests', 'Yêu cầu chặn số'),
+        text('and approval', 'và phê duyệt'),
+      ],
+    },
+    {
+      id: 'portal',
+      name: text('CCSS portal', 'Cổng CCSS'),
+      kind: 'service',
+      lines: [
+        text('Self-service for', 'Tự phục vụ cho'),
+        text('business teams', 'đội nghiệp vụ'),
+      ],
+    },
+    {
+      id: 'keycloak',
+      name: same('Keycloak'),
+      lines: [text('SSO and roles', 'SSO, phân quyền')],
+    },
+    {
+      id: 'sbc',
+      name: same('SBC'),
+      kind: 'external',
+      lines: [same('AudioCodes')],
+    },
+  ],
+  flows: {
+    poll: text('polls', 'truy vấn'),
+    approved: text('approved', 'đã duyệt'),
+    sync: text('sync', 'đồng bộ'),
+    call: text('call', 'gọi'),
+    check: text('caller check', 'kiểm tra số'),
+    answer: text('block or continue', 'chặn hay tiếp tục'),
+    lookup: text('lookup', 'tra cứu'),
+    signIn: text('sign-in', 'đăng nhập'),
+  },
+  steps: [
+    text(
+      'The blacklist service polls Jira for approved blocking tickets.',
+      'Dịch vụ blacklist quét Jira để tìm ticket chặn số đã được duyệt.',
+    ),
+    text(
+      'It syncs each approved number into the CCSS data.',
+      'Dịch vụ đồng bộ từng số đã duyệt vào dữ liệu CCSS.',
+    ),
+    text(
+      'An inbound call reaches the Genesys IVR.',
+      'Cuộc gọi đến đi vào Genesys IVR.',
+    ),
+    text(
+      'The IVR asks the CCSS API about the caller.',
+      'IVR hỏi CCSS API về số đang gọi.',
+    ),
+    text(
+      'The API checks the number against the blocked list.',
+      'API đối chiếu số đó với danh sách chặn.',
+    ),
+    text(
+      'The IVR blocks or continues the call.',
+      'IVR chặn hoặc cho cuộc gọi đi tiếp.',
+    ),
+    text(
+      'Business teams manage numbers in the portal, signed in through Keycloak.',
+      'Đội nghiệp vụ quản lý số điện thoại trên cổng, đăng nhập qua Keycloak.',
+    ),
+    text(
+      'Phone number changes are sent to the AudioCodes SBC.',
+      'Thay đổi số điện thoại được gửi đến AudioCodes SBC.',
+    ),
+  ],
+  principle: text(
+    'Blocking a number takes an approved Jira ticket, not a manual configuration change.',
+    'Chặn một số chỉ cần ticket Jira được duyệt, không phải sửa cấu hình bằng tay.',
+  ),
+};

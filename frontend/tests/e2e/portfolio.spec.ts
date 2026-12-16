@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import {
+  ccssArchitecture,
   experience,
   formatMetric,
   impactMetrics,
@@ -8,7 +9,7 @@ import {
   profile,
   projectAnchor,
   projects,
-  tradingSteps,
+  tradingArchitecture,
 } from '../../src/data/content';
 
 const routes = [
@@ -197,7 +198,7 @@ test('every project has a detail entry that the home page can reach', async ({
   expect(entry!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
 });
 
-test('architecture drawings load, open full size and are linked from home', async ({
+test('architecture drawings load and open full size', async ({
   page,
   request,
 }) => {
@@ -226,48 +227,63 @@ test('architecture drawings load, open full size and are linked from home', asyn
       expect((await request.get(full!)).status()).toBe(200);
     }
   }
-  await page.goto('/');
-  await page
-    .locator('#work')
-    .getByRole('link', { name: /Architecture diagram\s*:\s*CCSS/ })
-    .click();
-  await expect(page.locator('#diagram-ccss')).toBeInViewport();
 });
 
-test('the trading architecture shows one drawing per width with fitting labels', async ({
+test('architecture diagrams show one drawing per width with fitting labels', async ({
   page,
 }) => {
   test.slow();
-  for (const path of ['/', '/vi/', '/portfolio/', '/vi/portfolio/']) {
-    for (const [width, shown] of [
-      [1440, 'wide'],
-      [390, 'narrow'],
-    ] as const) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(path, { waitUntil: 'networkidle' });
-      const figure = page.locator('#diagram-apexvoid');
-      await expect(figure.getByRole('img')).toHaveCount(1);
-      await expect(figure.locator(`.arch-${shown}`)).toBeVisible();
-      await expect(figure.locator('.arch-steps li')).toHaveCount(
-        tradingSteps.length,
-      );
-      const spilling = await figure
-        .locator(`.arch-${shown}`)
-        .evaluate(async (svg) => {
-          await document.fonts.ready;
-          return [...svg.querySelectorAll('.arch-node')].flatMap((node) => {
-            const box = node.querySelector('rect')!.getBBox();
-            return [...node.querySelectorAll('text')]
-              .filter((label) => {
-                const size = label.getBBox();
-                return (
-                  size.x < box.x || size.x + size.width > box.x + box.width
+  for (const spec of [tradingArchitecture, ccssArchitecture]) {
+    for (const path of ['/', '/vi/', '/portfolio/', '/vi/portfolio/']) {
+      for (const [width, shown] of [
+        [1440, 'wide'],
+        [390, 'narrow'],
+      ] as const) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(path, { waitUntil: 'networkidle' });
+        const figure = page.locator(`#architecture-${spec.id}`);
+        await expect(figure.getByRole('img')).toHaveCount(1);
+        await expect(figure.locator(`.arch-${shown}`)).toBeVisible();
+        await expect(figure.locator('.arch-steps li')).toHaveCount(
+          spec.steps.length,
+        );
+        const problems = await figure
+          .locator(`.arch-${shown}`)
+          .evaluate(async (svg) => {
+            await document.fonts.ready;
+            const nodes = [...svg.querySelectorAll('.arch-node')];
+            const boxes = nodes.map((node) =>
+              node.querySelector('rect')!.getBBox(),
+            );
+            const spilling = nodes.flatMap((node, index) =>
+              [...node.querySelectorAll('text')]
+                .filter((label) => {
+                  const size = label.getBBox();
+                  const box = boxes[index]!;
+                  return (
+                    size.x < box.x || size.x + size.width > box.x + box.width
+                  );
+                })
+                .map((label) => label.textContent!.trim()),
+            );
+            const covered = [
+              ...svg.querySelectorAll<SVGTextElement>('.arch-caption'),
+            ]
+              .filter((caption) => {
+                const size = caption.getBBox();
+                return boxes.some(
+                  (box) =>
+                    size.x < box.x + box.width &&
+                    size.x + size.width > box.x &&
+                    size.y < box.y + box.height &&
+                    size.y + size.height > box.y,
                 );
               })
-              .map((label) => label.textContent!.trim());
+              .map((caption) => caption.textContent!.trim());
+            return [...spilling, ...covered];
           });
-        });
-      expect(spilling, `${path} at ${width}px`).toEqual([]);
+        expect(problems, `${spec.id} ${path} at ${width}px`).toEqual([]);
+      }
     }
   }
 });

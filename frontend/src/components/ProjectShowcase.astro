@@ -1,11 +1,17 @@
 ---
-import { projectAnchor, projects } from '../data/content';
+import {
+  ccssArchitecture,
+  projectAnchor,
+  projects,
+  tradingArchitecture,
+} from '../data/content';
 import { copy, type Locale } from '../i18n/copy';
 import { portfolioHref } from '../i18n/routes';
 import Emphasis from './Emphasis.astro';
 import Icon from './Icon.astro';
 import Outcome from './Outcome.astro';
-import TradingArchitecture from './TradingArchitecture.astro';
+import ArchitectureDiagram from './ArchitectureDiagram.astro';
+import { ccssLayouts, tradingLayouts } from './architecture-layouts';
 
 interface Props {
   locale: Locale;
@@ -50,7 +56,12 @@ const details = (id: string) => `${portfolioHref(locale)}#${projectAnchor(id)}`;
   </div>
   <div class="flagship-diagram">
     <h4>{t.architecture}</h4>
-    <TradingArchitecture locale={locale} />
+    <ArchitectureDiagram
+      spec={tradingArchitecture}
+      layouts={tradingLayouts}
+      locale={locale}
+      label={t.tradingDiagram}
+    />
   </div>
 </article>
 
@@ -69,15 +80,6 @@ const details = (id: string) => `${portfolioHref(locale)}#${projectAnchor(id)}`;
           <Emphasis text={project.summary.text[locale]} />
         </p>
         <p class="stack">{project.stack.join(' · ')}</p>
-        {project.diagram && (
-          <p class="project-links">
-            <a href={`${portfolioHref(locale)}#diagram-${project.diagram.id}`}>
-              {t.diagram}
-              <span class="sr-only">: {project.name[locale]}</span>
-              <Icon name="arrow-right" size={16} />
-            </a>
-          </p>
-        )}
       </div>
       <div class="project-result">
         {project.outcomes[0] && (
@@ -87,6 +89,17 @@ const details = (id: string) => `${portfolioHref(locale)}#${projectAnchor(id)}`;
           <p class="outcome-note">{project.outcomeNote[locale]}</p>
         )}
       </div>
+      {project.id === 'ccss' && (
+        <div class="project-architecture">
+          <h4>{t.architecture}</h4>
+          <ArchitectureDiagram
+            spec={ccssArchitecture}
+            layouts={ccssLayouts}
+            locale={locale}
+            label={t.ccssDiagram}
+          />
+        </div>
+      )}
     </li>
   ))}
 </ul>
