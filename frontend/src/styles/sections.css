@@ -1009,3 +1009,146 @@
   align-items: center;
   gap: 0.3rem;
 }
+
+/* ApexVoid Trading architecture: drawn in the page so it follows the theme. */
+.flagship-diagram,
+.case-architecture {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.flagship-diagram {
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+}
+.flagship-diagram h4 {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.arch {
+  margin: 0;
+}
+.arch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-body);
+}
+.arch .arch-narrow {
+  display: none;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+.arch-node rect {
+  fill: var(--elevated);
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+.arch-service rect {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.arch-external rect {
+  fill: none;
+  stroke-dasharray: 5 5;
+}
+.arch text {
+  text-anchor: middle;
+}
+.arch-name {
+  fill: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+}
+.arch-tech {
+  fill: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+}
+.arch-line {
+  fill: var(--muted);
+  font-size: 14px;
+}
+.arch .arch-caption {
+  fill: var(--muted);
+  font-size: 13px;
+}
+.arch .arch-caption[text-anchor='start'] {
+  text-anchor: start;
+}
+.arch-flow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.75;
+  stroke-dasharray: 6 5;
+}
+.arch-head {
+  fill: var(--accent);
+}
+.arch-step circle {
+  fill: var(--primary);
+}
+.arch-step text {
+  fill: var(--on-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arch-flow {
+    animation: arch-flow 1.4s linear infinite;
+  }
+}
+@keyframes arch-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+.arch-steps {
+  columns: 2;
+  column-gap: 3rem;
+  margin-top: 1.5rem;
+  counter-reset: step;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.arch-steps li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0.65rem;
+  break-inside: avoid;
+  padding-block: 0.35rem;
+  counter-increment: step;
+}
+.arch-steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.arch-principle {
+  margin-top: 1rem;
+  border-left: 2px solid var(--accent);
+  padding-left: 0.9rem;
+  color: var(--text);
+  font-size: 0.9375rem;
+}
+@media (max-width: 1000px) {
+  .arch .arch-wide {
+    display: none;
+  }
+  .arch .arch-narrow {
+    display: block;
+  }
+  .arch-steps {
+    columns: 1;
+  }
+}

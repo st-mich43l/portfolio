@@ -34,6 +34,9 @@ export const copy = {
     allProjects: 'All projects and details',
     details: 'Details',
     diagram: 'Architecture diagram',
+    architecture: 'How it fits together',
+    tradingDiagram:
+      'ApexVoid Trading architecture: the cTrader broker, a .NET executor, Redis, a Go analysis engine, Kafka and a Python bot with PostgreSQL and Telegram. The numbered steps below describe the flow.',
     fullSize: 'Open full size',
     careerLabel: 'Career',
     career: 'Professional experience',
@@ -107,6 +110,9 @@ export const copy = {
     allProjects: 'Tất cả dự án và chi tiết',
     details: 'Chi tiết',
     diagram: 'Sơ đồ kiến trúc',
+    architecture: 'Các thành phần phối hợp ra sao',
+    tradingDiagram:
+      'Kiến trúc ApexVoid Trading: sàn cTrader, bộ thực thi .NET, Redis, bộ phân tích Go, Kafka và bot Python cùng PostgreSQL, Telegram. Các bước đánh số bên dưới mô tả luồng xử lý.',
     fullSize: 'Mở ảnh đầy đủ',
     careerLabel: 'Sự nghiệp',
     career: 'Kinh nghiệm làm việc',

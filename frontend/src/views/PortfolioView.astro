@@ -7,6 +7,7 @@ import Expertise from '../components/Expertise.astro';
 import Icon from '../components/Icon.astro';
 import Outcome from '../components/Outcome.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import TradingArchitecture from '../components/TradingArchitecture.astro';
 import Timeline from '../components/Timeline.astro';
 import { profile, projectAnchor, projects } from '../data/content';
 import { copy, type Locale } from '../i18n/copy';
@@ -131,6 +132,11 @@ const anchors = [
                 </p>
               )}
             </div>
+            {project.id === 'apexvoid-trading' && (
+              <div class="case-architecture">
+                <TradingArchitecture locale={locale} />
+              </div>
+            )}
             {project.diagram && (
               <Diagram diagram={project.diagram} locale={locale} />
             )}

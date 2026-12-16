@@ -4,6 +4,7 @@ import { profile } from './profile';
 import { projects } from './projects';
 import { text, type Locale } from './types';
 
+export * from './architecture';
 export * from './background';
 export * from './experience';
 export * from './metrics';

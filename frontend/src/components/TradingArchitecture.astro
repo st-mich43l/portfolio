@@ -1,0 +1,212 @@
+---
+import {
+  tradingFlows,
+  tradingNodes,
+  tradingPrinciple,
+  tradingSteps,
+  type ArchitectureNodeId,
+} from '../data/content';
+import { copy, type Locale } from '../i18n/copy';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = copy[locale];
+
+type Box = [x: number, y: number, width: number, height: number];
+type Arrow = {
+  d: string;
+  step?: [number, number, number];
+  caption?: [keyof typeof tradingFlows, number, number, ('middle' | 'start')?];
+};
+
+/* Two drawings of the same system: across for wide screens, stacked for narrow. */
+const layouts: {
+  name: 'wide' | 'narrow';
+  view: string;
+  boxes: Record<ArchitectureNodeId, Box>;
+  arrows: Arrow[];
+}[] = [
+  {
+    name: 'wide',
+    view: '0 0 1200 490',
+    boxes: {
+      broker: [2, 340, 150, 140],
+      executor: [250, 340, 290, 140],
+      redis: [250, 210, 790, 64],
+      analysis: [250, 10, 290, 140],
+      kafka: [600, 10, 160, 140],
+      bot: [820, 10, 220, 140],
+      postgres: [1074, 10, 124, 62],
+      telegram: [1074, 88, 124, 62],
+    },
+    arrows: [
+      {
+        d: 'M152 385 H248',
+        step: [1, 200, 385],
+        caption: ['market', 200, 364, 'middle'],
+      },
+      {
+        d: 'M250 435 H154',
+        step: [6, 200, 435],
+        caption: ['orders', 200, 466, 'middle'],
+      },
+      {
+        d: 'M320 340 V276',
+        step: [2, 320, 308],
+        caption: ['bars', 338, 313],
+      },
+      {
+        d: 'M470 274 V338',
+        step: [6, 470, 308],
+        caption: ['plan', 488, 313],
+      },
+      {
+        d: 'M395 210 V152',
+        step: [3, 395, 180],
+        caption: ['wake', 413, 185],
+      },
+      { d: 'M540 80 H598', step: [4, 570, 80] },
+      { d: 'M760 80 H818' },
+      {
+        d: 'M870 150 V208',
+        step: [5, 870, 180],
+        caption: ['plan', 888, 185],
+      },
+      {
+        d: 'M970 210 V152',
+        step: [7, 970, 180],
+        caption: ['state', 988, 185],
+      },
+      { d: 'M1040 41 H1072' },
+      { d: 'M1040 119 H1072' },
+    ],
+  },
+  {
+    name: 'narrow',
+    view: '0 0 360 990',
+    boxes: {
+      broker: [40, 4, 280, 86],
+      executor: [40, 150, 280, 130],
+      redis: [40, 340, 280, 70],
+      analysis: [40, 470, 280, 130],
+      kafka: [40, 650, 280, 90],
+      bot: [40, 790, 280, 130],
+      postgres: [40, 954, 134, 34],
+      telegram: [186, 954, 134, 34],
+    },
+    arrows: [
+      { d: 'M130 90 V148', step: [1, 130, 120] },
+      { d: 'M230 150 V92', step: [6, 230, 120] },
+      { d: 'M130 280 V338', step: [2, 130, 310] },
+      { d: 'M230 340 V282', step: [6, 230, 310] },
+      { d: 'M180 410 V468', step: [3, 180, 440] },
+      { d: 'M180 600 V648', step: [4, 180, 625] },
+      { d: 'M180 740 V788' },
+      { d: 'M320 855 H344 V375 H322', step: [5, 344, 625] },
+      { d: 'M40 375 H16 V855 H38', step: [7, 16, 625] },
+      { d: 'M107 920 V952' },
+      { d: 'M253 920 V952' },
+    ],
+  },
+];
+const services = ['executor', 'analysis', 'bot'];
+---
+
+<figure class="arch" id="diagram-apexvoid">
+  {layouts.map((layout) => (
+    <svg
+      class={`arch-${layout.name}`}
+      viewBox={layout.view}
+      role="img"
+      aria-label={t.tradingDiagram}
+    >
+      <defs>
+        <marker
+          id={`arch-${layout.name}-head`}
+          viewBox="0 0 8 8"
+          refX="6"
+          refY="4"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path class="arch-head" d="M0 0L8 4L0 8z" />
+        </marker>
+      </defs>
+      {layout.arrows.map((arrow) => (
+        <path
+          class="arch-flow"
+          d={arrow.d}
+          marker-end={`url(#arch-${layout.name}-head)`}
+        />
+      ))}
+      {tradingNodes.map((node) => {
+        const [x, y, width, height] = layout.boxes[node.id];
+        const small = height < 40;
+        const middle = x + width / 2;
+        const rows = small ? 0 : node.lines.length;
+        const top = y + (height - (24 + rows * 19)) / 2 + 17;
+        return (
+          <g
+            class:list={[
+              'arch-node',
+              {
+                'arch-service': services.includes(node.id),
+                'arch-external': node.id === 'broker',
+              },
+            ]}
+            data-node={node.id}
+          >
+            <rect x={x} y={y} width={width} height={height} rx="12" />
+            <text class="arch-name" x={middle} y={top}>
+              {node.name[locale]}
+              {node.tech && (
+                <tspan class="arch-tech" dx="10">
+                  {node.tech}
+                </tspan>
+              )}
+            </text>
+            {!small &&
+              node.lines.map((line, index) => (
+                <text class="arch-line" x={middle} y={top + 23 + index * 19}>
+                  {line[locale]}
+                </text>
+              ))}
+          </g>
+        );
+      })}
+      {layout.arrows.map(({ caption, step }) => (
+        <>
+          {caption && (
+            <text
+              class="arch-caption"
+              x={caption[1]}
+              y={caption[2]}
+              text-anchor={caption[3] ?? 'start'}
+            >
+              {tradingFlows[caption[0]][locale]}
+            </text>
+          )}
+          {step && (
+            <g class="arch-step">
+              <circle cx={step[1]} cy={step[2]} r="12" />
+              <text x={step[1]} y={step[2] + 4.5}>
+                {step[0]}
+              </text>
+            </g>
+          )}
+        </>
+      ))}
+    </svg>
+  ))}
+  <figcaption>
+    <ol class="arch-steps">
+      {tradingSteps.map((step) => (
+        <li>{step[locale]}</li>
+      ))}
+    </ol>
+    <p class="arch-principle">{tradingPrinciple[locale]}</p>
+  </figcaption>
+</figure>

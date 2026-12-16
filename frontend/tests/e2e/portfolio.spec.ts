@@ -8,6 +8,7 @@ import {
   profile,
   projectAnchor,
   projects,
+  tradingSteps,
 } from '../../src/data/content';
 
 const routes = [
@@ -231,6 +232,44 @@ test('architecture drawings load, open full size and are linked from home', asyn
     .getByRole('link', { name: /Architecture diagram\s*:\s*CCSS/ })
     .click();
   await expect(page.locator('#diagram-ccss')).toBeInViewport();
+});
+
+test('the trading architecture shows one drawing per width with fitting labels', async ({
+  page,
+}) => {
+  test.slow();
+  for (const path of ['/', '/vi/', '/portfolio/', '/vi/portfolio/']) {
+    for (const [width, shown] of [
+      [1440, 'wide'],
+      [390, 'narrow'],
+    ] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path, { waitUntil: 'networkidle' });
+      const figure = page.locator('#diagram-apexvoid');
+      await expect(figure.getByRole('img')).toHaveCount(1);
+      await expect(figure.locator(`.arch-${shown}`)).toBeVisible();
+      await expect(figure.locator('.arch-steps li')).toHaveCount(
+        tradingSteps.length,
+      );
+      const spilling = await figure
+        .locator(`.arch-${shown}`)
+        .evaluate(async (svg) => {
+          await document.fonts.ready;
+          return [...svg.querySelectorAll('.arch-node')].flatMap((node) => {
+            const box = node.querySelector('rect')!.getBBox();
+            return [...node.querySelectorAll('text')]
+              .filter((label) => {
+                const size = label.getBBox();
+                return (
+                  size.x < box.x || size.x + size.width > box.x + box.width
+                );
+              })
+              .map((label) => label.textContent!.trim());
+          });
+        });
+      expect(spilling, `${path} at ${width}px`).toEqual([]);
+    }
+  }
 });
 
 test('search and sharing metadata is complete for both locales', async ({

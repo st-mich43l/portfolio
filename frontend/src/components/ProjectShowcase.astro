@@ -5,6 +5,7 @@ import { portfolioHref } from '../i18n/routes';
 import Emphasis from './Emphasis.astro';
 import Icon from './Icon.astro';
 import Outcome from './Outcome.astro';
+import TradingArchitecture from './TradingArchitecture.astro';
 
 interface Props {
   locale: Locale;
@@ -39,13 +40,17 @@ const details = (id: string) => `${portfolioHref(locale)}#${projectAnchor(id)}`;
   </div>
   <div class="flagship-architecture">
     <ul>
-      {flagship!.highlights.slice(0, 4).map((item) => (
+      {flagship!.highlights.slice(1, 3).map((item) => (
         <li>
           <Emphasis text={item.text[locale]} />
         </li>
       ))}
     </ul>
     <p class="stack">{flagship!.stack.join(' · ')}</p>
+  </div>
+  <div class="flagship-diagram">
+    <h4>{t.architecture}</h4>
+    <TradingArchitecture locale={locale} />
   </div>
 </article>
 
