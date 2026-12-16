@@ -40,6 +40,8 @@ Light `#8B5CF6` does not reach 4.5:1 on the light background for small text, so 
 
 Plus Jakarta Sans for headings, Geist Sans for body and interface text, Geist Mono for metadata. All are self-hosted variable WOFF2 (Latin and Vietnamese subsets) in `src/assets/fonts/`, fingerprinted into `/_astro/` at build time. SIL OFL notices are published under `/fonts/`. Metric-matched Arial fallbacks limit layout shift.
 
+Vietnamese pages use Be Vietnam Pro (400–700, Latin and Vietnamese subsets) for headings, body and metadata alike, with looser heading tracking and leading and a slightly smaller name. The faces above set Vietnamese marks unevenly, and their tight headings made word spaces disappear.
+
 | Element | Mobile → desktop | Weight |
 | --- | --- | --- |
 | Name (`h1`) | 38 → 72px | 700 |

@@ -17,6 +17,7 @@ All notable changes to this project will be documented in this file.
 - Content from the 2026-12-16 résumé in typed modules: profile, metric registry, experience, projects and background, each value carrying both locales.
 - Engineering impact strip, a flagship entry for the ApexVoid Trading Platform, Infomart Data Stream and contact center modernization projects, expandable role detail and per-project anchors.
 - `publicProfile` schema 1.1.0 with identity, capabilities, selected projects and achievements.
+- The CCSS, Zalo–Genesys and OpenSIPS architecture drawings, with full-size links.
 - Build check for phone numbers, unapproved email addresses and extra PDFs.
 - ApexVoid and product marks, Lucide icons for links.
 - Visual regression baselines, wider browser coverage and `scripts/serve-dist.mjs`.
@@ -25,6 +26,7 @@ All notable changes to this project will be documented in this file.
 - Figures, titles and skills the new résumé does not support; see `docs/avp-1.1-content-migration.md`.
 
 ### Fixed
+- Vietnamese pages use Be Vietnam Pro; the previous faces set tone marks unevenly and ran words together in headings.
 - GitHub link pointed at a missing account.
 - Skip link, navigation labels and footer text are translated on Vietnamese pages.
 - Timeline bullets are visible again; section headers no longer collapse at tablet widths.

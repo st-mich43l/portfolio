@@ -71,3 +71,7 @@ Not in the new résumé: Bash, Vagrant, Git, Apache, F5, NoSQL, Kamailio, CEH, P
 ## Résumé download
 
 `/resume.pdf` keeps its URL and its previous file. The new source PDF was not copied into the repository.
+
+## Architecture drawings
+
+The CCSS, Zalo–Genesys and OpenSIPS drawings from the old site are shown on the portfolio page again, at the owner's request. Two screenshots from the old site are not restored: the CCSS device mock-up, whose interface text is garbled, and the cluster dashboard, where account and image identifiers can be made out despite the blur.
