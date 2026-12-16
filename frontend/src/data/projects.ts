@@ -115,6 +115,12 @@ export const projects: ProjectSummary[] = [
     highlights: [
       {
         text: text(
+          'Self-service configuration of **IVR audio files and schedules** for the strategies of multiple business teams.',
+          'Tự cấu hình **file âm thanh và lịch phát IVR** theo chiến lược của nhiều đội nghiệp vụ.',
+        ),
+      },
+      {
+        text: text(
           'REST APIs integrated with **Genesys IVR**, so call flows consume internal business services and operational data.',
           'REST API tích hợp **Genesys IVR** để luồng cuộc gọi dùng được dịch vụ nghiệp vụ và dữ liệu vận hành nội bộ.',
         ),

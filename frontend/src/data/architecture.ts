@@ -172,14 +172,16 @@ export const ccssArchitecture: ArchitectureSpec = {
       kind: 'service',
       lines: [
         text('Endpoints for the IVR', 'Endpoint cho IVR'),
-        text('Business services', 'Dịch vụ nghiệp vụ'),
+        text('IVR audio and schedules', 'Âm thanh và lịch IVR'),
         text('Blocked-number check', 'Kiểm tra số bị chặn'),
       ],
     },
     {
       id: 'database',
       name: same('PostgreSQL'),
-      lines: [text('CCSS data, blocked numbers', 'Dữ liệu CCSS, số bị chặn')],
+      lines: [
+        text('IVR settings, blocked numbers', 'Cấu hình IVR, số bị chặn'),
+      ],
     },
     {
       id: 'blacklist',
@@ -205,8 +207,8 @@ export const ccssArchitecture: ArchitectureSpec = {
       name: text('CCSS portal', 'Cổng CCSS'),
       kind: 'service',
       lines: [
-        text('Self-service for', 'Tự phục vụ cho'),
-        text('business teams', 'đội nghiệp vụ'),
+        text('IVR audio and', 'Âm thanh IVR'),
+        text('schedules', 'và lịch phát'),
       ],
     },
     {
@@ -226,12 +228,16 @@ export const ccssArchitecture: ArchitectureSpec = {
     approved: text('approved', 'đã duyệt'),
     sync: text('sync', 'đồng bộ'),
     call: text('call', 'gọi'),
-    check: text('caller check', 'kiểm tra số'),
-    answer: text('block or continue', 'chặn hay tiếp tục'),
+    check: text('ask CCSS', 'hỏi CCSS'),
+    answer: text('audio, schedule, block', 'âm thanh, lịch, chặn'),
     lookup: text('lookup', 'tra cứu'),
     signIn: text('sign-in', 'đăng nhập'),
   },
   steps: [
+    text(
+      'Business teams set IVR audio files and schedules for their strategies in the portal, signed in through Keycloak.',
+      'Các đội nghiệp vụ cấu hình file âm thanh và lịch phát IVR theo chiến lược của mình trên cổng, đăng nhập qua Keycloak.',
+    ),
     text(
       'The blacklist service polls Jira for approved blocking tickets.',
       'Dịch vụ blacklist quét Jira để tìm ticket chặn số đã được duyệt.',
@@ -245,20 +251,16 @@ export const ccssArchitecture: ArchitectureSpec = {
       'Cuộc gọi đến đi vào Genesys IVR.',
     ),
     text(
-      'The IVR asks the CCSS API about the caller.',
-      'IVR hỏi CCSS API về số đang gọi.',
+      'The IVR asks the CCSS API how to handle the call.',
+      'IVR hỏi CCSS API cách xử lý cuộc gọi.',
     ),
     text(
-      'The API checks the number against the blocked list.',
-      'API đối chiếu số đó với danh sách chặn.',
+      'The API reads the schedule, audio settings and blocked list.',
+      'API đọc lịch, cấu hình âm thanh và danh sách chặn.',
     ),
     text(
-      'The IVR blocks or continues the call.',
-      'IVR chặn hoặc cho cuộc gọi đi tiếp.',
-    ),
-    text(
-      'Business teams manage numbers in the portal, signed in through Keycloak.',
-      'Đội nghiệp vụ quản lý số điện thoại trên cổng, đăng nhập qua Keycloak.',
+      'The IVR plays the scheduled audio, or blocks the call.',
+      'IVR phát âm thanh theo lịch, hoặc chặn cuộc gọi.',
     ),
     text(
       'Phone number changes are sent to the AudioCodes SBC.',
@@ -266,7 +268,7 @@ export const ccssArchitecture: ArchitectureSpec = {
     ),
   ],
   principle: text(
-    'Blocking a number takes an approved Jira ticket, not a manual configuration change.',
-    'Chặn một số chỉ cần ticket Jira được duyệt, không phải sửa cấu hình bằng tay.',
+    'Business teams change their own IVR audio and schedules; blocking a number takes an approved Jira ticket.',
+    'Đội nghiệp vụ tự đổi âm thanh và lịch IVR; chặn một số chỉ cần ticket Jira được duyệt.',
   ),
 };

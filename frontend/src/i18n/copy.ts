@@ -36,7 +36,7 @@ export const copy = {
     diagram: 'Architecture diagram',
     architecture: 'How it fits together',
     ccssDiagram:
-      'CCSS architecture: Genesys IVR calls the CCSS API, which checks blocked numbers in PostgreSQL. A polling service syncs approved Jira tickets into that data, and the portal signs in through Keycloak and updates the AudioCodes SBC. The numbered steps below describe the flow.',
+      'CCSS architecture: business teams set IVR audio and schedules in the portal; during a call, Genesys IVR asks the CCSS API, which reads those settings and the blocked numbers from PostgreSQL. A polling service syncs approved Jira tickets into that data, and the portal signs in through Keycloak and updates the AudioCodes SBC. The numbered steps below describe the flow.',
     tradingDiagram:
       'ApexVoid Trading architecture: the cTrader broker, a .NET executor, Redis, a Go analysis engine, Kafka and a Python bot with PostgreSQL and Telegram. The numbered steps below describe the flow.',
     fullSize: 'Open full size',
@@ -114,7 +114,7 @@ export const copy = {
     diagram: 'Sơ đồ kiến trúc',
     architecture: 'Các thành phần phối hợp ra sao',
     ccssDiagram:
-      'Kiến trúc CCSS: Genesys IVR gọi CCSS API, API kiểm tra số bị chặn trong PostgreSQL. Một dịch vụ quét định kỳ đồng bộ ticket Jira đã duyệt vào dữ liệu này, cổng CCSS đăng nhập qua Keycloak và cập nhật AudioCodes SBC. Các bước đánh số bên dưới mô tả luồng xử lý.',
+      'Kiến trúc CCSS: đội nghiệp vụ cấu hình âm thanh và lịch IVR trên cổng; khi có cuộc gọi, Genesys IVR hỏi CCSS API, API đọc cấu hình đó và số bị chặn từ PostgreSQL. Một dịch vụ quét định kỳ đồng bộ ticket Jira đã duyệt vào dữ liệu này, cổng CCSS đăng nhập qua Keycloak và cập nhật AudioCodes SBC. Các bước đánh số bên dưới mô tả luồng xử lý.',
     tradingDiagram:
       'Kiến trúc ApexVoid Trading: sàn cTrader, bộ thực thi .NET, Redis, bộ phân tích Go, Kafka và bot Python cùng PostgreSQL, Telegram. Các bước đánh số bên dưới mô tả luồng xử lý.',
     fullSize: 'Mở ảnh đầy đủ',
