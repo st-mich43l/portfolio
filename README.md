@@ -36,29 +36,13 @@ pnpm test:budgets
 pnpm test:e2e
 ```
 
-The build emits a static site into `frontend/dist/`. `version.json` includes a real build timestamp and uses `BUILD_COMMIT_SHA` when supplied by CI. Visual regression tests run in a container; see [docs/testing.md](docs/testing.md), which also holds the latest Lighthouse results.
+The build emits a static site into `frontend/dist/`. `version.json` includes a real build timestamp and uses `BUILD_COMMIT_SHA` when supplied by CI. Visual regression tests run in a container; see [docs/testing.md](docs/testing.md).
 
 ## Architecture
 
 Astro renders HTML at build time. Components and page content stay server-side; only the theme preference and mobile menu use small browser scripts. One view per page type (`frontend/src/views/`) serves both locales. Professional content is in typed modules under `frontend/src/data/` (see [docs/content-guide.md](docs/content-guide.md)); translated UI text is in `frontend/src/i18n/copy.ts`. The public export contract is `publicProfile` in `data/content.ts`.
 
-See [docs/architecture.md](docs/architecture.md), [docs/design-system.md](docs/design-system.md), [docs/content-guide.md](docs/content-guide.md), [docs/testing.md](docs/testing.md), [docs/aws-deployment.md](docs/aws-deployment.md), [docs/avp-1.1-content-migration.md](docs/avp-1.1-content-migration.md) and [docs/avp-1-audit.md](docs/avp-1-audit.md).
-
-## Screenshots
-
-Captured from a local production build of 0.2.1. Before/after pairs are in [docs/screenshots/avp-1.1](docs/screenshots/avp-1.1/).
-
-| Dark · desktop | Light · desktop |
-| --- | --- |
-| ![Home page, dark theme](docs/screenshots/avp-1.1/after/home-desktop-dark.webp) | ![Home page, light theme](docs/screenshots/avp-1.1/after/home-desktop-light.webp) |
-
-| Dark · mobile | Light · mobile | Mobile menu |
-| --- | --- | --- |
-| ![Mobile home, dark](docs/screenshots/avp-1.1/after/home-mobile-dark.webp) | ![Mobile home, light](docs/screenshots/avp-1.1/after/home-mobile-light.webp) | ![Open mobile menu](docs/screenshots/avp-1.1/after/menu-mobile-en.webp) |
-
-| Selected work | Vietnamese portfolio |
-| --- | --- |
-| ![Selected engineering work](docs/screenshots/avp-1.1/after/projects-dark.webp) | ![Vietnamese portfolio page, light theme](docs/screenshots/avp-1.1/after/portfolio-vi-desktop-light.webp) |
+See [docs/architecture.md](docs/architecture.md), [docs/design-system.md](docs/design-system.md), [docs/content-guide.md](docs/content-guide.md), [docs/testing.md](docs/testing.md) and [docs/aws-deployment.md](docs/aws-deployment.md).
 
 ## AWS deployment
 

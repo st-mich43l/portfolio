@@ -23,7 +23,7 @@ All notable changes to this project will be documented in this file.
 - Visual regression baselines, wider browser coverage and `scripts/serve-dist.mjs`.
 
 ### Removed
-- Figures, titles and skills the new résumé does not support; see `docs/avp-1.1-content-migration.md`.
+- Figures, titles and skills the new résumé does not support.
 
 ### Fixed
 - Vietnamese pages use Be Vietnam Pro; the previous faces set tone marks unevenly and ran words together in headings.
@@ -51,7 +51,6 @@ All notable changes to this project will be documented in this file.
 
 ### Privacy and publication review
 - Removed the donation QR and unreviewed enterprise images from public build inputs. The existing downloadable résumé is retained; its mobile number needs owner verification before release.
-- Detailed migration, tests and remaining review gates are in `docs/avp-1-audit.md` and `docs/testing.md`.
 
 ## 2026-02-01
 ### Added
