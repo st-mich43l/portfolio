@@ -61,7 +61,7 @@ export type ProfessionalExperience = {
 
 /** An architecture drawing by the owner, approved for publication. */
 export type ProjectDiagram = {
-  id: 'sip-proxy' | 'zalo-genesys';
+  id: 'sip-proxy';
   alt: Localized;
   caption: Localized;
 };

@@ -278,17 +278,6 @@ export const projects: ProjectSummary[] = [
   },
   {
     id: 'zalo-genesys',
-    diagram: {
-      id: 'zalo-genesys',
-      alt: text(
-        'Chat flow: Zalo sends events to a webhook service with a CometD client, which keeps sessions in Redis and exchanges messages with Genesys eServices and its agents.',
-        'Luồng chat: Zalo gửi sự kiện đến dịch vụ webhook có CometD client; dịch vụ giữ phiên trong Redis và trao đổi tin nhắn với Genesys eServices cùng các tổng đài viên.',
-      ),
-      caption: text(
-        'Chat session flow between Zalo and Genesys',
-        'Luồng phiên chat giữa Zalo và Genesys',
-      ),
-    },
     name: same('Zalo–Genesys Integration'),
     domain: text('Integration', 'Tích hợp'),
     role: backend,

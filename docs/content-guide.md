@@ -36,6 +36,6 @@ A metric has a value, unit, optional starting value, label, context, the employe
 
 - The only public contact address is the one in `profile.ts`. No phone number, personal address or other email goes into the repository, tests included. `scripts/check-artifacts.mjs` fails the build on a Vietnamese phone-number pattern, another email address or a second PDF.
 - `public/resume.pdf` is the downloadable résumé. Replace it only with a version the owner has approved for publication, at the same path.
-- Architecture drawings are in `src/assets/diagrams/`. The owner asked for the Zalo–Genesys and OpenSIPS drawings to be shown (2026-12-16); CCSS is drawn in the page instead (`data/architecture.ts`). Keep a dark canvas behind them: their text is white.
+- Architecture drawings are in `src/assets/diagrams/`. The owner asked for the OpenSIPS drawing to be shown (2026-12-16); CCSS and Zalo–Genesys are drawn in the page instead (`data/architecture.ts`). Keep a dark canvas behind them: their text is white.
 - Do not add further enterprise diagrams, screenshots, internal endpoints, customer data or operational detail without publication approval.
 - The public profile export is an allowlist. Never add phone, banking, private customer, account, credential, internal endpoint or infrastructure details to it.

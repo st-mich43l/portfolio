@@ -187,3 +187,124 @@ export const ccssLayouts: ArchitectureLayout[] = [
     ],
   },
 ];
+
+export const zaloLayouts: ArchitectureLayout[] = [
+  {
+    name: 'wide',
+    view: '0 0 1200 380',
+    boxes: {
+      user: [2, 60, 130, 150],
+      zalo: [210, 60, 140, 150],
+      webhook: [450, 60, 270, 150],
+      eservices: [820, 60, 200, 150],
+      agent: [1086, 60, 112, 150],
+      redis: [450, 290, 270, 80],
+    },
+    arrows: [
+      {
+        d: 'M132 95 H208',
+        step: [1, 171, 95],
+        caption: ['message', 171, 74, 'middle'],
+      },
+      {
+        d: 'M350 95 H448',
+        step: [2, 399, 95],
+        caption: ['event', 399, 74, 'middle'],
+      },
+      {
+        d: 'M720 95 H818',
+        step: [4, 769, 95],
+        caption: ['cometd', 769, 74, 'middle'],
+      },
+      {
+        d: 'M1020 95 H1084',
+        step: [5, 1052, 95],
+        caption: ['route', 1052, 74, 'middle'],
+      },
+      {
+        d: 'M1086 175 H1022',
+        step: [6, 1054, 175],
+        caption: ['reply', 1054, 204, 'middle'],
+      },
+      {
+        d: 'M820 175 H722',
+        step: [6, 771, 175],
+        caption: ['reply', 771, 204, 'middle'],
+      },
+      {
+        d: 'M450 175 H352',
+        step: [7, 401, 175],
+        caption: ['send', 401, 204, 'middle'],
+      },
+      {
+        d: 'M210 175 H134',
+        step: [7, 172, 175],
+        caption: ['send', 172, 204, 'middle'],
+      },
+      {
+        d: 'M540 210 V288',
+        step: [3, 540, 250],
+        caption: ['session', 492, 255, 'middle'],
+      },
+      {
+        d: 'M630 210 V288',
+        step: [8, 630, 250],
+        caption: ['end', 648, 255],
+      },
+    ],
+  },
+  {
+    name: 'narrow',
+    view: '0 0 360 750',
+    boxes: {
+      user: [40, 4, 280, 62],
+      zalo: [40, 130, 280, 62],
+      webhook: [40, 256, 280, 100],
+      eservices: [40, 420, 280, 80],
+      agent: [40, 564, 280, 62],
+      redis: [40, 670, 280, 70],
+    },
+    arrows: [
+      {
+        d: 'M130 66 V128',
+        step: [1, 130, 97],
+      },
+      {
+        d: 'M230 130 V68',
+        step: [7, 230, 97],
+      },
+      {
+        d: 'M130 192 V254',
+        step: [2, 130, 223],
+      },
+      {
+        d: 'M230 256 V194',
+        step: [7, 230, 223],
+      },
+      {
+        d: 'M130 356 V418',
+        step: [4, 130, 387],
+      },
+      {
+        d: 'M230 420 V358',
+        step: [6, 230, 387],
+      },
+      {
+        d: 'M130 500 V562',
+        step: [5, 130, 531],
+      },
+      {
+        d: 'M230 564 V502',
+        step: [6, 230, 531],
+      },
+      {
+        d: 'M40 306 H16 V705 H38',
+        step: [3, 16, 531],
+      },
+      {
+        d: 'M320 306 H344 V705 H322',
+        step: [8, 344, 531],
+      },
+    ],
+  },
+];

@@ -35,6 +35,8 @@ export const copy = {
     details: 'Details',
     diagram: 'Architecture diagram',
     architecture: 'How it fits together',
+    zaloDiagram:
+      'Zalo–Genesys chat architecture: a Node.js webhook service connects Zalo OA to Genesys eServices and its agents, keeping chat sessions in Redis. The numbered steps below describe the flow.',
     ccssDiagram:
       'CCSS architecture: a portal and API with three functions. It changes the outbound number on the AudioCodes SBC, holds the IVR audio and schedules that Genesys IVR reads, and syncs approved Jira tickets to block inbound numbers. The functions are numbered below.',
     tradingDiagram:
@@ -113,6 +115,8 @@ export const copy = {
     details: 'Chi tiết',
     diagram: 'Sơ đồ kiến trúc',
     architecture: 'Các thành phần phối hợp ra sao',
+    zaloDiagram:
+      'Kiến trúc chat Zalo–Genesys: dịch vụ webhook Node.js nối Zalo OA với Genesys eServices và các agent, lưu phiên chat trong Redis. Các bước đánh số bên dưới mô tả luồng xử lý.',
     ccssDiagram:
       'Kiến trúc CCSS: một cổng và API với ba chức năng. Đổi số gọi ra trên AudioCodes SBC, lưu âm thanh và lịch IVR để Genesys IVR đọc, và đồng bộ ticket Jira đã duyệt để chặn số gọi đến. Các chức năng được đánh số bên dưới.',
     tradingDiagram:

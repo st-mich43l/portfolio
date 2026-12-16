@@ -6,6 +6,7 @@
  *   st-mich43l/apexvoid-trading-bot.
  * - CCSS: the owner's description (2026-12-16), their original drawing and the
  *   résumé.
+ * - Zalo–Genesys: the owner’s original chat flow drawing.
  */
 import { same, text, type Localized } from './types';
 
@@ -20,7 +21,7 @@ export type ArchitectureNode = {
 };
 
 export type ArchitectureSpec = {
-  id: 'apexvoid' | 'ccss';
+  id: 'apexvoid' | 'ccss' | 'zalo';
   nodes: ArchitectureNode[];
   /** Arrow captions, keyed by what travels. */
   flows: Record<string, Localized>;
@@ -256,5 +257,100 @@ export const ccssArchitecture: ArchitectureSpec = {
   principle: text(
     'Three functions in one platform, run by business teams without IT intervention.',
     'Ba chức năng trên một nền tảng, đội nghiệp vụ tự thực hiện mà không cần IT can thiệp.',
+  ),
+};
+
+export const zaloArchitecture: ArchitectureSpec = {
+  id: 'zalo',
+  nodes: [
+    {
+      id: 'user',
+      name: text('Zalo user', 'Người dùng'),
+      kind: 'external',
+      lines: [text('Asks for support', 'Cần hỗ trợ')],
+    },
+    {
+      id: 'zalo',
+      name: same('Zalo OA'),
+      kind: 'external',
+      lines: [text('Official account', 'Tài khoản OA')],
+    },
+    {
+      id: 'webhook',
+      name: text('Webhook service', 'Dịch vụ webhook'),
+      tech: 'Node.js',
+      kind: 'service',
+      lines: [
+        text('Receives chat events', 'Nhận sự kiện chat'),
+        text('CometD client for GMS', 'CometD client cho GMS'),
+      ],
+    },
+    {
+      id: 'redis',
+      name: same('Redis'),
+      lines: [text('Chat sessions', 'Phiên chat')],
+    },
+    {
+      id: 'eservices',
+      name: same('Genesys eServices'),
+      lines: [
+        text('Chat sessions', 'Phiên chat'),
+        text('Agent routing', 'Phân phối cho agent'),
+      ],
+    },
+    {
+      id: 'agent',
+      name: same('Agent'),
+      kind: 'external',
+      lines: [text('WDE desktop', 'Màn hình WDE')],
+    },
+  ],
+  flows: {
+    message: text('message', 'tin nhắn'),
+    event: text('event', 'sự kiện'),
+    cometd: text('CometD', 'CometD'),
+    route: text('route', 'phân phối'),
+    reply: text('reply', 'trả lời'),
+    send: text('send', 'gửi'),
+    session: text('session', 'phiên'),
+    end: text('delete at end', 'xóa khi xong'),
+  },
+  steps: [
+    text(
+      'A user sends a message to the support account on Zalo.',
+      'Người dùng nhắn tin cho tài khoản hỗ trợ trên Zalo.',
+    ),
+    text(
+      'Zalo OA sends the chat event to the webhook service.',
+      'Zalo OA gửi sự kiện chat đến dịch vụ webhook.',
+    ),
+    text(
+      'The service reads or writes the chat session in Redis.',
+      'Dịch vụ đọc hoặc ghi phiên chat trong Redis.',
+    ),
+    text(
+      'Its CometD client passes the message to Genesys eServices.',
+      'CometD client chuyển tin nhắn đến Genesys eServices.',
+    ),
+    text(
+      'eServices routes the chat to an agent.',
+      'eServices phân phối cuộc chat cho agent.',
+    ),
+    text(
+      'The agent replies, and the listening CometD client captures it.',
+      'Agent trả lời, CometD client đang lắng nghe nhận được tin.',
+    ),
+    text(
+      'The webhook sends the reply through Zalo OA to the user.',
+      'Webhook gửi câu trả lời qua Zalo OA đến người dùng.',
+    ),
+    text(
+      'When the agent leaves, the session is deleted from Redis.',
+      'Khi agent rời cuộc chat, phiên được xóa khỏi Redis.',
+    ),
+  ],
+  principle: text(
+    'One webhook service connects Zalo to Genesys, and Redis holds the session of each chat.',
+    'Một dịch vụ webhook nối Zalo với Genesys, Redis giữ phiên của từng cuộc chat.',
   ),
 };

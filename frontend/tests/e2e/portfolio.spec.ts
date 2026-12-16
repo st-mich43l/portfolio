@@ -10,6 +10,7 @@ import {
   projectAnchor,
   projects,
   tradingArchitecture,
+  zaloArchitecture,
 } from '../../src/data/content';
 
 const routes = [
@@ -203,10 +204,7 @@ test('architecture drawings load and open full size', async ({
   request,
 }) => {
   const drawn = projects.filter((project) => project.diagram);
-  expect(drawn.map((project) => project.id).sort()).toEqual([
-    'fe-credit',
-    'zalo-genesys',
-  ]);
+  expect(drawn.map((project) => project.id).sort()).toEqual(['fe-credit']);
   for (const [path, locale] of [
     ['/portfolio/', 'en'],
     ['/vi/portfolio/', 'vi'],
@@ -232,8 +230,14 @@ test('architecture diagrams show one drawing per width with fitting labels', asy
   page,
 }) => {
   test.slow();
-  for (const spec of [tradingArchitecture, ccssArchitecture]) {
-    for (const path of ['/', '/vi/', '/portfolio/', '/vi/portfolio/']) {
+  const everywhere = ['/', '/vi/', '/portfolio/', '/vi/portfolio/'];
+  for (const [spec, paths] of [
+    [tradingArchitecture, everywhere],
+    [ccssArchitecture, everywhere],
+    // Not a featured project, so it is only on the portfolio page.
+    [zaloArchitecture, ['/portfolio/', '/vi/portfolio/']],
+  ] as const) {
+    for (const path of paths) {
       for (const [width, shown] of [
         [1440, 'wide'],
         [390, 'narrow'],

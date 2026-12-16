@@ -11,6 +11,7 @@ import ArchitectureDiagram from '../components/ArchitectureDiagram.astro';
 import {
   ccssLayouts,
   tradingLayouts,
+  zaloLayouts,
 } from '../components/architecture-layouts';
 import Timeline from '../components/Timeline.astro';
 import {
@@ -19,6 +20,7 @@ import {
   projectAnchor,
   projects,
   tradingArchitecture,
+  zaloArchitecture,
 } from '../data/content';
 import { copy, type Locale } from '../i18n/copy';
 import { formatPeriod, homeHref } from '../i18n/routes';
@@ -159,6 +161,16 @@ const anchors = [
                   layouts={ccssLayouts}
                   locale={locale}
                   label={t.ccssDiagram}
+                />
+              </div>
+            )}
+            {project.id === 'zalo-genesys' && (
+              <div class="case-architecture">
+                <ArchitectureDiagram
+                  spec={zaloArchitecture}
+                  layouts={zaloLayouts}
+                  locale={locale}
+                  label={t.zaloDiagram}
                 />
               </div>
             )}
